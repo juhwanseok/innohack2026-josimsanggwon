@@ -104,7 +104,8 @@ void main() {
       final navigator = tester.state<NavigatorState>(find.byType(Navigator));
       navigator.pushReplacementNamed('/$route');
       await tester.pumpAndSettle();
-      expect(find.text('9:41'), findsOneWidget, reason: route);
+      // 'setup'은 이제 그림 가이드(코드 화면)라 상태 표시줄 글자가 없다.
+      if (route != 'setup') expect(find.text('9:41'), findsOneWidget, reason: route);
       // 홈을 뺀 모든 화면에 홈으로 가는 버튼이 하나 있다.
       expect(
         find.byTooltip('홈으로'),
@@ -116,7 +117,13 @@ void main() {
     // Screens built in code rather than exported from Figma.
     for (final route in [
       'booking',
-      for (var i = 0; i < 5; i++) 'setup-step-$i',
+      'setup',
+      'guide-sea',
+      'guide-fresh',
+      'guide-sea_wontu',
+      'guide-rig',
+      'guide-reel',
+      'guide-hub',
       'aquarium',
     ]) {
       final navigator = tester.state<NavigatorState>(find.byType(Navigator));
