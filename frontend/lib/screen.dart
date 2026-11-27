@@ -4,13 +4,21 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:latlong2/latlong.dart';
 import 'aquarium.dart';
+import 'data_api.dart';
 import 'demo_place.dart';
 import 'design.dart';
 import 'fish_api.dart';
 import 'osm_map.dart';
 
 class FishingTrip {
-  FishingTrip(this.aquarium, [this.place = DemoPlace.fallback]);
+  FishingTrip(
+    this.aquarium, [
+    this.place = DemoPlace.fallback,
+    CatalogCache? data,
+  ]) : data = data ?? CatalogCache();
+
+  /// 서버에서 가져온 가게·낚시터·예상 비용.
+  final CatalogCache data;
 
   /// 시연 장소 (영도 동삼어촌체험휴양마을).
   final DemoPlace place;
@@ -89,6 +97,56 @@ class _FishingScreenState extends State<FishingScreen> {
   DesignLayer? selectionFrame;
 
   static const icons = {'camera': Icons.photo_camera_outlined};
+
+  @override
+  void initState() {
+    super.initState();
+    loadScreenData();
+  }
+
+  /// 이 화면에 필요한 가게·낚시터·예상 비용을 서버에서 받아 온다 (받으면 화면을 다시 그린다).
+  Future<void> loadScreenData() async {
+    final data = trip.data;
+    final shopId = data.selectedShopId;
+    if (shopId == null) return;
+    const needsShop = {
+      'rental-map', 'spots', 'catalog', 'starter-set', 'float-set', 'rod',
+      'reel', 'life-jacket', 'net',
+    };
+    if (!needsShop.contains(route)) return;
+    await data.loadDetail(shopId);
+    if (route == 'spots') {
+      final spots = data.detail?.spots ?? const <SpotInfo>[];
+      data.selectedSpotId ??= spots.isEmpty ? null : spots.first.id;
+      if (mounted) setState(() {});
+      await loadSpotData();
+    } else if (mounted) {
+      setState(() {});
+    }
+  }
+
+  Future<void> loadSpotData() async {
+    final data = trip.data;
+    final shopId = data.selectedShopId, spotId = data.selectedSpotId;
+    if (shopId == null || spotId == null) return;
+    await data.loadSpot(spotId);
+    await data.loadEstimate(shopId, spotId);
+    if (mounted) setState(() {});
+  }
+
+  /// 지도에서 핀을 눌렀을 때: 대여점 지도에서는 가게를, 장소 추천에서는 낚시터를 고른다.
+  void onPinTap(String id) {
+    final data = trip.data;
+    if (route == 'rental-map') {
+      setState(() => data.selectShop(id));
+      data.loadDetail(id).then((_) {
+        if (mounted) setState(() {});
+      });
+    } else if (route == 'spots') {
+      setState(() => data.selectedSpotId = id);
+      loadSpotData();
+    }
+  }
 
   void move(String target) {
     final nav = Navigator.of(context);
@@ -408,6 +466,7 @@ class _FishingScreenState extends State<FishingScreen> {
   String label(DesignLayer n, bool checked) {
     if (fishLabel(n) case final text?) return text;
     if (aquariumLabel(n) case final text?) return text;
+    if (dataLabel(n) case final text?) return text;
     if (n.text == '0/5 완료') return '${trip.completed.length}/5 완료';
     if (n.text == '마친 단계에 체크하세요' && trip.completed.length == 5) {
       return '촬영 안내 보기 ›';
@@ -424,10 +483,84 @@ class _FishingScreenState extends State<FishingScreen> {
 
   /// Figma 샘플의 해운대 문구를 시연 장소(영도 동삼)로 바꾼다.
   String place(String text) => text
-      .replaceAll('미포 앞 대여점', trip.place.shortName)
+      .replaceAll('미포 앞 대여점', shopName)
       .replaceAll('해운대 실내 낚시카페', trip.place.spotShort)
       .replaceAll('해운대 미포', '영도 동삼')
-      .replaceAll('해운대구', trip.place.district);
+      .replaceAll('해운대구', trip.place.district)
+      .replaceAll('시연용 가격', '가게 안내 기준')
+      .replaceAll('1일 대여료 · 예시', '대여료 · 가게 안내 기준');
+
+  /// 지금 고른 가게 이름 (서버에서 못 받았으면 시연 장소).
+  String get shopName => trip.data.selectedShop?.shortName ?? trip.place.shortName;
+
+  /// 서버 데이터로 채우는 글자. 해당 없으면 null.
+  String? dataLabel(DesignLayer n) {
+    final data = trip.data;
+    final shop = data.selectedShop;
+    final detail = data.detail;
+    if (route == 'home' && n.id == 'I35:946;17:50') {
+      return data.shops.isEmpty ? null : '근처 가게 ${data.shops.length}곳';
+    }
+    switch (route) {
+      case 'rental-map':
+        if (shop == null) return null;
+        final rents = detail?.priceFor('낚싯대 단품') ?? '가게에 문의';
+        return switch (n.id) {
+          '12:61' => shop.shortName,
+          '12:62' =>
+            shop.featured
+                ? '낚싯대 $rents  ·  구명조끼 ${detail?.priceFor('구명조끼') ?? '문의'}'
+                : '대여 여부는 가게에 확인해 주세요',
+          '12:63' =>
+            shop.reviewCount > 0
+                ? '${shop.address}  ·  후기 ${shop.reviewCount}개'
+                : shop.address,
+          _ => null,
+        };
+      case 'spots':
+        final spot = data.selectedSpot;
+        if (spot == null) return null;
+        final e = data.estimate;
+        return switch (n.id) {
+          '12:115' => spot.name,
+          '12:116' =>
+            '${spot.waterKo}  ·  ${spot.fee}'
+                '${spot.distanceKm == null ? '' : '  ·  가게에서 ${spot.distanceKm}km'}',
+          '12:117' =>
+            e != null
+                ? (shop?.featured == true
+                      ? '오늘 예상 비용 ${won(e.total)}  ·  장비는 빌리면 돼요'
+                      : '오늘 예상 비용 약 ${won(e.total)}  ·  대여료는 참고값')
+                : (spot.mainFish ?? '주요 어종 정보 없음'),
+          _ => null,
+        };
+      default:
+        break;
+    }
+    // 장비 목록·상세의 가격: 가게가 알려 준 것(낚싯대, 구명조끼)만 보여 주고 나머지는 문의.
+    if (detail != null && RegExp(r'^[\d,]+원$').hasMatch(n.text ?? '')) {
+      final item = detailNames[route] ?? catalogItem(n.id);
+      if (item != null) return detail.priceFor(item, short: route == 'catalog');
+    }
+    return null;
+  }
+
+  /// 장비 목록 화면에서 가격 글자가 어느 장비 카드에 있는지.
+  static const catalogCards = {
+    'I35:1070': '입문자 세트',
+    'I35:1083': '찌낚시 세트',
+    'I35:1096': '낚싯대 단품',
+    'I35:1109': '스피닝 릴',
+    'I35:1122': '구명조끼',
+    'I35:1135': '뜰채',
+  };
+
+  String? catalogItem(String id) {
+    for (final e in catalogCards.entries) {
+      if (id.startsWith(e.key)) return e.value;
+    }
+    return null;
+  }
 
   /// 이 화면의 지도에 보여 줄 내용. 전체 화면 지도는 직전에 본 지도를 크게 보여 준다.
   MapSpec mapSpec() {
@@ -445,7 +578,62 @@ class _FishingScreenState extends State<FishingScreen> {
           ],
         );
       case 'spots':
-        spec = MapSpec(demo, [MapPin(demo, trip.place.spotShort)]);
+        final shop = trip.data.selectedShop;
+        final spots = trip.data.detail?.spots ?? const <SpotInfo>[];
+        final located = spots.where((s) => s.lat != null).toList();
+        if (shop == null || located.isEmpty) {
+          spec = MapSpec(demo, [MapPin(demo, trip.place.spotShort)]);
+        } else {
+          final shopPoint = LatLng(shop.lat, shop.lng);
+          final selected = trip.data.selectedSpotId;
+          // 가게와 추천 낚시터가 모두 보이도록 가운데와 확대 단계를 정한다.
+          final points = [shopPoint, for (final s in located) LatLng(s.lat!, s.lng!)];
+          final center = LatLng(
+            points.map((p) => p.latitude).reduce((a, b) => a + b) / points.length,
+            points.map((p) => p.longitude).reduce((a, b) => a + b) / points.length,
+          );
+          final far = points
+              .map((p) => const Distance().as(LengthUnit.Kilometer, center, p))
+              .reduce(math.max);
+          spec = MapSpec(
+            center,
+            [
+              MapPin(shopPoint, shop.shortName, kind: PinKind.shop),
+              for (final s in located)
+                MapPin(
+                  LatLng(s.lat!, s.lng!),
+                  s.name,
+                  id: s.id,
+                  kind: s.id == selected ? PinKind.selected : PinKind.other,
+                ),
+            ],
+            zoom: far < 0.6 ? 15 : far < 1.5 ? 14 : far < 3 ? 13 : far < 6 ? 12 : far < 12 ? 11 : 10,
+          );
+        }
+      case 'rental-map':
+        final shops = trip.data.shops;
+        if (shops.isEmpty) {
+          spec = MapSpec(demo, [MapPin(demo, trip.place.shortName)]);
+        } else {
+          final selected = trip.data.selectedShopId;
+          const dist = Distance();
+          spec = MapSpec(
+            demo,
+            [
+              for (final s in shops)
+                // 시연 장소에서 8km 안의 가게만 지도에 찍는다.
+                if (s.id == selected ||
+                    dist.as(LengthUnit.Kilometer, demo, LatLng(s.lat, s.lng)) <= 8)
+                  MapPin(
+                    LatLng(s.lat, s.lng),
+                    s.shortName,
+                    id: s.id,
+                    kind: s.id == selected ? PinKind.selected : PinKind.other,
+                  ),
+            ],
+            zoom: 13,
+          );
+        }
       case 'map-fullscreen':
         return trip.lastMap ?? MapSpec(demo, [MapPin(demo, trip.place.shortName)]);
       default:
@@ -615,6 +803,7 @@ class _FishingScreenState extends State<FishingScreen> {
                   ? OsmMap(
                       spec: mapSpec(),
                       interactive: route == 'map-fullscreen',
+                      onPinTap: onPinTap,
                     )
                   : Image.asset(
                       'assets/art/$art',
