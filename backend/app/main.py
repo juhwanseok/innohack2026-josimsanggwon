@@ -3,10 +3,12 @@
 실행: backend 폴더에서 `uvicorn app.main:app --reload`
 """
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 load_dotenv()
 
@@ -33,3 +35,10 @@ app.include_router(data_router)
 def health():
     """서버가 켜져 있는지 확인하는 주소."""
     return {"status": "ok"}
+
+
+# Flutter 웹 빌드(frontend/build/web)가 있으면 같은 주소에서 앱 화면도 제공한다.
+# 그러면 터널 주소 하나로 아이폰에서 앱과 API를 함께 쓸 수 있다. API 경로가 먼저 등록되어 우선한다.
+WEB_DIR = Path(os.getenv("WEB_DIR") or Path(__file__).resolve().parents[2] / "frontend" / "build" / "web")
+if (WEB_DIR / "index.html").exists():
+    app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")
