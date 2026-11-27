@@ -19,7 +19,8 @@ Future<dynamic> _get(String path) async {
   }
 }
 
-String won(num v) =>
+/// 천 단위 쉼표를 넣은 금액 (예: 25,000원).
+String formatWon(num v) =>
     '${v.round().toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => ',')}원';
 
 class Shop {
@@ -64,7 +65,12 @@ class SpotInfo {
   final int? personFee;
 
   String get waterKo => waterType == 'sea' ? '바다' : '민물';
-  String get fee => personFee != null ? '1인 ${won(personFee!)}' : '요금은 가게에 문의';
+
+  /// "가게에서 1.4km" / 같은 곳이면 "가게와 같은 곳" (거리를 모르면 빈 글자).
+  String get distanceLabel => distanceKm == null
+      ? ''
+      : (distanceKm! < 0.05 ? '가게와 같은 곳' : '가게에서 ${distanceKm}km');
+  String get fee => personFee != null ? '1인 ${formatWon(personFee!)}' : '요금은 가게에 문의';
 }
 
 /// 가게 상세: 시연 가게는 가격표·대여 품목이 들어 있다.
@@ -83,19 +89,37 @@ class ShopDetail {
   List get _rentalItems => raw['rental_items'] ?? const [];
   String? get hours => raw['hours'];
 
-  /// 화면의 장비 이름에 맞는 가격 문구. 가게가 알려 준 것만 보여 주고 나머지는 문의로 둔다.
-  String priceFor(String item, {bool short = false}) {
+  /// 화면의 장비 이름에 맞는 대여 가격(원). 가게가 알려 준 것(낚싯대, 구명조끼)만 있고 나머지는 null(문의).
+  int? priceWon(String item) {
     if (item.contains('낚싯대')) {
       for (final p in _prices) {
-        if ((p['item'] as String).contains('낚싯대')) return won(p['price_won']);
+        if ((p['item'] as String).contains('낚싯대')) return (p['price_won'] as num).toInt();
       }
     }
     if (item.contains('구명조끼') &&
         _rentalItems.any((x) => (x as String).contains('구명조끼') && x.contains('무료'))) {
-      return '무료';
+      return 0;
     }
-    return short ? '문의' : '가게에 문의';
+    return null;
   }
+
+  /// 가격 문구: 금액, "무료", 또는 문의.
+  String priceFor(String item, {bool short = false}) {
+    final p = priceWon(item);
+    if (p == null) return short ? '문의' : '가게에 문의';
+    return p == 0 ? '무료' : formatWon(p);
+  }
+
+  /// 서버에 연결할 수 없을 때 쓰는 시연 가게 기본값 (data/shops.json의 시연 가게와 같은 가격).
+  static ShopDetail demoFallback() => ShopDetail({
+    'shop': {
+      'prices': [
+        {'item': '낚싯대 대여(1개)', 'price_won': 5000},
+      ],
+      'rental_items': ['낚싯대 (1개 5,000원)', '구명조끼 (무료)'],
+    },
+    'recommended_spots': [],
+  });
 }
 
 class Estimate {
@@ -121,6 +145,9 @@ class CatalogCache {
   }
 
   ShopDetail? get detail => details[selectedShopId];
+
+  /// 가격을 읽을 곳: 선택한 가게의 상세, 서버에서 가게 목록을 못 받았을 때는 시연 가게 기본값.
+  ShopDetail? get priceSource => detail ?? (shops.isEmpty ? ShopDetail.demoFallback() : null);
 
   SpotInfo? get selectedSpot {
     final id = selectedSpotId;

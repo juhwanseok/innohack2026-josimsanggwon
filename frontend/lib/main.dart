@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'aquarium.dart';
+import 'booking.dart';
 import 'data_api.dart';
 import 'demo_place.dart';
 import 'design.dart';
 import 'screen.dart';
+import 'setup_guide.dart';
+import 'trip.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,7 +37,11 @@ class FishingApp extends StatefulWidget {
 
 class _FishingAppState extends State<FishingApp> {
   final catalog = DesignCatalog();
-  late final trip = FishingTrip(widget.aquarium, widget.place, widget.data);
+  late final trip = FishingTrip(
+    aquarium: widget.aquarium,
+    place: widget.place,
+    data: widget.data,
+  );
 
   @override
   Widget build(BuildContext context) => MaterialApp(
@@ -45,14 +52,19 @@ class _FishingAppState extends State<FishingApp> {
       colorSchemeSeed: const Color(0xff1f6fd0),
     ),
     onGenerateRoute: (settings) {
-      final route = (settings.name ?? '/').split('/').last;
+      final name = (settings.name ?? '/').split('/').last;
+      final route = name.isEmpty ? 'home' : name;
+      final step = route.startsWith('setup-step-')
+          ? int.tryParse(route.substring('setup-step-'.length))
+          : null;
       return MaterialPageRoute<void>(
         settings: settings,
-        builder: (_) => FishingScreen(
-          route: route.isEmpty ? 'home' : route,
-          catalog: catalog,
-          trip: trip,
-        ),
+        builder: (_) => switch (route) {
+          // Screens built in code; every other route is a Figma JSON screen.
+          'booking' => BookingScreen(trip: trip),
+          _ when step != null => SetupStepScreen(index: step, trip: trip),
+          _ => FishingScreen(route: route, catalog: catalog, trip: trip),
+        },
       );
     },
   );
