@@ -87,3 +87,14 @@ curl.exe -F "file=@fish.jpg" http://localhost:8000/fish/identify
 ```json
 {"classes": [{"class_id": "black_seabream", "name_ko": null, "danger": null}, {"class_id": "scorpionfish", "name_ko": "쏨뱅이", "danger": "spine"}, "..."]}
 ```
+
+## 시연용 공개 주소 (Cloudflare 임시 터널)
+원격 PC라 폰과 같은 와이파이가 아니어도, 터널로 서버를 인터넷 주소(https)로 열 수 있습니다.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File backend\start_demo.ps1
+```
+- `C:\src\cloudflared\cloudflared.exe`(Cloudflare 공식 배포본)가 필요합니다.
+- 실행하면 `https://xxxx.trycloudflare.com` 주소가 출력됩니다. **주소는 켤 때마다 바뀝니다.**
+- 켜 있는 동안은 누구나 그 주소로 접속할 수 있으니 **시연할 때만 켜고 Ctrl+C로 끄세요.**
+- https 주소라 아이폰 Safari에서도 카메라/사진 업로드가 동작합니다.
