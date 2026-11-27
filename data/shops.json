@@ -1,5 +1,64 @@
 [
   {
+    "id": "shop-demo-dongsam",
+    "name": "동삼어촌체험휴양마을 (동삼어촌계 유어장 낚시터)",
+    "address": "부산광역시 영도구 하리해안길 17-5",
+    "region": "부산광역시",
+    "district": "영도구",
+    "water_types": [
+      "sea"
+    ],
+    "phone": "051-404-0798",
+    "phone_note": "매표소. 마을 대표 051-405-0207",
+    "hours": "06:00-16:30",
+    "hours_note": "승선(좌대 들어가는 배) 매시 정각 — 하절기 05~11시, 동절기 06~11시. 기상·물때에 따라 운영하지 않을 수 있어 당일 매표소 확인 필요",
+    "prices": [
+      {
+        "item": "좌대 이용료(성인)",
+        "price_won": 25000
+      },
+      {
+        "item": "좌대 이용료(어린이)",
+        "price_won": 15000
+      },
+      {
+        "item": "낚싯대 대여(1개)",
+        "price_won": 5000
+      }
+    ],
+    "rental_items": [
+      "낚싯대 (1개 5,000원)",
+      "구명조끼 (구비되어 있음)"
+    ],
+    "bring_items": [
+      "미끼·밑밥 (근처 낚시점에서 구입)",
+      "물·간식",
+      "선크림"
+    ],
+    "nearby": [
+      "태종대",
+      "흰여울문화마을",
+      "국립해양박물관"
+    ],
+    "featured": true,
+    "rental_confirmed": false,
+    "rental_note": "공공데이터(2026-05)와 마을 안내에 낚싯대 대여가 있음. 현재 운영 여부는 시연을 위해 가정함",
+    "intro": "태종대 입구 바다 위 좌대에서 하는 낚시 체험. 낚싯대를 빌릴 수 있고 구명조끼가 갖춰져 있어 장비 없이 온 초보도 바로 시작할 수 있습니다.",
+    "rating": null,
+    "review_count": 0,
+    "daangn_url": null,
+    "source": "공공데이터 낚시터정보(부산 영도구, 2026-05-14) ; 바낚 https://banakk.com (동삼어촌체험휴양마을) ; 바다여행 동삼어촌체험마을 유어장좌대낚시(2026-07) ; 동삼어촌체험휴양마을 공식 안내·페이스북 ; 영도구청 관광명소",
+    "lat": 35.06978643,
+    "lng": 129.0812768,
+    "spot_ids": [
+      "spot-202032800001000001"
+    ],
+    "spot_distance_km": {
+      "spot-202032800001000001": 0.0
+    },
+    "at_spot": "spot-202032800001000001"
+  },
+  {
     "id": "shop-dg-18541088",
     "name": "원실내바다낚시터 덕신점",
     "address": "울산광역시 울주군 온산읍 신온8길 20-6",
@@ -29,7 +88,8 @@
     "rating": 4.300000190734863,
     "review_count": 26,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9B%90%EC%8B%A4%EB%82%B4%EB%B0%94%EB%8B%A4%EB%82%9A%EC%8B%9C%ED%84%B0-%EB%8D%95%EC%8B%A0%EC%A0%90-ky3946anutav/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10534290",
@@ -59,7 +119,8 @@
     "rating": 4.5,
     "review_count": 9,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B6%80%EC%82%B0%EC%8B%A4%EB%82%B4%EB%B0%94%EB%8B%A4%EB%82%9A%EC%8B%9C%ED%84%B0-tbah2pmoih8p/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10620417",
@@ -89,7 +150,8 @@
     "rating": 5.0,
     "review_count": 6,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9B%90%EC%8B%A4%EB%82%B4%EB%B0%94%EB%8B%A4%EB%82%9A%EC%8B%9C%ED%84%B0-pozf87a5ufoy/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-212100",
@@ -119,7 +181,8 @@
     "rating": 5.0,
     "review_count": 3,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%B4%EC%A0%81-%EB%B0%94%EB%8B%A4%EC%8B%A4%EB%82%B4%EB%82%9A%EC%8B%9C%ED%84%B0-7cmg7oq6zb7i/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7830626",
@@ -146,7 +209,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EC%9D%98%EC%8B%A0-d8c26sgpvjvg/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9288651",
@@ -176,7 +240,8 @@
     "rating": 0.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%84%B8%EB%B3%B4%EB%82%9A%EC%8B%9C-5d3ypyhf5pw9/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-15808643",
@@ -206,7 +271,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8B%B9%EC%82%AC%ED%95%B4%EC%96%91%EB%82%9A%EC%8B%9C%EA%B3%B5%EC%9B%90-479p5nu1qggy/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8772963",
@@ -236,7 +302,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%98%81%EB%8F%84%EB%82%9A%EC%8B%9C%EC%8A%88%ED%8D%BC-ku5adjnad6jg/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8962076",
@@ -266,7 +333,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9D%B4%EC%98%A4%ED%94%BC%EC%8B%B1%EB%82%9A%EC%8B%9C%ED%84%B0-u7tstm4kk8bf/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9064207",
@@ -296,7 +364,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A0%9C%EC%9D%BC%EB%82%9A%EC%8B%9C%ED%84%B0-nq1jjks1nhpa/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9276612",
@@ -326,7 +395,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%83%9C%EC%A2%85%EB%82%9A%EC%8B%9C-s64fercnho1r/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-14315826",
@@ -356,7 +426,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%99%94%EC%A0%9C%EB%82%9A%EC%8B%9C%ED%84%B0-3crc2o8tztu8/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2625912",
@@ -383,7 +454,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%99%94%ED%98%84%EB%82%9A%EC%8B%9C-8udufa6fj7x9/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-1697369",
@@ -413,7 +485,8 @@
     "rating": 5.0,
     "review_count": 80,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A7%84%EB%98%90%EB%82%9A%EC%8B%9C-89h6j7o17228/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-6775516",
@@ -440,7 +513,8 @@
     "rating": 4.599999904632568,
     "review_count": 19,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B0%B1%EC%88%98%EB%82%9A%EC%8B%9C-bbw19cngcfxi/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-1454517",
@@ -469,7 +543,8 @@
     "rating": 4.699999809265137,
     "review_count": 17,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%B4%EC%9A%B0%EA%B3%B5%EB%B0%A9-%EB%82%9A%EC%8B%9C%EA%B0%80%EA%B2%8C-41i4kj7bc9dr/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10531000",
@@ -499,7 +574,8 @@
     "rating": 5.0,
     "review_count": 9,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%A7%A4%EA%B7%B8%EB%86%80%EB%A6%AC%EC%95%84-%ED%83%9C%ED%81%B4%ED%95%98%EC%9A%B0%EC%8A%A4-ibi3wx6fm6g4/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10623295",
@@ -526,7 +602,8 @@
     "rating": 5.0,
     "review_count": 8,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EC%9B%90-ydwcbjper21c/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-1049491",
@@ -553,7 +630,8 @@
     "rating": 2.200000047683716,
     "review_count": 8,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%84%B8%EC%A2%85%EB%82%9A%EC%8B%9C-exj7zsuwps94/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10436913",
@@ -580,7 +658,8 @@
     "rating": 4.900000095367432,
     "review_count": 8,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%95%84%EC%A7%80%EC%B9%B4ajika-%EB%82%9A%EC%8B%9C%EC%A4%84-tkxmy3dgxob1/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-3828636",
@@ -607,7 +686,8 @@
     "rating": 2.0,
     "review_count": 8,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A4%91%EB%A6%AC%EB%82%9A%EC%8B%9C-%EC%8A%88%ED%8D%BC-p579th3ysph1/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7024118",
@@ -637,7 +717,8 @@
     "rating": 3.0999999046325684,
     "review_count": 8,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%98%84%EB%8C%80%EB%82%9A%EC%8B%9C-my5pivdtumj2/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2951440",
@@ -669,7 +750,8 @@
     "rating": 4.599999904632568,
     "review_count": 7,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%88%98%EC%9B%90%EB%82%9A%EC%8B%9C%EB%A7%88%ED%8A%B8-ryqmbepr47hf/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-17528775",
@@ -696,7 +778,8 @@
     "rating": 4.5,
     "review_count": 7,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%B4%EC%8B%A0%EB%82%9A%EC%8B%9C%EC%A0%90-1guffywq7s2g/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-19765096",
@@ -726,7 +809,8 @@
     "rating": 4.599999904632568,
     "review_count": 5,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B0%80%EC%9E%90%EB%82%9A%EC%8B%9C-5rr6y5irtefi/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12377738",
@@ -753,7 +837,8 @@
     "rating": 5.0,
     "review_count": 5,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B9%80%ED%95%B4%EC%8B%A0%EC%8B%A0%EB%82%9A%EC%8B%9C-kq8nr8x8xef5/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-18915599",
@@ -782,7 +867,8 @@
     "rating": 4.0,
     "review_count": 5,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%98%EC%9D%B4%EC%8A%A4%EB%82%9A%EC%8B%9C-dwo3bozphna3/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2922285",
@@ -809,7 +895,8 @@
     "rating": 3.4000000953674316,
     "review_count": 5,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A3%BC%EB%82%A8%EB%82%9A%EC%8B%9C-j7czwodcpota/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-5600677",
@@ -836,7 +923,8 @@
     "rating": 4.0,
     "review_count": 4,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B4%91%EC%9D%BC%EB%82%9A%EC%8B%9C-v9uxr8egamvf/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-19584951",
@@ -866,7 +954,8 @@
     "rating": 4.599999904632568,
     "review_count": 4,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%A9%94%ED%8A%B8%EB%A1%9C%EB%82%9A%EC%8B%9C%EC%A0%90-29ny7pxwr5vz/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-1126156",
@@ -893,7 +982,8 @@
     "rating": 5.0,
     "review_count": 4,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B0%94%EB%82%99%EC%8A%A4%EC%88%98%EC%98%81%EC%A0%90-w43vevzc9kpg/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7035322",
@@ -925,7 +1015,8 @@
     "rating": 4.099999904632568,
     "review_count": 4,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A7%84%ED%95%98%EB%82%9A%EC%8B%9C-gucywuiejm1q/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-17428735",
@@ -954,7 +1045,8 @@
     "rating": 5.0,
     "review_count": 3,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B1%B0%EC%A0%9C-%EB%8B%A4%EC%9E%A1%EC%95%84%ED%94%BC%EC%8B%B1-h93d1yh9huny/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-3232124",
@@ -983,7 +1075,8 @@
     "rating": 4.400000095367432,
     "review_count": 3,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B1%B0%EC%A0%9C%EB%8F%84-%EB%82%9A%EC%8B%9C%EC%97%AC%ED%96%89-619gd7g9dvkt/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7587774",
@@ -1010,7 +1103,8 @@
     "rating": 0.0,
     "review_count": 3,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B5%AC%EC%A7%B1%EB%82%9A%EC%8B%9C-esnrc1o8oqmq/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7014460",
@@ -1040,7 +1134,8 @@
     "rating": 5.0,
     "review_count": 3,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B8%88%EC%9A%A9%EB%82%9A%EC%8B%9C-mbiknvjfpgfe/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-15160875",
@@ -1067,7 +1162,8 @@
     "rating": 5.0,
     "review_count": 3,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B9%85%EB%94%B0%EB%9D%BC%EB%82%9A%EC%8B%9C%ED%84%B0-ztyrzdjmaiur/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13745701",
@@ -1096,7 +1192,8 @@
     "rating": 4.800000190734863,
     "review_count": 3,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C-%EA%B1%B0%EC%A0%9C%EB%8F%84-%EC%B9%A0%EC%B2%9C%EB%8F%84-%EC%84%A0%EC%99%B8%EA%B8%B0-%EB%9E%8C%EB%B3%B4%EB%A5%B4%EA%B8%B0%EB%8B%88-sg2xae88niv8/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8576220",
@@ -1125,7 +1222,8 @@
     "rating": 2.700000047683716,
     "review_count": 3,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%8B%A0%EC%8B%A0%EB%82%9A%EC%8B%9C%EC%9D%B8%ED%84%B0%EB%84%B7%EB%B0%8Fa-s-utuei6mbidwf/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2817570",
@@ -1155,7 +1253,8 @@
     "rating": 4.5,
     "review_count": 3,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9A%A9%ED%98%B8%EB%82%9A%EC%8B%9C-6gdfsvp7vee1/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-3198689",
@@ -1182,7 +1281,8 @@
     "rating": 5.0,
     "review_count": 3,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9B%90%EB%8B%A4%EB%82%9A%EC%8B%9C%EB%A7%88%ED%8A%B8-58r79rrhqsfx/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-1873881",
@@ -1209,7 +1309,8 @@
     "rating": 5.0,
     "review_count": 3,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A7%B1%EA%B5%AC%EB%82%9A%EC%8B%9C-yh4admggxh2t/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-17595625",
@@ -1236,7 +1337,8 @@
     "rating": 3.799999952316284,
     "review_count": 3,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%85%8C%ED%81%AC%EB%A7%8C-%EB%82%9A%EC%8B%9C-o5b984655sbk/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-1635673",
@@ -1266,7 +1368,8 @@
     "rating": 5.0,
     "review_count": 2,
     "daangn_url": "https://www.daangn.com/kr/local-profile/f-m%EB%82%9A%EC%8B%9C%EC%A0%84%EB%AC%B8%EC%A0%90-bx1urt75tpnw/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2631553",
@@ -1295,7 +1398,8 @@
     "rating": 4.0,
     "review_count": 2,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B0%80%EC%9D%B4%EB%93%9C%EB%82%9A%EC%8B%9C-19se3w82owg7/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-1105294",
@@ -1322,7 +1426,8 @@
     "rating": 4.400000095367432,
     "review_count": 2,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EB%A7%A4%EB%8B%88%EC%95%84-ipr9uxfkgict/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2354832",
@@ -1349,7 +1454,8 @@
     "rating": 5.0,
     "review_count": 2,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%93%B1%EB%8C%80%EB%82%9A%EC%8B%9C-4tabnmatn81h/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-15166578",
@@ -1381,7 +1487,8 @@
     "rating": 5.0,
     "review_count": 2,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%A7%88%EC%88%98%ED%94%BC%EC%8B%B1-afhuzib5u2wb/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-477177",
@@ -1411,7 +1518,8 @@
     "rating": 5.0,
     "review_count": 2,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%A7%8C%EC%BF%A8%EB%82%9A%EC%8B%9C-n6ef3skedvw6/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-18919686",
@@ -1443,7 +1551,8 @@
     "rating": 5.0,
     "review_count": 2,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B8%94%EB%A3%A8%EC%9C%99%ED%94%BC%EC%8B%B1%EB%A7%88%ED%8A%B8-vbcxesf1kdhm/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10094274",
@@ -1470,7 +1579,8 @@
     "rating": 3.700000047683716,
     "review_count": 2,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%82%B0%ED%98%B8%EC%84%AC%EB%A0%88%EC%A0%80-nmm3rrfj1mm7/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8445230",
@@ -1500,7 +1610,8 @@
     "rating": 4.5,
     "review_count": 2,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%84%B1%EC%8B%AC%EB%82%9A%EC%8B%9C-ij5qum2k53i8/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-1049487",
@@ -1527,7 +1638,8 @@
     "rating": 5.0,
     "review_count": 2,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%96%B8%EC%96%91%ED%83%9C%EA%B2%BD%EB%82%9A%EC%8B%9C-r3i76z8cdae5/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-1789308",
@@ -1557,7 +1669,8 @@
     "rating": 0.0,
     "review_count": 2,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9A%B0%EB%A6%AC%ED%94%BC%EC%8B%B1-cafe-%EA%B0%90%EB%A7%8C%EC%8B%9C%EB%AF%BC%EB%B6%80%EB%91%90-qtyod9nye5uq/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7035019",
@@ -1587,7 +1700,8 @@
     "rating": 0.0,
     "review_count": 2,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A0%84%ED%95%98%EB%82%9A%EC%8B%9C-s1mj3rdwm5nk/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-166782",
@@ -1614,7 +1728,8 @@
     "rating": 5.0,
     "review_count": 2,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A0%9C%EC%9D%B4%ED%94%BC%EC%8B%B1-b6bijg7w4haf/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13736519",
@@ -1641,7 +1756,8 @@
     "rating": 5.0,
     "review_count": 2,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A0%9C%EC%9D%BC%EC%B9%B4%EB%82%9A%EC%8B%9C%EB%8C%80-vghzavyst5wj/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-3692318",
@@ -1670,7 +1786,8 @@
     "rating": 4.0,
     "review_count": 2,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%8C%94%EB%8F%84%EB%82%9A%EC%8B%9C-uxvevfgx7tp6/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2772857",
@@ -1697,7 +1814,8 @@
     "rating": 0.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/88%EB%82%9A%EC%8B%9C-3w91x5g3i349/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10601884",
@@ -1727,7 +1845,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B0%9D%EC%9A%B0%EB%82%9A%EC%8B%9C-uuxpfa3qz88s/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2741293",
@@ -1757,7 +1876,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B3%A0%EC%88%98%EB%82%9A%EC%8B%9C-awxdo17rx65t/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7830344",
@@ -1784,7 +1904,8 @@
     "rating": 0.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EB%B0%A9-3i5ohdmqqsba/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-17714687",
@@ -1814,7 +1935,8 @@
     "rating": 3.5,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EC%9D%98-%EB%AA%A8%EB%93%A0%EA%B2%83-7w26a313mhnp/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2968392",
@@ -1844,7 +1966,8 @@
     "rating": 4.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EC%B0%BD%EA%B3%A0-6nwm21dpbg93/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10654228",
@@ -1871,7 +1994,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EC%B0%BD%EA%B3%A0-%EA%B0%95%EC%84%9C%EA%B5%AC%EC%A0%90-rfip9nkh5yyn/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13946212",
@@ -1898,7 +2022,8 @@
     "rating": 1.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8B%A4%EB%8C%80%ED%8F%AC-%EC%96%91%EC%A7%80%EB%82%9A%EC%8B%9C-dfbkobbuspi3/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2782537",
@@ -1928,7 +2053,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8C%80%EC%96%91%EB%82%9A%EC%8B%9C-4j4nsvmtji14/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-17873004",
@@ -1955,7 +2081,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8C%80%ED%95%AD%EC%9D%BC%ED%98%B8%EB%82%9A%EC%8B%9C-1pn2utpff5nt/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2769624",
@@ -1985,7 +2112,8 @@
     "rating": 0.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8D%95%EC%B2%9C%EB%82%9A%EC%8B%9C-1w9h4xs8owke/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-17503260",
@@ -2015,7 +2143,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%A3%A8%EC%96%B4%EB%A9%94%EC%B9%B4-syc377venmgs/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-18938575",
@@ -2042,7 +2171,8 @@
     "rating": 0.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%AA%BB%EB%A7%90%EB%A6%AC%EB%8A%94-%EC%A7%B1%EA%B5%AC%EB%84%A4%EA%B3%B5%EB%B0%A9-%EC%9E%91%EC%9D%80-%EB%82%9A%EC%8B%9C%EB%B0%A9-1tzrvyth2hve/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-6509363",
@@ -2072,7 +2202,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B0%94%EB%8B%A4%EB%82%9A%EC%8B%9C-6yq3ggavsr8g/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-1942012",
@@ -2102,7 +2233,8 @@
     "rating": 0.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B6%80%EC%82%B0%EB%8C%80%EB%B0%95%EB%82%9A%EC%8B%9C-47gr5ytviioj/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-211099",
@@ -2134,7 +2266,8 @@
     "rating": 0.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%82%AC%EA%B3%84%EC%A0%88%EB%82%9A%EC%8B%9C-istxpu83rk6z/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7039988",
@@ -2161,7 +2294,8 @@
     "rating": 4.5,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%82%BC%EC%98%A4%EB%82%9A%EC%8B%9C-ium8jxyr2y7t/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8395513",
@@ -2188,7 +2322,8 @@
     "rating": 3.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%82%BC%EC%9B%90%EB%82%9A%EC%8B%9C-jwks5sw5nvor/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-18542567",
@@ -2218,7 +2353,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%83%B5%EC%9A%B8%EC%82%B0%EB%B0%94%EB%8B%A4%EB%82%9A%EC%8B%9C-6dsiwkgqwp39/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9083801",
@@ -2250,7 +2386,8 @@
     "rating": 0.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%84%9C%EC%83%9D%EB%A9%B4-%EC%A3%BC%EC%96%91%EB%82%9A%EC%8B%9C-ptu39wyhvtgh/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7028123",
@@ -2279,7 +2416,8 @@
     "rating": 0.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%86%8C%ED%8F%AC%EB%82%9A%EC%8B%9C-brwfrdkpzv6e/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8558794",
@@ -2306,7 +2444,8 @@
     "rating": 0.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%8A%A4%ED%8E%80%EC%A7%80%EC%8B%A4%EB%82%B4%EB%82%9A%EC%8B%9C%EC%B9%B4%ED%8E%98-6kzhgfhou2ub/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-3230811",
@@ -2336,7 +2475,8 @@
     "rating": 4.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%8B%A0%EC%8B%A0%EB%82%9A%EC%8B%9C-%EC%96%91%EC%82%B0%EC%A0%90-vg8nztspuevn/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8579981",
@@ -2363,7 +2503,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%8B%A0%ED%95%AD%EB%A7%8C%EB%82%9A%EC%8B%9C-89crx5ko6v59/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-18353595",
@@ -2395,7 +2536,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%97%90%EC%9D%B4%EC%8A%A4%ED%94%BC%EC%8B%B1-i5bhu5t24ty1/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-4124013",
@@ -2422,7 +2564,8 @@
     "rating": 4.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%97%B4%EB%A6%B0%EB%82%9A%EC%8B%9C%ED%84%B0%EC%8B%9D%EB%8B%B9-b2q1ch787m19/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-5417375",
@@ -2452,7 +2595,8 @@
     "rating": 0.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%98%88%EC%8A%A4%EB%82%9A%EC%8B%9C-u8y37v3xinqg/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2478838",
@@ -2482,7 +2626,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9A%B8%EC%82%B0%EB%82%9A%EC%8B%9C-i84nwvphj23s/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-6995067",
@@ -2511,7 +2656,8 @@
     "rating": 3.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9D%80%EC%84%B1%EB%82%9A%EC%8B%9C%EB%A7%88%ED%8A%B8-vcbw6qot7f49/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8961130",
@@ -2541,7 +2687,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9D%B4%EC%B2%9C%EC%83%9D%ED%99%9C%EB%82%9A%EC%8B%9C-x5peqznpwgwa/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-17496663",
@@ -2571,7 +2718,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9D%BC%EC%B6%9C%EB%82%9A%EC%8B%9C-do6mgvnt5exo/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-17625631",
@@ -2601,7 +2749,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A0%84%EB%8F%99%EB%A6%B4-%EA%B0%88%EC%B9%98%EB%82%9A%EC%8B%9C%EB%8C%80-%EC%BF%A8%EB%9F%AC%EC%84%B8%ED%8A%B8-%ED%8C%90%EB%A7%A4-dauq3yf3s7co/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2771630",
@@ -2628,7 +2777,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A4%91%EC%95%99%EB%82%9A%EC%8B%9C-6qyinqkm1cag/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-3212798",
@@ -2655,7 +2805,8 @@
     "rating": 0.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%B9%A0%EC%9B%90%EB%82%9A%EC%8B%9C-t1quzeecv4xv/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-5344419",
@@ -2682,7 +2833,8 @@
     "rating": 0.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%83%9C%EA%B7%B9%EB%82%9A%EC%8B%9C-84a2851kkhj3/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7057157",
@@ -2709,7 +2861,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%83%9C%ED%99%94%EB%82%9A%EC%8B%9C-gw6unsqnx9ii/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10988273",
@@ -2736,7 +2889,8 @@
     "rating": 0.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%86%B5%ED%81%B0%EB%82%9A%EC%8B%9C%EA%B1%B0%EC%A0%9C%EC%A0%90-je3mgtusuve5/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-6957823",
@@ -2766,7 +2920,8 @@
     "rating": 0.5,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%8F%AC%EC%BB%A4%EC%8A%A4%EB%82%9A%EC%8B%9C-5tf53v3zmd7j/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9383386",
@@ -2793,7 +2948,8 @@
     "rating": 0.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%94%BC%EC%8B%B1119-sh5pd8ngms8n/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-5338944",
@@ -2820,7 +2976,8 @@
     "rating": 0.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%94%BC%EC%8B%B1%EC%95%84%EC%9D%B4%EB%94%94-bbbqat2nme76/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2845398",
@@ -2850,7 +3007,8 @@
     "rating": 4.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%94%BC%EC%8B%B1%ED%9E%88%EC%96%B4%EB%A1%9C-83chgkdu6n12/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2770852",
@@ -2880,7 +3038,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%9C%EB%B9%9B%ED%94%BC%EC%8B%B1%EB%A7%88%ED%8A%B8-fyn8xtqutf8t/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2638041",
@@ -2910,7 +3069,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%9C%EC%84%B1%EB%82%9A%EC%8B%9C-soajz9vhcm6p/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2759151",
@@ -2940,7 +3100,8 @@
     "rating": 4.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%9C%EC%A7%84%EB%82%9A%EC%8B%9C-k5cixv3fwrz7/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2635829",
@@ -2967,7 +3128,8 @@
     "rating": 0.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%B4%EB%8F%99%EB%82%9A%EC%8B%9C-cvgkq74j9f68/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7011729",
@@ -2994,7 +3156,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%B4%EC%A1%B0%EB%82%9A%EC%8B%9C-976puq5vvkyw/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7028843",
@@ -3024,7 +3187,8 @@
     "rating": 0.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%96%89%EB%B3%B5%EB%82%9A%EC%8B%9C-odisynvauuyr/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-11051710",
@@ -3054,7 +3218,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%98%95%EC%A0%9C-%EB%82%9A%EC%8B%9C-sp2qzpxrnrh6/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7034592",
@@ -3081,7 +3246,8 @@
     "rating": 5.0,
     "review_count": 1,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%98%B8%EA%B3%84%EB%82%9A%EC%8B%9C-edvafzigiaif/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-11160185",
@@ -3108,7 +3274,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/25%EC%8B%9C%EB%82%9A%EC%8B%9C-qvykcibknhia/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7621424",
@@ -3138,7 +3305,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/33%EB%82%9A%EC%8B%9C-v2pc965x75pp/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-3018345",
@@ -3168,7 +3336,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/365%EB%82%9A%EC%8B%9C-hs4ogefyu3yj/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10700276",
@@ -3198,7 +3367,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/fm-%EB%82%9A%EC%8B%9C-abneou7dwk2u/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7625428",
@@ -3225,7 +3395,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/ic%EB%82%9A%EC%8B%9C-fyhozejjmvvp/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-1449736",
@@ -3255,7 +3426,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/luxury-fishing-pk7psk4ste4s/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7650216",
@@ -3282,7 +3454,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B0%80%EC%9E%90%EB%82%9A%EC%8B%9C-xx4n6oadc92f/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12489420",
@@ -3309,7 +3482,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B0%80%EC%9E%90%EB%82%9A%EC%8B%9C%EB%A7%88%ED%8A%B8-ej7ikxopuuye/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-3190781",
@@ -3336,7 +3510,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B0%90%EC%84%B1%EB%82%9A%EC%8B%9C%EC%8A%88%ED%8D%BC-w98waqis8tpc/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7668144",
@@ -3366,7 +3541,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B0%95%EB%8F%99%EB%82%9A%EC%8B%9C-vi1nznyzqdfv/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13208039",
@@ -3396,7 +3572,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B0%95%EB%B0%94%EB%8B%A4%EB%82%9A%EC%8B%9C-dfm9oyyp4d92/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-19105000",
@@ -3425,7 +3602,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B0%95%EC%84%B1%EB%82%9A%EC%8B%9C-58a31wiq4bgk/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7688690",
@@ -3452,7 +3630,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B0%95%ED%83%9C%EA%B3%B5%EB%82%9A%EC%8B%9C-df53mdtmzbwe/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2782731",
@@ -3482,7 +3661,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B0%AF%EB%B0%94%EC%9C%84%EB%82%9A%EC%8B%9C-p3capc7g85ei/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2483178",
@@ -3509,7 +3689,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B1%B0%EA%B0%80%EB%82%9A%EC%8B%9C-2in11sk7e7up/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-5617959",
@@ -3538,7 +3719,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B1%B0%EC%A0%9C%EB%82%9A%EC%8B%9C%EB%A7%88%ED%8A%B8-j6g7c5y8i8dn/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-18777891",
@@ -3567,7 +3749,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B1%B0%EC%A0%9C%EB%82%9A%EC%8B%9C%ED%95%A0%EC%9D%B8%EB%A7%88%ED%8A%B8-rrjkbfv6vvqg/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7691599",
@@ -3594,7 +3777,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B1%B0%EC%A0%9C%EB%8C%80%EA%B5%AC%EB%82%9A%EC%8B%9C-rsm4kssj75k2/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12331017",
@@ -3623,7 +3807,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B1%B0%EC%A0%9C%EB%8C%80%EB%AC%BC%EB%82%9A%EC%8B%9C-toi9eeoc9c5a/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7692425",
@@ -3652,7 +3837,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B1%B0%EC%A0%9C%EB%B0%94%EB%8B%A4%EB%82%9A%EC%8B%9C-drceoo8snxos/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-14919296",
@@ -3681,7 +3867,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B1%B0%EC%A0%9C%ED%9E%88%EC%96%B4%EB%A1%9C%ED%94%BC%EC%8B%B1-wa3vsdvxmwf1/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7687214",
@@ -3708,7 +3895,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B2%BD%EB%82%A8%EB%82%9A%EC%8B%9C%ED%94%84%EB%9D%BC%EC%9E%90-hbswkn4rhtor/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2652691",
@@ -3735,7 +3923,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B3%A0%EB%B0%94%EC%9A%B0%EB%82%9A%EC%8B%9C-4fbur1szj5vg/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2433720",
@@ -3762,7 +3951,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B3%B5%ED%95%AD%EB%82%9A%EC%8B%9C%EC%B6%9C%EC%A1%B0%EC%A0%90-rr31bivwrdg2/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7730741",
@@ -3792,7 +3982,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B5%AC%EB%82%A8%EC%99%B8%EC%A4%84%EB%82%9A%EC%8B%9C-xb6qubtn1iif/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7735461",
@@ -3822,7 +4013,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B5%AC%EC%84%A0%EC%9E%A5%EB%82%9A%EC%8B%9C%EC%A0%90-anpauquzbog5/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7736964",
@@ -3849,7 +4041,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B5%AC%EC%A0%95%EB%82%9A%EC%8B%9C-fpyiwden72id/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2299064",
@@ -3879,7 +4072,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B8%88%ED%98%B8%EB%82%9A%EC%8B%9C-5pzu2trpqgow/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-15873869",
@@ -3909,7 +4103,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B8%B0%EC%9E%A5%EB%82%9A%EC%8B%9C%ED%94%84%EB%9D%BC%EC%9E%90-31w5v55rds7h/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13515940",
@@ -3941,7 +4136,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B8%B8%EC%B2%9C%EB%82%9A%EC%8B%9C-anqrpuohh35j/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-5326582",
@@ -3971,7 +4167,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EA%B9%80%EB%AC%B8%EC%88%98%ED%94%BC%EC%8B%B1%EC%83%B5-%EA%B9%80%EB%AC%B8%EC%88%98-%EB%B0%94%EB%8B%A4%EB%82%9A%EC%8B%9C%EA%B5%90%EC%8B%A4-%EB%8B%A8%EB%AF%B8%EB%94%94%EC%96%B4-4m1t93cna5n1/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-3029084",
@@ -4001,7 +4198,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%98%EA%BE%BC%ED%94%BC%EC%8B%B1-hdg41wqt9tnw/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2646244",
@@ -4028,7 +4226,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%98%EB%A3%A8%ED%84%B0%EB%82%9A%EC%8B%9C-y4fh4cuw8o7c/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7814966",
@@ -4058,7 +4257,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%99%EB%8F%99%EB%82%9A%EC%8B%9C-9hvp22r9m8gb/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7829917",
@@ -4085,7 +4285,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C-yppg9s4t2bo1/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-6686129",
@@ -4114,7 +4315,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C-1%EB%B2%88%EC%A7%80-pktwtvq8yaeh/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-19901792",
@@ -4141,7 +4343,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C-%EB%93%B1%EC%82%B0-%EB%B0%95%EA%B0%80-tcqmhpjug5g8/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7830072",
@@ -4170,7 +4373,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EA%B3%B5%EC%9E%A5%EB%8B%B7%EC%BB%B4-t5f8t81stf87/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-5610420",
@@ -4197,7 +4401,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EA%B5%B0%EB%8B%A8-io3r6bq3hdbt/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10187119",
@@ -4227,7 +4432,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EA%BE%BC%EB%AA%A8%EC%9E%84-iriv9z7hx3xa/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7830211",
@@ -4257,7 +4463,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EB%82%98%EB%9D%BC-hn9tahhmoyfm/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2775404",
@@ -4284,7 +4491,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EB%9E%9C%EB%93%9C-dv2ig18n9iui/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2983753",
@@ -4311,7 +4519,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EB%A7%88%ED%8A%B8-a7erjwjnd541/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10556770",
@@ -4338,7 +4547,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EB%A7%88%ED%8A%B8-pi2r1hmst26d/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7830300",
@@ -4367,7 +4577,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EB%AA%85%EA%B0%80-wx9bju65ums7/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-15036599",
@@ -4394,7 +4605,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EB%B0%B8%EB%A6%AC%EC%87%BC%ED%95%91%EB%AA%B0-af3qywoehgm6/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10060507",
@@ -4421,7 +4633,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EC%84%B8%EC%83%81-f7xumff69665/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-5343504",
@@ -4448,7 +4661,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EC%95%BC-ptn59mp6xyaw/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7830523",
@@ -4478,7 +4692,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EC%95%BC-bs8b6cun2n1g/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10079529",
@@ -4508,7 +4723,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EC%9A%A9%ED%92%88-q9m3a72macoo/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7830676",
@@ -4538,7 +4754,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EC%A0%84%EC%9F%81-c12cdanx6bwk/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10819257",
@@ -4568,7 +4785,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EC%A1%B4-osx2ppv2kqz1/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-11652305",
@@ -4598,7 +4816,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EC%B0%BD%EA%B3%A0-r5hm53c6i17d/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7830769",
@@ -4628,7 +4847,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EC%BD%9C-bhvbsd8hriw4/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12248237",
@@ -4660,7 +4880,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%EC%BD%9C-8q2hup9vfrze/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-15010417",
@@ -4689,7 +4910,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%ED%8C%8C%ED%8A%B8%EB%84%88-2ckb7sfxrq91/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-15659966",
@@ -4716,7 +4938,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%9A%EC%8B%9C%ED%94%84%EB%9D%BC%EC%9E%90-cixjpn8es9s8/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2777131",
@@ -4743,7 +4966,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%A8%EA%B0%95%EB%82%9A%EC%8B%9C-3pfym18nh1p6/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7826839",
@@ -4773,7 +4997,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%82%A8%ED%95%AD%EB%82%9A%EC%8B%9C-i9ff3c4qybdy/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-11009558",
@@ -4802,7 +5027,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%84%98%EB%B2%84%EC%9B%90%EB%82%9A%EC%8B%9C-1fzsn8289h2q/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-1227283",
@@ -4831,7 +5057,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%89%B4%ED%95%B4%EB%A6%BC%ED%98%B8-%EC%B2%B4%ED%97%98%EB%82%9A%EC%8B%9C-%EC%82%AC%EB%AC%B4%EC%9E%A5-5hjkfypsk6kc/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-1393150",
@@ -4861,7 +5088,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8B%A4%EB%82%9A%EC%95%84-%EB%82%9A%EC%8B%9C%EC%B9%B4%ED%8E%98-6w9z1kcupxa7/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7878237",
@@ -4888,7 +5116,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8B%A4%EB%8C%80%EC%8A%88%ED%8D%BC%EB%82%9A%EC%8B%9C-8jkj8rvfv694/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2626748",
@@ -4917,7 +5146,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8B%A4%EB%8F%84%EB%82%9A%EC%8B%9C-8ba1qstahb3o/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7873273",
@@ -4947,7 +5177,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8B%A4%EC%9D%B4%EB%82%A8%EB%82%9A%EC%8B%9C-hxjqrbp4r9gj/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12951713",
@@ -4977,7 +5208,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8C%80%EB%8F%99%EB%82%9A%EC%8B%9C-3rgw8edjzf58/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13005056",
@@ -5004,7 +5236,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8C%80%EB%8F%99%EB%82%9A%EC%8B%9C-ybxfknsswdx7/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7905488",
@@ -5031,7 +5264,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8C%80%EB%8F%99%EB%82%9A%EC%8B%9C%ED%95%A0%EC%9D%B8%EB%A7%88%ED%8A%B8-cped411utvft/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7923363",
@@ -5060,7 +5294,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8C%80%EB%AC%BC%EB%82%9A%EC%8B%9C-398fpzm5yxhw/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13540273",
@@ -5087,7 +5322,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8C%80%EB%AC%BC%EB%82%9A%EC%8B%9C-r4vz822ahwq8/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7919005",
@@ -5116,7 +5352,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8C%80%EB%B0%95%EB%82%9A%EC%8B%9C%EB%A7%88%ED%8A%B8-8vcxd3bgmk1h/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13044595",
@@ -5145,7 +5382,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8C%80%EB%B0%95%EB%82%9A%EC%8B%9C%EB%A7%88%ED%8A%B8-o8ebwu4nicru/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7043119",
@@ -5175,7 +5413,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8C%80%EB%B0%95%EB%82%9A%EC%8B%9C%ED%8E%B8%EC%9D%98%EC%A0%90-5zni5zykqrer/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2647568",
@@ -5202,7 +5441,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8C%80%EC%84%B1%EB%82%9A%EC%8B%9C-pw9sn32713o6/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7915786",
@@ -5231,7 +5471,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8C%80%EC%84%B1%EB%82%9A%EC%8B%9C-sphot8dvoyhb/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2858544",
@@ -5258,7 +5499,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8C%80%EC%96%91%EB%82%9A%EC%8B%9C-kd9gqpdrwo4t/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7931175",
@@ -5288,7 +5530,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8C%80%EC%96%B4%EB%82%9A%EC%8B%9C-ngd6by4whgrn/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7919052",
@@ -5318,7 +5561,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8C%80%EC%9A%B0%EB%82%9A%EC%8B%9C-gijqokpi2uwb/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-1794143",
@@ -5345,7 +5589,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8C%80%EC%9A%B0%EC%A1%B0%EA%B5%AC%EC%82%AC-orvgh5yo3aki/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7935142",
@@ -5372,7 +5617,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8C%80%ED%95%AD%EB%82%9A%EC%8B%9C-4f4o41nzuo1v/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7941292",
@@ -5399,7 +5645,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8C%80%ED%9D%A5%EB%82%9A%EC%8B%9C%EC%8A%88%ED%8D%BC-65ack1vyp1fk/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7961762",
@@ -5429,7 +5676,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8D%95%EC%84%B1%EB%82%9A%EC%8B%9C-mfk6rvfqtdy2/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2646811",
@@ -5456,7 +5704,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8D%95%EC%B2%9C%EB%82%9A%EC%8B%9C-4u4iy4hbeiue/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7018089",
@@ -5483,7 +5732,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8D%95%EC%B2%9C%EB%82%9A%EC%8B%9C-nwq772xtk3wr/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7971155",
@@ -5513,7 +5763,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8D%95%ED%95%98%EB%82%9A%EC%8B%9C-jdbvxemp9u41/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-17543349",
@@ -5543,7 +5794,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8F%99%EC%83%81%EB%82%9A%EC%8B%9C-25g1nwasv1e9/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-5604062",
@@ -5570,7 +5822,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8F%99%EC%84%9C%EB%82%9A%EC%8B%9C%ED%94%84%EB%9D%BC%EC%9E%90-vyg9hw69rk4f/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8001432",
@@ -5597,7 +5850,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8F%99%EC%84%B1%EB%82%9A%EC%8B%9C%EB%A7%88%ED%8A%B8-3tinvmnp2jvj/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12902683",
@@ -5624,7 +5878,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8F%99%EC%84%B1%EB%82%9A%EC%8B%9C%EB%A7%88%ED%8A%B8-hmi165pnyquc/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2778835",
@@ -5654,7 +5909,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8F%99%EC%A7%84%EB%82%9A%EC%8B%9C-n6qqeumick8k/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-3167273",
@@ -5683,7 +5939,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8F%99%EC%A7%84%EB%82%9A%EC%8B%9C%EB%A7%88%ED%8A%B8-simryu4eayki/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-19103421",
@@ -5710,7 +5967,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8F%99%EC%B0%BD%EC%9B%90%EB%82%9A%EC%8B%9C-o9x94bk63eou/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8012127",
@@ -5740,7 +5998,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8F%99%ED%95%B424%EC%8B%9C%EB%82%9A%EC%8B%9C-ps5f64fajgue/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7000408",
@@ -5770,7 +6029,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8F%99%ED%95%B4%EB%82%9A%EC%8B%9C%EC%8A%88%ED%8D%BC-kh1kzmc4y4ey/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8013616",
@@ -5800,7 +6060,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8F%99%ED%95%B4%EB%82%9A%EC%8B%9C%EC%A0%90-w3tr87thk5zu/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7999078",
@@ -5829,7 +6090,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8F%99%ED%95%B4%EC%8A%88%ED%8D%BC%EB%82%9A%EC%8B%9C-fp6pwfkx12r1/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2656843",
@@ -5859,7 +6121,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8F%99%ED%95%B4%ED%94%BC%EC%8B%B1%EB%9E%9C%EB%93%9C-fr3rnn75b5oa/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-6979787",
@@ -5891,7 +6154,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%8F%99%ED%98%B8%EB%82%9A%EC%8B%9C-u54i68yz59e5/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2760834",
@@ -5921,7 +6185,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%91%90%EB%A6%AC%ED%94%BC%EC%8B%B1-vyeasz12sc61/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8023554",
@@ -5948,7 +6213,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%94%94%EC%97%90%EC%9D%B4%EC%B9%98%ED%94%BC%EC%8B%B1-tvxjpc3v4ain/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12608860",
@@ -5978,7 +6244,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%A0%88%EC%A0%84%EB%93%9C%EB%82%9A%EC%8B%9C%EB%A7%88%ED%8A%B8-qwogcmhse2mh/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-17853618",
@@ -6005,7 +6272,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%A3%A8%EC%96%B4%EB%9E%A9-9i154ynfuja3/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-17962438",
@@ -6032,7 +6300,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%A3%A8%EC%96%B4%ED%8C%9C-1hwzt4d3e27q/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-11176861",
@@ -6062,7 +6331,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%A5%98%ED%94%BC%EC%8B%B1-1217nt19fkjv/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-5601075",
@@ -6092,7 +6362,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%A7%88%EB%A6%B0%EC%A1%B0%EA%B5%AC-uyafskipbaac/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8120478",
@@ -6122,7 +6393,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%A7%8C%EB%AC%BC%EB%82%9A%EC%8B%9C-5q37cegh9qjh/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8117175",
@@ -6149,7 +6421,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%A7%8C%EC%84%B1%EC%8A%88%ED%8D%BC%EB%82%9A%EC%8B%9C-zbr1mzqev2f9/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10872704",
@@ -6179,7 +6452,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%A7%8C%EC%96%B4%EB%82%9A%EC%8B%9C-k6t8djvcgnou/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-3062686",
@@ -6206,7 +6480,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%A7%A4%EC%9D%BC%EB%82%9A%EC%8B%9C-nejndi44om2i/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8153988",
@@ -6236,7 +6511,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%AA%85%EB%9E%91%EB%82%9A%EC%8B%9C%EC%A0%90-wzvbuahkb42r/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-11270977",
@@ -6266,7 +6542,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%AA%85%EB%9E%91%EB%82%9A%EC%8B%9C%EC%A0%90-ccvvsdchcish/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8158857",
@@ -6296,7 +6573,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%AA%85%EC%9D%B8%EB%82%9A%EC%8B%9C-hxn5yitawy9i/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8198041",
@@ -6326,7 +6604,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%AF%B8%EB%81%BC-6r1q2hjknyry/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12456497",
@@ -6356,7 +6635,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%AF%B8%EB%81%BC%EC%84%BC%ED%83%80-ozvjty3r5rrg/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8217306",
@@ -6386,7 +6666,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%AF%B8%EC%8A%A4%ED%84%B0%EB%A6%AC%ED%94%BC%EC%8B%B1-%EB%A0%88%EB%93%9C%ED%8E%84%EC%8A%A4%EB%B6%80%EC%82%B0-ouzncnrrhmyb/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8211203",
@@ -6416,7 +6697,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%AF%B8%EC%9A%B0%ED%94%BC%EC%8B%B1-u43mdg57dmo4/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-3121988",
@@ -6446,7 +6728,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B0%94%EB%8B%A4%EB%82%9A%EC%8B%9C-uepv7mfb4akj/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2157598",
@@ -6476,7 +6759,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B0%94%EB%8B%A4%EB%82%9A%EC%8B%9C%EC%B1%84%EB%B9%84-r8pyxhmg6chg/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-18866576",
@@ -6506,7 +6790,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B0%94%EB%8B%A4%EB%82%9A%EC%8B%9C%ED%83%90%EC%82%AC-heswv1r4gxy7/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8216227",
@@ -6535,7 +6820,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B0%94%EB%8B%A4%EB%82%9A%EC%8B%9C%ED%84%B0-p692e867hnma/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12864447",
@@ -6565,7 +6851,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B0%94%EC%9C%84%EC%84%AC%EB%82%9A%EC%8B%9C-9v2i98g47k66/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8244143",
@@ -6592,7 +6879,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B0%98%EB%8F%84%EB%82%9A%EC%8B%9C-atcoasuj3p36/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13044494",
@@ -6619,7 +6907,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B0%98%EB%8F%84%EB%82%9A%EC%8B%9C-vuf3rx5ttpxc/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8241059",
@@ -6649,7 +6938,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B0%A9%EC%96%B4%EC%A7%84%EB%82%9A%EC%8B%9C-cmvy8ejwdvxn/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2917375",
@@ -6679,7 +6969,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B0%A9%EC%9A%B8%EB%82%9A%EC%8B%9C-14gyma1j8wtf/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8249763",
@@ -6708,7 +6999,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B0%B1%EA%B4%91%EB%82%9A%EC%8B%9C%ED%94%84%EB%9D%BC%EC%9E%90-ugwoqivokcif/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8255585",
@@ -6738,7 +7030,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B0%B1%EC%82%B0%EB%A0%88%EC%A0%B8%EB%82%9A%EC%8B%9C-t18zwqiuho82/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8252047",
@@ -6770,7 +7063,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B0%B1%ED%8F%AC%EB%82%9A%EC%8B%9C%ED%94%84%EB%9D%BC%EC%9E%90-1kvw6ayieunk/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13359773",
@@ -6797,7 +7091,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B3%B8%EC%A0%84%EB%82%9A%EC%8B%9C-3gnjns8gftf4/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8315154",
@@ -6827,7 +7122,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B6%80%EC%82%B0%EB%82%9A%EC%8B%9C-18spdgediina/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12627679",
@@ -6857,7 +7153,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B6%80%EC%82%B0%EB%82%9A%EC%8B%9C-dkr9746n8xf5/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12308706",
@@ -6887,7 +7184,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B6%95%EC%96%B4%EC%84%B8%EC%83%81-4dcbwy2qh5r9/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8357617",
@@ -6914,7 +7212,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B9%84%EC%9B%90%EC%8A%88%ED%8D%BC%EB%82%9A%EC%8B%9C-v3bbuge2uzr7/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-18682125",
@@ -6941,7 +7240,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B9%8C%EB%9F%B0%ED%94%BC%EC%8B%9C%EC%B9%B4%ED%8E%98-%EA%B0%80%EC%95%BC%EC%A0%90-szrhyuzvk9up/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8370429",
@@ -6970,7 +7270,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EB%B9%B5%EB%B9%B5%EB%82%9A%EC%8B%9C%EB%A7%88%ED%8A%B8-jut8eqo5whb7/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13022604",
@@ -6997,7 +7298,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%82%BC%EC%98%A4%EB%82%9A%EC%8B%9C-w43h9988xvsj/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13038762",
@@ -7024,7 +7326,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%82%BC%EC%9B%90%EB%82%9A%EC%8B%9C-igud69k88ajo/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8389242",
@@ -7056,7 +7359,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%82%BC%EC%9D%BC%EB%82%9A%EC%8B%9C-1t499vu9p3q4/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8392179",
@@ -7086,7 +7390,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%82%BC%ED%8F%AC%EC%B2%AD%ED%95%B4%EB%82%9A%EC%8B%9C-reo81i1ubwss/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-18306283",
@@ -7115,7 +7420,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%83%81%EC%83%81%EB%82%9A%EC%8B%9C%ED%84%B0-vufi8p6khm1e/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-5325710",
@@ -7145,7 +7451,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%83%88%EB%B6%80%EC%82%B0%EB%82%9A%EC%8B%9C-fgdjmnt8kxpd/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8408940",
@@ -7175,7 +7482,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%83%88%EB%B6%80%EC%82%B0%EB%82%9A%EC%8B%9C-dcbg98v9pexa/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10783567",
@@ -7205,7 +7513,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%83%88%EB%B6%80%EC%82%B0%EB%82%9A%EC%8B%9C-uammftgjhok8/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2615001",
@@ -7232,7 +7541,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%83%88%EC%84%9C%EC%9A%B8%EB%82%9A%EC%8B%9C-ss2mbvxfvedg/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8406203",
@@ -7262,7 +7572,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%83%88%EC%8B%9C%EB%8C%80%EB%82%9A%EC%8B%9C-15cm5j8og17s/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8411114",
@@ -7289,7 +7600,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%83%88%EC%9E%A5%EC%9C%A0%EB%82%9A%EC%8B%9C-1udwjokr1knm/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-1532699",
@@ -7316,7 +7628,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%83%88%EC%9E%A5%EC%9C%A0%EB%82%9A%EC%8B%9C%ED%94%84%EB%9D%BC%EC%9E%90-81aimvg8jy3c/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8412312",
@@ -7343,7 +7656,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%83%88%EC%A7%84%ED%95%B4%EB%82%9A%EC%8B%9C-dvjr71q49e37/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8456737",
@@ -7370,7 +7684,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%84%B8%EB%B8%90%EB%82%9A%EC%8B%9C-s2v4fs2jyttd/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10934752",
@@ -7397,7 +7712,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%84%B8%EC%9D%BC%ED%94%BC%EC%89%AC-sailfish-tdet39zbogrb/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2766370",
@@ -7427,7 +7743,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%84%B8%EC%A2%85%EB%82%9A%EC%8B%9C%EB%A7%88%ED%8A%B8-yc9s9iksi9vv/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8469990",
@@ -7457,7 +7774,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%84%B8%EC%A2%85%EB%82%9A%EC%8B%9C%EB%A7%88%ED%8A%B8-bzxjryafgzgi/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13412241",
@@ -7487,7 +7805,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%84%B8%EC%A2%85%EB%82%9A%EC%8B%9C%EB%A7%88%ED%8A%B8-wagckdydka7n/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-15661259",
@@ -7514,7 +7833,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%84%B8%EC%A2%85%EB%82%9A%EC%8B%9C%EC%9C%A0%ED%86%B5%EC%84%BC%ED%83%80-3tm51pitqqqk/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8514229",
@@ -7541,7 +7861,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%88%98%EC%A7%80%EB%82%9A%EC%8B%9C%EC%9C%A0%ED%86%B5-gjunio5gvgum/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-11184311",
@@ -7570,7 +7891,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%88%98%EC%A7%80%EB%82%9A%EC%8B%9C%ED%94%84%EB%9D%BC%EC%9E%90-r8ox8j65y1dx/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8513010",
@@ -7597,7 +7919,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%88%98%EC%B9%98%EB%82%9A%EC%8B%9C%ED%94%84%EB%9D%BC%EC%9E%90%EC%88%98%ED%8D%BC-ic625ubgb2g3/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8547578",
@@ -7629,7 +7952,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%8A%A4%ED%81%AC%EB%A6%B0%EB%82%9A%EC%8B%9C%EA%B0%80%EB%96%B3%EB%8B%A4-toenixsr1djm/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8552155",
@@ -7659,7 +7983,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%8A%AC%EB%8F%84%EB%82%9A%EC%8B%9C-961mg14owvxo/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13538208",
@@ -7689,7 +8014,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%8B%9C%EC%95%A0%ED%8B%80%ED%94%BC%EC%8B%B1-c9imxnrrmicr/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8565138",
@@ -7716,7 +8042,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%8B%A0%EB%82%9C%ED%9D%AC%EB%82%9A%EC%8B%9C-m7kjtg9v752x/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2931616",
@@ -7743,7 +8070,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%8B%A0%EC%84%B1%EB%82%9A%EC%8B%9C-5685hgyxzoe3/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-3196568",
@@ -7770,7 +8098,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%8B%A0%EC%84%B1%EB%82%9A%EC%8B%9C-7aqkq14ftmmx/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-16044969",
@@ -7799,7 +8128,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%94%EB%8B%A4%EB%82%9A%EC%8B%9C-b3ctj4w1g6d5/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8576154",
@@ -7829,7 +8159,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%8B%A0%EC%8B%A0%EB%82%9A%EC%8B%9C-8k9k2ta3yxa5/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-1685799",
@@ -7856,7 +8187,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%95%84%EC%A7%80%EC%B9%B4-ajika-%EB%82%9A%EC%8B%9C%EC%A4%84-%ED%95%9C%EA%B5%AD%EC%B4%9D%ED%8C%90-kh3du1b4ygnr/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8651930",
@@ -7886,7 +8218,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%95%84%EC%B0%A8%EB%82%9A%EC%8B%9C-da4gw1b15tyq/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2320048",
@@ -7913,7 +8246,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%95%88%EA%B3%A8%EB%82%9A%EC%8B%9C%ED%84%B0-92kt435emvbe/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8671029",
@@ -7943,7 +8277,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%95%A0%EA%B2%BD%EB%82%9A%EC%8B%9C%EC%8A%88%ED%8D%BC-j1rdmv16v83f/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8693232",
@@ -7970,7 +8305,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%96%91%EC%82%B0%EC%84%9D%EA%B3%84%EC%8B%A0%EC%8B%A0%EB%82%9A%EC%8B%9C-ug8n3rmo2usx/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-19049136",
@@ -7997,7 +8333,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%96%91%EC%A7%80%EB%82%9A%EC%8B%9C%EC%8A%88%ED%8D%BC-vdfy9ni83tkw/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2663904",
@@ -8024,7 +8361,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%96%B4%EB%8F%84%EB%82%9A%EC%8B%9C-w6j28z5z2zg2/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8695686",
@@ -8054,7 +8392,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%96%B4%EC%8B%A0%EB%82%9A%EC%8B%9C-cuvmq7fwujtm/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10344086",
@@ -8084,7 +8423,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%96%B4%EC%8B%A0%EB%82%9A%EC%8B%9C-5n28mi4sif77/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-1978033",
@@ -8113,7 +8453,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%97%90%EC%9D%B4%EC%8A%A4%EB%82%9A%EC%8B%9C-foc5k3ewfax3/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8725002",
@@ -8140,7 +8481,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%97%90%EC%9D%B4%EC%8A%A4%ED%94%BC%EC%8B%B1-tgm9xao6ect3/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13482103",
@@ -8170,7 +8512,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%97%90%EC%9D%B4%EC%B9%98%EC%BB%B4%ED%8D%BC%EB%8B%88-%ED%94%BC%EC%8B%B1%EB%A9%94%EC%B9%B4-9i9cf9dbxuay/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-3118046",
@@ -8200,7 +8543,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%97%90%EC%BD%94%ED%94%BC%EC%8B%B1-uh6zqfufpxng/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-17565024",
@@ -8230,7 +8574,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%97%AC%EC%99%95%EA%B0%88%EC%B9%98%EB%B0%94%EB%8A%98-gaoivsvt9b76/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8763799",
@@ -8260,7 +8605,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%97%AD%EC%A0%84%EB%82%9A%EC%8B%9C-mkp6sz7zwwiw/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-19815345",
@@ -8287,7 +8633,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%97%B0%ED%9B%84%EB%82%9A%EC%8B%9C-5yb89f59wre6/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8781654",
@@ -8317,7 +8664,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%97%BF%EC%9F%81%EC%9D%B4%EB%82%9A%EC%8B%9C-%EC%8A%88%ED%8D%BC-brpcb4dhsmdj/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8781140",
@@ -8347,7 +8695,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%98%81%EB%B9%88%EB%82%9A%EC%8B%9C-vopruvkv9i65/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13053814",
@@ -8377,7 +8726,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%98%81%EB%B9%88%EB%82%9A%EC%8B%9C-fque8oae9pu1/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2369580",
@@ -8407,7 +8757,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%98%81%EC%84%A0%EB%82%9A%EC%8B%9C-e3d1w3meu86r/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2677251",
@@ -8434,7 +8785,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%98%A4%EB%9A%9C%EA%B8%B0%EB%82%9A%EC%8B%9C-pghbpkvdj1k1/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-3049382",
@@ -8464,7 +8816,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%98%A4%EC%BC%80%EC%9D%B4%EB%82%9A%EC%8B%9C-mbjf7kqawnyf/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-17327942",
@@ -8491,7 +8844,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%98%A4%EC%BC%80%EC%9D%B4%ED%94%BC%EC%8B%B1-vc874igwyhjf/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-5430539",
@@ -8523,7 +8877,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%98%A8%EC%82%B0%EB%82%9A%EC%8B%9C%ED%95%A0%EC%9D%B8%EB%A7%88%ED%8A%B8-ttrfsi2pryyc/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8835545",
@@ -8553,7 +8908,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%99%80%EB%94%B0%EB%82%9A%EC%8B%9C-8jb3obfnr2ck/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2378642",
@@ -8580,7 +8936,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%99%94%EB%8B%A4%EB%82%9A%EC%8B%9C%EC%A0%90-oywrtdzdhkpm/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8849849",
@@ -8607,7 +8964,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%99%95%EB%82%9A%EC%8B%9C-2kd2jmrtp64e/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8843253",
@@ -8637,7 +8995,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9A%A9%EB%8B%B9%EB%82%9A%EC%8B%9C%EC%8A%88%ED%8D%BC-cu9fs4h4th92/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8845989",
@@ -8664,7 +9023,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9A%A9%EB%A7%88%EB%82%9A%EC%8B%9C-5574fyoy4k26/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-18765184",
@@ -8691,7 +9051,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9A%A9%EB%A7%88%EB%82%9A%EC%8B%9C%EB%A7%88%ED%8A%B8-55tgojtxjojv/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-3002986",
@@ -8718,7 +9079,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9A%A9%EC%82%B0%EB%82%9A%EC%8B%9C-tbcyvwckhf1h/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2874696",
@@ -8748,7 +9110,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9A%A9%EC%9B%90%EC%A0%9C%EC%9D%BC%EB%82%9A%EC%8B%9C-wu5irkhvd27g/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12334051",
@@ -8778,7 +9141,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9A%A9%EC%9B%90%EC%A0%9C%EC%9D%BC%EB%82%9A%EC%8B%9C-jfp4tzwqxpd1/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-7034554",
@@ -8810,7 +9174,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9A%A9%EC%9D%B8%EB%82%9A%EC%8B%9C%ED%95%A0%EC%9D%B8%EB%A7%88%ED%8A%B8-jkpz64q1xuis/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2669410",
@@ -8839,7 +9204,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9A%B0%EB%A6%AC%EB%82%9A%EC%8B%9C-kwg3goczmv5b/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8859048",
@@ -8866,7 +9232,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9A%B0%EB%A6%AC%EB%82%9A%EC%8B%9C-76xhvnf2syc4/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-17709442",
@@ -8896,7 +9263,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9A%B0%EB%A6%AC%ED%94%BC%EC%8B%B1%EC%95%A4%EC%B9%B4%ED%8E%98-oav3c9cum1c5/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13097046",
@@ -8925,7 +9293,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9A%B0%EC%97%B0%EB%82%9A%EC%8B%9C-qhba1vmwdnpv/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8869271",
@@ -8955,7 +9324,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9A%B4%EB%B4%89%EB%82%9A%EC%8B%9C%ED%95%A0%EC%9D%B8%EB%A7%A4%EC%9E%A5-b66sit7y9uf2/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-1484691",
@@ -8982,7 +9352,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9A%B8%EC%82%B0-%EC%B0%8C%EB%82%9A%EC%8B%9C-%EB%A7%A4%EB%8B%88%EC%95%84-rep4cin3n1gn/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8880838",
@@ -9012,7 +9383,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9A%B8%EC%82%B0%EB%82%9A%EC%8B%9C-kunexx5q77ki/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2339935",
@@ -9044,7 +9416,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9A%B8%EC%A3%BC%EB%82%9A%EC%8B%9C-qjpuz2irhztk/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12722615",
@@ -9076,7 +9449,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9A%B8%EC%A3%BC%EB%82%9A%EC%8B%9C-271k3ahazzfw/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8876388",
@@ -9103,7 +9477,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9B%90%EB%82%9A%EC%8B%9C-4buar3899wso/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12313336",
@@ -9130,7 +9505,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9B%90%EB%82%9A%EC%8B%9C-xfu2hi7ipd72/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-3041750",
@@ -9162,7 +9538,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9B%94%EB%82%B4%EB%B0%98%EB%8F%84%EB%82%9A%EC%8B%9C-u9v1cywkkczr/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12273652",
@@ -9191,7 +9568,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9B%94%EC%B2%99%EB%82%9A%EC%8B%9C-xygxkoh27vor/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8896837",
@@ -9221,7 +9599,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9B%94%EC%B2%99%EB%82%9A%EC%8B%9C%EC%A0%90-u6keh25524fe/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8903402",
@@ -9248,7 +9627,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9C%A0%EA%B2%BD%EB%82%9A%EC%8B%9C-rz1ym2pkvqtd/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12732940",
@@ -9275,7 +9655,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9C%A0%EA%B2%BD%EB%82%9A%EC%8B%9C-ru2pp16v1tef/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2337287",
@@ -9302,7 +9683,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9D%80%EC%84%B1%EB%82%9A%EC%8B%9C%EC%8A%88%ED%8D%BC-ia41t1ad7grr/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-11283774",
@@ -9332,7 +9714,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9D%80%EC%9A%B0%ED%94%BC%EC%8B%B1-sq6p6rqdtzno/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8925620",
@@ -9362,7 +9745,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9D%80%ED%8C%8C%EB%82%9A%EC%8B%9C-oh51hbardbw8/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8940050",
@@ -9392,7 +9776,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9D%B4%EA%B8%80%ED%94%BC%EC%8B%B1-zkfzj5c21j55/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12762169",
@@ -9421,7 +9806,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9D%B4%EB%8C%80%EB%AA%85-%ED%94%84%EB%A1%9C%EB%82%9A%EC%8B%9C-gsz6pdd6fn85/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-11613401",
@@ -9448,7 +9834,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9D%B8%ED%84%B0%EB%84%B7%EB%B0%94%EB%8B%A4%EB%82%9A%EC%8B%9C-qf7yfme9grft/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8991619",
@@ -9478,7 +9865,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9D%BC%EA%B4%91%EB%82%9A%EC%8B%9C-zsfxv8awvpt1/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9006448",
@@ -9505,7 +9893,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9E%90%EC%97%B0%EB%82%9A%EC%8B%9C-ngx1uixnqwdb/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-11748181",
@@ -9534,7 +9923,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9E%90%EC%9C%A0%EC%9D%B8%EB%82%9A%EC%8B%9C-ntsw1yk7ck8a/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8996590",
@@ -9561,7 +9951,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9E%A5%EB%B3%B4%EA%B3%A0%EB%82%9A%EC%8B%9C-7nr21y2gfm7u/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-8999894",
@@ -9588,7 +9979,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9E%A5%EC%82%B0%EB%82%9A%EC%8B%9C-otvt3vyn8e2s/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9007803",
@@ -9615,7 +10007,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9E%A5%EC%B2%9C%EB%82%9A%EC%8B%9C-96x4foc7ehnm/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13224718",
@@ -9645,7 +10038,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%9E%A5%ED%98%B8%EB%82%9A%EC%8B%9C-nx22vrsgbtzk/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12415633",
@@ -9675,7 +10069,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A0%95%EC%9D%B8%EC%9C%A0%ED%86%B5%EB%82%9A%EC%8B%9C%EC%A7%B1-cykqu7em3ngt/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-3001431",
@@ -9707,7 +10102,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A0%9C%EC%9D%BC%EB%82%9A%EC%8B%9C-rjmj7e94qsne/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13701274",
@@ -9736,7 +10132,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A0%9C%EC%9D%BC%EB%82%9A%EC%8B%9C-my534khnpirg/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9071349",
@@ -9765,7 +10162,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A1%B0%EB%9D%BC%EC%8A%88%ED%8D%BC-%EB%82%9A%EC%8B%9C-u8whyy3vasc9/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-1812922",
@@ -9792,7 +10190,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A3%BC%EA%B3%A0%EB%B0%9B%EA%B3%A0365%EC%9D%BC-%EB%82%9A%EC%8B%9C-m7hx9gzuo177/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-11913488",
@@ -9821,7 +10220,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A3%BC%EB%82%A8%ED%9C%B4%EA%B2%8C%EB%82%9A%EC%8B%9C-jhwfpgmfk7go/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-5104995",
@@ -9851,7 +10251,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A3%BD%EC%A0%84%EB%82%9A%EC%8B%9C%EB%9E%9C%EB%93%9C%EA%B0%80%EB%93%A0-5yz4yiuwoitg/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9085736",
@@ -9878,7 +10279,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A4%91%EA%B3%A0%EB%82%9A%EC%8B%9C-mbcnti2zt91o/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-19417261",
@@ -9905,7 +10307,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A6%90%EA%B1%B0%EC%9A%B4%EB%82%9A%EC%8B%9C-p7mixck22498/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2470551",
@@ -9932,7 +10335,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A7%84%EB%A1%80%EB%82%9A%EC%8B%9C%ED%8E%B8%EC%9D%98%EC%A0%90-rqa1f3ex4edu/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9127227",
@@ -9959,7 +10363,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A7%84%EB%A7%8C%EB%82%9A%EC%8B%9C-1k7e6qy5147g/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9126586",
@@ -9989,7 +10394,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A7%84%EC%84%B1%EB%82%9A%EC%8B%9C%EC%8A%88%ED%8D%BC-kaseuvo9i32g/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9125641",
@@ -10018,7 +10424,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A7%84%EC%A3%BC%EB%82%9A%EC%8B%9C-5xyweufq6fuf/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9133180",
@@ -10048,7 +10455,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A7%84%EC%A7%84%EB%82%9A%EC%8B%9C-xgzvgp6kxqk9/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12492917",
@@ -10080,7 +10488,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A7%84%ED%95%98%EB%82%9A%EC%8B%9C%EB%A0%88%ED%8F%AC%EC%B8%A0-yhv227wgbivh/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9135133",
@@ -10107,7 +10516,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A7%84%ED%95%B4ok%EB%82%9A%EC%8B%9C-ucfrk2sp148c/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-19443542",
@@ -10134,7 +10544,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%A7%84%ED%95%B4%EB%8C%80%EB%AC%BC%EB%82%9A%EC%8B%9C-pxurufuizxzf/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9145057",
@@ -10163,7 +10574,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%B0%BD%ED%8F%AC%EB%82%9A%EC%8B%9C-55pii3szr8qr/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-11461812",
@@ -10190,7 +10602,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%B2%9C%EC%88%98%EB%82%9A%EC%8B%9C%ED%84%B0-dmdgpf3ti5z3/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9166600",
@@ -10220,7 +10633,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%B2%9C%EC%A7%80%EB%82%9A%EC%8B%9C-ufmgoyv2jdqo/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9170096",
@@ -10250,7 +10664,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%B2%AD%EB%85%84%EB%82%9A%EC%8B%9C-6vrfygpwczci/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10831859",
@@ -10277,7 +10692,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%B2%AD%EB%A5%98%ED%94%BC%EC%8B%B1-zq7ecui1fkfu/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13026294",
@@ -10307,7 +10723,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%B2%AD%ED%98%B8%EB%82%9A%EC%8B%9C-cfmx663nz6az/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9187161",
@@ -10334,7 +10751,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%B4%88%EC%9B%90%EB%82%9A%EC%8B%9C-xcvui6776qfu/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9182060",
@@ -10364,7 +10782,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%B5%9C%EA%B0%95%EB%82%9A%EC%8B%9C-tdno6zy3yhny/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9191203",
@@ -10393,7 +10812,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%B9%A0%EC%B2%9C%EB%8F%84%EB%82%9A%EC%8B%9C-%EB%A7%88%ED%8A%B8-i46uac9fdbi5/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-11974757",
@@ -10423,7 +10843,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%B9%B4%EC%A0%9C%ED%94%BC%EC%8B%B1-btyx4hfn1c5g/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13208154",
@@ -10453,7 +10874,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%EC%B9%BC%EB%9D%BC%ED%94%BC%EC%8B%B1-zjquxoa8zwkp/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2271727",
@@ -10480,7 +10902,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%82%A4%EC%A6%88%ED%8C%A8%EB%B0%80%EB%A6%AC%EC%8B%A4%EB%82%B4%EB%82%9A%EC%8B%9C%ED%84%B0-dyk6iyi1uef5/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9270738",
@@ -10507,7 +10930,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%83%91%ED%94%BC%EC%8B%B1-q1wdqg8uwnkt/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12902841",
@@ -10534,7 +10958,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%83%9C%EA%B2%BD%EB%82%9A%EC%8B%9C-vywi1dvq2ov1/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2682240",
@@ -10561,7 +10986,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%83%9C%EA%B3%B5%EB%82%9A%EC%8B%9C-24ibsptw4w84/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9276300",
@@ -10590,7 +11016,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%83%9C%EC%A1%B0%EB%82%9A%EC%8B%9C-dtdc8d8y2r6i/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12898060",
@@ -10617,7 +11044,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%84%B8%EB%B3%B4%EB%82%9A%EC%8B%9C-y2ohe3nh27uy/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-11863467",
@@ -10647,7 +11075,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%86%B5%ED%81%B0%EB%82%9A%EC%8B%9C-owadhs2rphrd/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13841633",
@@ -10677,7 +11106,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%8C%8C%EC%9B%8C%ED%94%BC%EC%8B%B1-hyoqdms1r8nk/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9331572",
@@ -10707,7 +11137,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%8C%94%EA%B0%95%EC%82%B0%EB%82%9A%EC%8B%9C-tpzcdu3yxt8d/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-13622642",
@@ -10737,7 +11168,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%8C%BD%ED%94%BC%EC%8B%9C%EC%B9%B4%ED%8E%98-%EB%A7%8C%EB%8D%95%EC%A0%90-53wjhegk64d8/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-19270512",
@@ -10764,7 +11196,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%8F%AC%EC%84%B8%EC%9D%B4%EB%8F%88%EB%82%9A%EC%8B%9C-6hsus9sfkyng/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2475979",
@@ -10791,7 +11224,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%8F%AC%EC%9D%B8%ED%8A%B8%EB%82%9A%EC%8B%9C-uiy9eeaigaje/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2908094",
@@ -10821,7 +11255,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%94%84%EB%A1%9C%EB%82%9A%EC%8B%9C-p3p4t7dk1st2/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9378256",
@@ -10848,7 +11283,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%94%8C%EB%A0%88%EC%9D%B4%EB%82%9A%EC%8B%9C%EC%B9%B4%ED%8E%98-3ipjq9928j2u/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-17814903",
@@ -10878,7 +11314,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%94%BC%EC%8B%B1%EB%93%9C%EB%9D%BC%EB%A7%88-x69cfyhq1sgh/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-6632845",
@@ -10905,7 +11342,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%94%BC%EC%8B%B1%EB%94%94%EC%9E%90%EC%9D%B8-irbdm1t6isku/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-11184166",
@@ -10932,7 +11370,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%94%BC%EC%8B%B1%EB%A7%88%EC%8A%A4%ED%84%B0%EC%A6%88%EB%82%9A%EC%8B%9C%EB%B0%B1%ED%99%94%EC%A0%90-4tq8gmvyms7y/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10535732",
@@ -10959,7 +11398,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%94%BC%EC%8B%B1%EB%AF%B8%EB%9E%98-y4deddst2nk4/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-483394",
@@ -10986,7 +11426,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%94%BC%EC%8B%B1%EC%8A%A4%ED%86%A0%EB%A6%AC%EB%82%9A%EC%8B%9C%EC%B9%B4%ED%8E%98-cufvu9gfi2ed/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-11015672",
@@ -11016,7 +11457,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%94%BC%EC%8B%B1%EC%8A%A4%ED%8E%98%EC%85%9C-hs54zct21s22/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-1618551",
@@ -11046,7 +11488,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%94%BC%EC%8B%B1%EC%A1%B4-%EB%AF%BC%EB%AC%BC%EC%9E%A5%EC%96%B4-5rqn3rv7mhrm/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9383909",
@@ -11076,7 +11519,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%94%BC%EC%8B%B1%ED%88%AC%EA%B2%8C%EB%8D%94-jrp5ctjgoxv9/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9383986",
@@ -11106,7 +11550,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%94%BC%EC%8B%B1%ED%95%98%EC%B8%A0-k5yi5w97det4/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-15684822",
@@ -11136,7 +11581,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%98%EC%9D%B4%EB%82%9A%EC%8B%9C%ED%94%84%EB%9D%BC%EC%9E%90-8q6m87af41ci/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-5422436",
@@ -11163,7 +11609,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%9C%EA%B5%AD%EB%82%9A%EC%8B%9C-z39m94tch74r/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-3217701",
@@ -11190,7 +11637,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%9C%EB%A6%BC%EB%82%9A%EC%8B%9C%ED%94%84%EB%9D%BC%EC%9E%90-z1eu2cdf6epa/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12214451",
@@ -11219,7 +11667,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%9C%EB%B0%94%EB%8B%A4%EB%82%9A%EC%8B%9C-yfpr1r7mjtnn/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10302299",
@@ -11249,7 +11698,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%9C%EC%98%81%EB%82%9A%EC%8B%9C-yz28abm6nbsg/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12916838",
@@ -11279,7 +11729,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%9C%EC%A7%84%EB%82%9A%EC%8B%9C-ou8qqnuqz65h/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-6677231",
@@ -11309,7 +11760,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%9C%EC%A7%84%EB%82%9A%EC%8B%9C-%EC%B2%AD%ED%95%99%EC%A0%90-kgrfr4a3c7ke/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2576979",
@@ -11336,7 +11788,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%9C%ED%81%90%ED%94%BC%EC%8B%B1-fxzy3w6jemwh/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-6895050",
@@ -11363,7 +11816,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%A8%EC%95%88%EB%8C%80%EB%AC%BC%EB%82%9A%EC%8B%9C-xbp4j5uvt8ef/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10737285",
@@ -11393,7 +11847,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%B4%EA%B7%BCfishing-q8nqk48i73vv/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9458787",
@@ -11423,7 +11878,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%B4%EB%A3%A1%EC%A1%B0%EA%B5%AC-md81iu81q67y/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9464541",
@@ -11455,7 +11911,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%B4%EB%A7%9E%EC%9D%B4%ED%8E%B8%EC%9D%98%EC%A0%90%EB%82%9A%EC%8B%9C-sh3i3t41vaz1/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9460501",
@@ -11485,7 +11942,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%B4%EC%86%A1%EB%82%9A%EC%8B%9C-29ahr2efvi3f/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12904659",
@@ -11515,7 +11973,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%B4%EC%9B%90%ED%94%BC%EC%8B%B1%EB%A7%88%ED%8A%B8-gbd4uht7i6eu/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9452778",
@@ -11542,7 +12001,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%B4%EC%A0%81%EC%99%95%EC%8B%A4%EB%82%B4%EB%82%9A%EC%8B%9C%EC%B9%B4%ED%8E%98-9wzysshczfwy/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9453683",
@@ -11569,7 +12029,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%B4%EC%A1%B0%EB%82%9A%EC%8B%9C-bmd4jpptz7vu/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9453693",
@@ -11596,7 +12057,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%B4%EC%A1%B0%EB%82%9A%EC%8B%9C%ED%95%A0%EC%9D%B8%EB%A7%88%ED%8A%B8-qospoirqo3ra/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9460947",
@@ -11626,7 +12088,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%95%B4%ED%8F%89%EC%B1%84%EB%82%9A%EA%B8%B0-mj6e5rhjb2ag/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2361449",
@@ -11655,7 +12118,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%97%88%EC%98%81%EA%B5%AD%EB%B0%94%EB%8B%A4%EB%82%9A%EC%8B%9C-w2uqn5o611tj/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9490084",
@@ -11685,7 +12149,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%98%84%EC%A7%84%EB%82%9A%EC%8B%9C-nug4aixq96cr/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9490599",
@@ -11715,7 +12180,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%98%95%EC%A0%9C%EB%82%9A%EC%8B%9C-b5b2ycbgii93/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9490619",
@@ -11745,7 +12211,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%98%95%EC%A0%9C%EB%82%9A%EC%8B%9C-az7icr445f1d/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-10006715",
@@ -11775,7 +12242,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%98%95%EC%A0%9C%EB%82%9A%EC%8B%9C-o3h4hice6iu6/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9490712",
@@ -11805,7 +12273,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%98%95%EC%A0%9C%EB%82%9A%EC%8B%9C%EB%A7%88%ED%8A%B8-dm2vxvyn6w8y/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9499241",
@@ -11835,7 +12304,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%98%B8%EC%95%BC%EA%B3%B5%EB%B0%A9-%ED%98%B8%EC%95%BC%EB%8F%84%EB%AF%B8%ED%94%BC%EC%8B%B1%EC%83%B5-cn97hu94pm1t/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-18876283",
@@ -11865,7 +12335,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%98%B8%EC%95%BC%EB%8F%84%EB%AF%B8-%ED%94%BC%EC%8B%B1%EC%83%B5-8tawhxho83pw/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-2990627",
@@ -11892,7 +12363,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%99%8D%EB%8F%84%EB%82%9A%EC%8B%9C-43jwbthz9wrn/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-9525818",
@@ -11919,7 +12391,8 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%99%9C%EC%A3%BC%EB%A1%9C%EB%82%9A%EC%8B%9C-%EB%93%B1%EC%82%B0-vbz75vwgaars/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   },
   {
     "id": "shop-dg-12173835",
@@ -11946,6 +12419,7 @@
     "rating": null,
     "review_count": 0,
     "daangn_url": "https://www.daangn.com/kr/local-profile/%ED%99%A9%EA%B8%88%EB%82%9A%EC%8B%9C%ED%84%B0-xcd23r1u3r4w/",
-    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)"
+    "source": "당근 비즈프로필 크롤링(팀 수집, 2026-11-28)",
+    "featured": false
   }
 ]
