@@ -18,7 +18,7 @@ void main() {
     await tester.pumpWidget(FishingApp());
     final navigator = tester.state<NavigatorState>(find.byType(Navigator));
     // 홈 → 출조 준비 → 장비 목록 → 낚싯대 → 예약 확인 → 장비 세팅 단계
-    for (final route in ['welcome', 'catalog', 'rod', 'booking', 'guide-rig']) {
+    for (final route in ['welcome', 'catalog', 'rod', 'booking', 'setup-step-2']) {
       navigator.pushNamed('/$route');
       await tester.pumpAndSettle();
     }
