@@ -1,0 +1,25 @@
+name: first_fishing
+description: 부산 해운대 첫낚시 가이드
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ^3.10.7
+dependencies:
+  flutter:
+    sdk: flutter
+  image_picker: ^1.2.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/art/
+    - assets/screens/
+    - assets/fonts/OFL.txt
+  fonts:
+    - family: Noto Sans KR
+      fonts:
+        - asset: assets/fonts/NotoSansKR.ttf
