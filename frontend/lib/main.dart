@@ -5,7 +5,7 @@ import 'data_api.dart';
 import 'demo_place.dart';
 import 'design.dart';
 import 'screen.dart';
-import 'guide.dart';
+import 'setup_guide.dart';
 import 'trip.dart';
 
 Future<void> main() async {
@@ -54,12 +54,15 @@ class _FishingAppState extends State<FishingApp> {
     onGenerateRoute: (settings) {
       final name = (settings.name ?? '/').split('/').last;
       final route = name.isEmpty ? 'home' : name;
+      final step = route.startsWith('setup-step-')
+          ? int.tryParse(route.substring('setup-step-'.length))
+          : null;
       return MaterialPageRoute<void>(
         settings: settings,
         builder: (_) => switch (route) {
           // Screens built in code; every other route is a Figma JSON screen.
           'booking' => BookingScreen(trip: trip),
-          _ when isGuideRoute(route) => guideScreenFor(route, trip),
+          _ when step != null => SetupStepScreen(index: step, trip: trip),
           _ => FishingScreen(route: route, catalog: catalog, trip: trip),
         },
       );
