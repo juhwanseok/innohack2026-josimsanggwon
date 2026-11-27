@@ -11,6 +11,7 @@ import 'design.dart';
 import 'fish_api.dart';
 import 'home_button.dart';
 import 'kit.dart';
+import 'knot_guide_screen.dart';
 import 'osm_map.dart';
 import 'trip.dart';
 
@@ -512,7 +513,9 @@ class _FishingScreenState extends State<FishingScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => route == 'knot-guide'
+      ? const KnotGuideScreen()
+      : Scaffold(
     backgroundColor: route == 'aquarium'
         ? const Color(0xff0f2740)
         : Palette.page,
