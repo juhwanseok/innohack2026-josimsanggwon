@@ -8,7 +8,7 @@
     "water_types": ["sea"],
     "phone": "000-0000-0000",
     "hours": "06:00-20:00",
-    "spot_ids": ["spot-sea-1"]
+    "spot_ids": ["spot-202032800001000001"]
   },
   {
     "id": "shop-2",
@@ -19,6 +19,6 @@
     "water_types": ["fresh"],
     "phone": "000-0000-0000",
     "hours": "07:00-19:00",
-    "spot_ids": ["spot-fresh-1"]
+    "spot_ids": ["spot-202134000001000002"]
   }
 ]
