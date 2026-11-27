@@ -8,6 +8,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 
 load_dotenv()
@@ -26,6 +27,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# 앱 화면(글꼴 10MB, 렌더링 엔진 7MB, 코드 3MB)과 사진 판별 결과(base64)를 압축해서 보낸다.
+# 아이폰이 처음 열 때 받는 양이 절반 아래로 줄어든다.
+app.add_middleware(GZipMiddleware, minimum_size=1024, compresslevel=5)
 
 app.include_router(fish_router)
 app.include_router(data_router)

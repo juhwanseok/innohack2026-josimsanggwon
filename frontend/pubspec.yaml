@@ -1,5 +1,5 @@
 name: first_fishing
-description: 동남권 여행객을 위한 첫낚시 가이드
+description: 달수 - 동남권 여행객을 위한 낚시 가이드
 publish_to: none
 version: 1.0.0+1
 environment:

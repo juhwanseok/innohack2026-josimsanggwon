@@ -66,6 +66,9 @@ class FishingTrip {
   /// 마지막으로 보여 준 지도 — 전체 화면 지도가 같은 내용을 크게 보여 준다.
   MapSpec? lastMap;
 
+  /// lastMap이 어느 화면의 지도였는지 ('rental-map', 'spots', 'photo-map').
+  String? lastMapRoute;
+
   /// 지금 판별 결과를 어항에 이미 담았는지 (두 번 담기지 않게).
   bool saved = false;
 

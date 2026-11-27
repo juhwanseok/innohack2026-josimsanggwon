@@ -21,12 +21,22 @@ class _BookingScreenState extends State<BookingScreen> {
   @override
   void initState() {
     super.initState();
-    if (trip.cart.isEmpty) trip.add(trip.recommended);
+    _prepare();
+  }
+
+  /// 가게 가격을 받은 뒤에 추천 장비를 담는다 (가격을 받기 전에 정하면 엉뚱한 장비가 담긴다).
+  Future<void> _prepare() async {
+    final id = trip.data.selectedShopId;
+    if (id != null) await trip.data.loadDetail(id);
+    if (!mounted) return;
+    setState(() {
+      if (trip.cart.isEmpty) trip.add(trip.recommended);
+    });
   }
 
   @override
   Widget build(BuildContext context) => DesignFrame(
-    header: const FlowHeader(crumb: '첫 낚시 / 예약', step: 4, total: 5),
+    header: const FlowHeader(crumb: '달수 / 예약', step: 4, total: 5),
     body: ListView(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
       children: [
@@ -105,7 +115,12 @@ class _BookingScreenState extends State<BookingScreen> {
                 color: Palette.body,
               ),
             ),
-            label(won(trip.total), 22, weight: FontWeight.w700, line: 32),
+            label(
+              trip.total == 0 && trip.unpricedKinds > 0 ? '가격 문의' : won(trip.total),
+              22,
+              weight: FontWeight.w700,
+              line: 32,
+            ),
           ],
         ),
         const SizedBox(height: 6),
