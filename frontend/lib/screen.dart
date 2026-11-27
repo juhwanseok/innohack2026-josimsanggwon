@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'design.dart';
+import 'knot_guide_screen.dart';
 
 class FishingTrip {
   final choices = <String, int>{};
@@ -141,64 +142,67 @@ class _FishingScreenState extends State<FishingScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xffeef3f6),
-    body: FutureBuilder<DesignLayer>(
-      future: widget.catalog.load(route),
-      builder: (context, snapshot) {
-        if (snapshot.hasError) {
-          return Center(
-            child: TextButton(
-              onPressed: () => move('home'),
-              child: const Text('홈으로 돌아가기'),
-            ),
-          );
-        }
-        if (!snapshot.hasData) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        final screen = snapshot.requireData;
-        selectionFrame = findLayer(screen, '선택 테두리');
-        final hasDeviceStatusBar = MediaQuery.viewPaddingOf(context).top > 0;
-        return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: SystemUiOverlayStyle.dark,
-          child: SafeArea(
-            child: LayoutBuilder(
-              builder: (context, viewport) {
-                final scale = math.min(viewport.maxWidth / 390, 1.0);
-                final height = viewport.maxHeight / scale;
-                return Center(
-                  child: SizedBox(
-                    width: 390 * scale,
-                    height: viewport.maxHeight,
-                    child: FittedBox(
-                      alignment: Alignment.topCenter,
-                      fit: BoxFit.fill,
-                      child: SizedBox(
-                        width: 390,
-                        height: height,
-                        child: ColoredBox(
-                          color: Colors.white,
-                          child: Column(
-                            children: [
-                              for (final section in screen.children)
-                                if (!hasDeviceStatusBar ||
-                                    section.name != '시스템 상태바')
-                                  sectionWidget(section),
-                            ],
+  Widget build(BuildContext context) {
+    if (route == 'knot-guide') return const KnotGuideScreen();
+    return Scaffold(
+      backgroundColor: const Color(0xffeef3f6),
+      body: FutureBuilder<DesignLayer>(
+        future: widget.catalog.load(route),
+        builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return Center(
+              child: TextButton(
+                onPressed: () => move('home'),
+                child: const Text('홈으로 돌아가기'),
+              ),
+            );
+          }
+          if (!snapshot.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          final screen = snapshot.requireData;
+          selectionFrame = findLayer(screen, '선택 테두리');
+          final hasDeviceStatusBar = MediaQuery.viewPaddingOf(context).top > 0;
+          return AnnotatedRegion<SystemUiOverlayStyle>(
+            value: SystemUiOverlayStyle.dark,
+            child: SafeArea(
+              child: LayoutBuilder(
+                builder: (context, viewport) {
+                  final scale = math.min(viewport.maxWidth / 390, 1.0);
+                  final height = viewport.maxHeight / scale;
+                  return Center(
+                    child: SizedBox(
+                      width: 390 * scale,
+                      height: viewport.maxHeight,
+                      child: FittedBox(
+                        alignment: Alignment.topCenter,
+                        fit: BoxFit.fill,
+                        child: SizedBox(
+                          width: 390,
+                          height: height,
+                          child: ColoredBox(
+                            color: Colors.white,
+                            child: Column(
+                              children: [
+                                for (final section in screen.children)
+                                  if (!hasDeviceStatusBar ||
+                                      section.name != '시스템 상태바')
+                                    sectionWidget(section),
+                              ],
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             ),
-          ),
-        );
-      },
-    ),
-  );
+          );
+        },
+      ),
+    );
+  }
 
   Widget sectionWidget(DesignLayer section) {
     if (section.name.contains('세로 스크롤')) {
