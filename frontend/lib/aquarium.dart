@@ -72,11 +72,14 @@ class AquariumRecord {
       '${caughtAt.hour.toString().padLeft(2, '0')}:'
       '${caughtAt.minute.toString().padLeft(2, '0')}';
 
-  String get dangerLabel => switch (danger) {
-    'poison' => '먹으면 위험해요',
-    'spine' => '가시 조심',
-    _ => '특별한 위험은 없어요',
-  };
+  /// 어종을 모르는 기록은 '위험 없음'이라고 하면 안 된다 (독 있는 어종과 닮았을 수 있다).
+  String get dangerLabel => classId == null
+      ? '위험 여부를 알 수 없어요'
+      : switch (danger) {
+          'poison' => '먹으면 위험해요',
+          'spine' => '가시 조심',
+          _ => '특별한 위험은 없어요',
+        };
 }
 
 /// 폰 안에 저장된 어항 기록 (최신순). 앱을 껐다 켜도 유지된다.

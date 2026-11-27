@@ -1,4 +1,4 @@
-# 시연용: 백엔드 서버 + Cloudflare 임시 터널을 함께 켠다.
+﻿# 시연용: 백엔드 서버 + Cloudflare 임시 터널을 함께 켠다.
 # 실행: powershell -ExecutionPolicy Bypass -File backend\start_demo.ps1
 # 끄기: 이 창에서 Ctrl+C (서버와 터널이 함께 꺼진다)
 #
@@ -33,13 +33,20 @@ try {
     }
     if (-not $url) { throw "터널 주소를 받지 못했습니다. 로그: $log" }
 
-    Write-Host "3) 모델 미리 불러오기 (첫 요청은 10초 정도 걸림)"
-    try { Invoke-RestMethod "http://127.0.0.1:$port/fish/classes" -TimeoutSec 60 | Out-Null } catch {}
+    Write-Host "3) 모델 미리 불러오기 (처음에는 10초쯤 걸림)"
+    try {
+        Invoke-RestMethod "http://127.0.0.1:$port/fish/warmup" -TimeoutSec 180 | Out-Null
+        Write-Host "   준비 완료"
+    } catch { Write-Host "   모델을 미리 불러오지 못했습니다. 첫 사진 판별이 느리거나 실패할 수 있어요: $($_.Exception.Message)" }
+
+    $web = Join-Path (Split-Path -Parent $backend) "frontend\build\web\index.html"
+    $hasApp = Test-Path $web
+    if (-not $hasApp) { Write-Host "   (앱 화면이 없습니다. frontend 폴더에서 flutter build web 을 먼저 하세요)" }
 
     Write-Host ""
     Write-Host "==========================================="
-    Write-Host " 공개 주소: $url"
-    Write-Host " 확인:      $url/health"
+    if ($hasApp) { Write-Host " 아이폰 Safari로 열 주소: $url" }
+    Write-Host " 서버 확인: $url/health"
     Write-Host " API 문서:  $url/docs"
     Write-Host "==========================================="
     Write-Host "끄려면 Ctrl+C"
