@@ -68,7 +68,7 @@ void main() {
       }
     }
 
-    await tester.pumpWidget(const FishingApp());
+    await tester.pumpWidget(FishingApp());
     for (final file in files) {
       final route = file.split('/').last.split('.').first;
       inspect(await catalog.load(route));

@@ -2,10 +2,20 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'aquarium.dart';
 import 'design.dart';
 import 'fish_api.dart';
 
 class FishingTrip {
+  FishingTrip(this.aquarium);
+
+  /// 폰에 저장되는 나의 어항.
+  final AquariumStore aquarium;
+  List<AquariumRecord> get records => aquarium.records;
+
+  /// 지금 판별 결과를 어항에 이미 담았는지 (두 번 담기지 않게).
+  bool saved = false;
+
   final choices = <String, int>{};
   final completed = <int>{};
   int rating = 0;
@@ -85,6 +95,13 @@ class _FishingScreenState extends State<FishingScreen> {
       }
       return;
     }
+    if (target == 'photo-map' &&
+        route == 'estimate' &&
+        trip.fish != null &&
+        !trip.saved) {
+      saveToAquarium();
+      return;
+    }
     if (target == 'review-complete' && trip.rating == 0) {
       ScaffoldMessenger.of(
         context,
@@ -123,27 +140,13 @@ class _FishingScreenState extends State<FishingScreen> {
       return;
     }
     if (!mounted) return;
-    showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => const PopScope(
-        canPop: false,
-        child: AlertDialog(
-          content: Row(
-            children: [
-              CircularProgressIndicator(),
-              SizedBox(width: 20),
-              Expanded(child: Text('물고기를 살펴보는 중이에요…')),
-            ],
-          ),
-        ),
-      ),
-    );
+    showLoading('물고기를 살펴보는 중이에요…');
     try {
       final fish = await identifyFish(photo);
       trip
         ..photo = photo
-        ..fish = fish;
+        ..fish = fish
+        ..saved = false;
       nav.pop();
       if (mounted) move('estimate');
     } on FishApiException catch (e) {
@@ -151,6 +154,103 @@ class _FishingScreenState extends State<FishingScreen> {
       messenger.showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
+
+  void showLoading(String message) => showDialog<void>(
+    context: context,
+    barrierDismissible: false,
+    builder: (_) => PopScope(
+      canPop: false,
+      child: AlertDialog(
+        content: Row(
+          children: [
+            const CircularProgressIndicator(),
+            const SizedBox(width: 20),
+            Expanded(child: Text(message)),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  /// 판별 결과를 나의 어항에 담는다: 현재 위치(GPS)와 가장 가까운 낚시터를 함께 기록한다.
+  Future<void> saveToAquarium() async {
+    final fish = trip.fish!;
+    final nav = Navigator.of(context);
+    showLoading('내 어항에 담는 중이에요…');
+    final position = await currentPosition();
+    final spot = position == null
+        ? null
+        : await nearestSpot(position.lat, position.lng);
+    final cutout = fish.cutout == null ? null : await shrinkPng(fish.cutout!);
+    final now = DateTime.now();
+    await trip.aquarium.add(
+      AquariumRecord(
+        id: now.microsecondsSinceEpoch.toString(),
+        nameKo: fish.identified ? fish.title : '확인되지 않은 어종',
+        classId: fish.classId,
+        danger: fish.danger,
+        caughtAt: now,
+        cutoutPng: cutout,
+        lat: position?.lat,
+        lng: position?.lng,
+        spotId: spot?.id,
+        spotName: spot?.name,
+      ),
+    );
+    trip.saved = true;
+    nav.pop();
+    if (mounted) move('photo-map');
+  }
+
+  /// 홈의 "내 어항 N마리"와 사진 지도의 기록 카드를 저장된 기록으로 채운다.
+  String? aquariumLabel(DesignLayer n) {
+    final records = trip.records;
+    if (route == 'home' && n.id == '17:74') return '${records.length}마리';
+    if (route != 'photo-map') return null;
+    final latest = records.isEmpty ? null : records.first;
+    return switch (n.id) {
+      '12:206' =>
+        latest == null
+            ? '아직 남긴 기록이 없어요'
+            : '${latest.when}  ·  ${records.length}개 기록',
+      '12:217' =>
+        latest == null ? '첫 기록을 남겨 보세요' : (latest.spotName ?? '낚시터를 찾지 못했어요'),
+      '12:218' =>
+        latest == null
+            ? '물고기를 찍으면 여기에 쌓여요'
+            : '${latest.nameKo}  ·  ${latest.dangerLabel}',
+      '12:219' =>
+        latest == null
+            ? ''
+            : latest.lat == null
+            ? '위치 권한이 없어 위치는 저장하지 못했어요'
+            : '위도 ${latest.lat!.toStringAsFixed(4)}  ·  경도 ${latest.lng!.toStringAsFixed(4)}',
+      _ => null,
+    };
+  }
+
+  /// 어항 수조에서 헤엄치는 물고기 자리 (수조 350x202 안, 낚싯줄 오른쪽).
+  static const fishSlots = [
+    Offset(178, 76),
+    Offset(244, 104),
+    Offset(160, 124),
+    Offset(238, 58),
+    Offset(200, 146),
+  ];
+
+  List<Widget> aquariumFish() => [
+    for (var i = 0; i < math.min(fishSlots.length, trip.records.length); i++)
+      if (trip.records[i].cutoutPng != null)
+        Positioned(
+          left: fishSlots[i].dx,
+          top: fishSlots[i].dy,
+          width: 92,
+          height: 52,
+          child: _SwimmingFish(
+            child: Image.memory(trip.records[i].cutoutPng!, fit: BoxFit.contain),
+          ),
+        ),
+  ];
 
   /// Estimate screen: the sample texts (감성돔 추정 · 약 24 cm) are replaced
   /// with what the backend actually identified.
@@ -167,6 +267,7 @@ class _FishingScreenState extends State<FishingScreen> {
       '12:197' => fish.noticeTitle,
       '12:198' => fish.notice,
       '12:199' => 'AI 판별 결과라 실제와 다를 수 있어요',
+      'I12:200;12:9' => trip.saved ? '사진 지도 보기' : '내 어항에 담기',
       _ => null,
     };
   }
@@ -297,6 +398,7 @@ class _FishingScreenState extends State<FishingScreen> {
 
   String label(DesignLayer n, bool checked) {
     if (fishLabel(n) case final text?) return text;
+    if (aquariumLabel(n) case final text?) return text;
     if (n.text == '0/5 완료') return '${trip.completed.length}/5 완료';
     if (n.text == '마친 단계에 체크하세요' && trip.completed.length == 5) {
       return '촬영 안내 보기 ›';
@@ -373,6 +475,12 @@ class _FishingScreenState extends State<FishingScreen> {
     // The mascot's white outline is a Figma vector exported without its path,
     // so it would draw as a white rectangle behind the otter.
     if (n.name == '캐릭터 윤곽') return const SizedBox.shrink();
+    // 홈 수조: 담은 물고기가 있으면 샘플 물고기 대신 내가 잡은 물고기를 헤엄치게 한다.
+    if (route == 'home' &&
+        n.id == 'I17:201;17:178' &&
+        trip.records.isNotEmpty) {
+      return const SizedBox.shrink();
+    }
     final art = n.selectedArt != null && (star ?? 6) <= trip.rating
         ? n.selectedArt
         : n.art;
@@ -467,6 +575,22 @@ class _FishingScreenState extends State<FishingScreen> {
                 star: star,
                 checked: checked,
                 hideDefault: hideDefault,
+              ),
+            ),
+          if (route == 'home' && n.id == '17:201') ...aquariumFish(),
+          // 사진 지도: 가장 최근에 담은 물고기 사진을 카드 오른쪽에 보여 준다.
+          if (route == 'photo-map' &&
+              n.id == '12:216' &&
+              trip.records.isNotEmpty &&
+              trip.records.first.cutoutPng != null)
+            Positioned(
+              left: 232,
+              top: 8,
+              width: 104,
+              height: 66,
+              child: Image.memory(
+                trip.records.first.cutoutPng!,
+                fit: BoxFit.contain,
               ),
             ),
           if (selected && choice != 0 && selectionFrame != null)
