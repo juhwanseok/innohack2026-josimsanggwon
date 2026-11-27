@@ -102,7 +102,6 @@ class _KnotGuideScreenState extends State<KnotGuideScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final hasDeviceStatusBar = MediaQuery.viewPaddingOf(context).top > 0;
     return Scaffold(
       backgroundColor: const Color(0xffeef2f6),
       body: SafeArea(
@@ -124,7 +123,6 @@ class _KnotGuideScreenState extends State<KnotGuideScreen> {
                       color: Colors.white,
                       child: Column(
                         children: [
-                          if (!hasDeviceStatusBar) _mockStatusBar(),
                           _chapterHeader(),
                           Expanded(child: _scrollingSteps()),
                           _bottomAction(),
@@ -140,31 +138,6 @@ class _KnotGuideScreenState extends State<KnotGuideScreen> {
       ),
     );
   }
-
-  Widget _mockStatusBar() => SizedBox(
-    height: 48,
-    child: Padding(
-      padding: const EdgeInsets.fromLTRB(20, 7, 18, 0),
-      child: Row(
-        children: [
-          const Text(
-            '9:41',
-            style: TextStyle(
-              color: _ink,
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const Spacer(),
-          const Icon(Icons.signal_cellular_alt_rounded, size: 16, color: _ink),
-          const SizedBox(width: 3),
-          const Icon(Icons.wifi_rounded, size: 16, color: _ink),
-          const SizedBox(width: 3),
-          const Icon(Icons.battery_full_rounded, size: 19, color: _ink),
-        ],
-      ),
-    ),
-  );
 
   Widget _chapterHeader() => SizedBox(
     height: 72,

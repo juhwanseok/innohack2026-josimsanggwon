@@ -104,7 +104,8 @@ void main() {
       final navigator = tester.state<NavigatorState>(find.byType(Navigator));
       navigator.pushReplacementNamed('/$route');
       await tester.pumpAndSettle();
-      expect(find.text('9:41'), findsOneWidget, reason: route);
+      // 디자인에 그려진 가짜 상태 표시줄은 보이지 않는다.
+      expect(find.text('9:41'), findsNothing, reason: route);
       // 홈을 뺀 모든 화면에 홈으로 가는 버튼이 하나 있다.
       expect(
         find.byTooltip('홈으로'),
