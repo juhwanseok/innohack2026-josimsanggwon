@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'design.dart';
+import 'fish_api.dart';
 
 class FishingTrip {
   final choices = <String, int>{};
@@ -13,6 +14,9 @@ class FishingTrip {
 
   /// The last photo taken with the camera button, shown on the result screen.
   Uint8List? photo;
+
+  /// 백엔드가 판별한 결과 (어종·위험도·주의사항·누끼).
+  FishResult? fish;
 }
 
 class FishingScreen extends StatefulWidget {
@@ -99,22 +103,72 @@ class _FishingScreenState extends State<FishingScreen> {
     }
   }
 
-  /// Opens the device camera; a taken photo goes to the estimate screen.
+  /// Opens the device camera, sends the photo to the backend for
+  /// identification, then shows the result on the estimate screen.
   Future<void> capture() async {
     final messenger = ScaffoldMessenger.of(context);
+    final nav = Navigator.of(context);
+    final Uint8List photo;
     try {
       final shot = await ImagePicker().pickImage(
         source: ImageSource.camera,
         maxWidth: 1600,
       );
       if (shot == null) return;
-      trip.photo = await shot.readAsBytes();
-      if (mounted) move('estimate');
+      photo = await shot.readAsBytes();
     } on PlatformException {
       messenger.showSnackBar(
         const SnackBar(content: Text('카메라를 열 수 없어요. 카메라 권한을 확인해 주세요.')),
       );
+      return;
     }
+    if (!mounted) return;
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => const PopScope(
+        canPop: false,
+        child: AlertDialog(
+          content: Row(
+            children: [
+              CircularProgressIndicator(),
+              SizedBox(width: 20),
+              Expanded(child: Text('물고기를 살펴보는 중이에요…')),
+            ],
+          ),
+        ),
+      ),
+    );
+    try {
+      final fish = await identifyFish(photo);
+      trip
+        ..photo = photo
+        ..fish = fish;
+      nav.pop();
+      if (mounted) move('estimate');
+    } on FishApiException catch (e) {
+      nav.pop();
+      messenger.showSnackBar(SnackBar(content: Text(e.message)));
+    }
+  }
+
+  /// Estimate screen: the sample texts (감성돔 추정 · 약 24 cm) are replaced
+  /// with what the backend actually identified.
+  String? fishLabel(DesignLayer n) {
+    final fish = trip.fish;
+    if (route != 'estimate' || fish == null) return null;
+    final percent = '확신 ${(fish.confidence * 100).round()}%';
+    return switch (n.id) {
+      '12:165' => '사진으로 어종을 판별했어요.',
+      '12:167' => fish.title,
+      '12:195' => fish.identified
+          ? '${fish.dangerLabel}  ·  $percent'
+          : '비슷한 후보  ·  ${fish.candidateText}',
+      '12:197' => fish.noticeTitle,
+      '12:198' => fish.notice,
+      '12:199' => 'AI 판별 결과라 실제와 다를 수 있어요',
+      _ => null,
+    };
   }
 
   Future<void> menu() async {
@@ -242,6 +296,7 @@ class _FishingScreenState extends State<FishingScreen> {
   }
 
   String label(DesignLayer n, bool checked) {
+    if (fishLabel(n) case final text?) return text;
     if (n.text == '0/5 완료') return '${trip.completed.length}/5 완료';
     if (n.text == '마친 단계에 체크하세요' && trip.completed.length == 5) {
       return '촬영 안내 보기 ›';
@@ -331,10 +386,14 @@ class _FishingScreenState extends State<FishingScreen> {
     if (icons[n.icon] case final icon?) {
       child = Icon(icon, size: n.box.shortestSide, color: n.fill ?? ink);
     } else if (n.id == '12:168' && trip.photo != null) {
-      // Estimate screen: the photo just taken replaces the sample drawing.
+      // Estimate screen: the background-removed fish (or the photo if the
+      // cutout failed) replaces the sample drawing.
+      final cutout = trip.fish?.cutout;
       child = ClipRRect(
         borderRadius: BorderRadius.circular(12),
-        child: Image.memory(trip.photo!, fit: BoxFit.cover),
+        child: cutout != null
+            ? Image.memory(cutout, fit: BoxFit.contain)
+            : Image.memory(trip.photo!, fit: BoxFit.cover),
       );
     } else if (n.id == '12:248') {
       child = TextFormField(
