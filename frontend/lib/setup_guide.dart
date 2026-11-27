@@ -147,13 +147,12 @@ class _SetupStepScreenState extends State<SetupStepScreen> {
         children: [
           label(
             step.title,
-            26,
+            TypeScale.title1,
             weight: FontWeight.w700,
             color: Palette.title,
-            line: 40,
           ),
           const SizedBox(height: 4),
-          label(_intro(mine), 14, color: Palette.sub, line: 22),
+          label(_intro(mine), TypeScale.body2, color: Palette.sub),
           if (step.methods.length > 1) ...[
             const SizedBox(height: 16),
             ChoiceChips(
@@ -202,7 +201,11 @@ class _SetupStepScreenState extends State<SetupStepScreen> {
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: label(caution, 15, color: Palette.warning, line: 22),
+                    child: label(
+                      caution,
+                      TypeScale.body2,
+                      color: Palette.warning,
+                    ),
                   ),
                 ],
               ),
@@ -265,17 +268,16 @@ class _Instruction extends StatelessWidget {
             ? const Icon(Icons.check, size: 18, color: Palette.primary700)
             : label(
                 '$number',
-                14,
+                TypeScale.body2,
                 weight: FontWeight.w700,
                 color: Palette.primary700,
-                line: 20,
               ),
       ),
       const SizedBox(width: 12),
       Expanded(
         child: Padding(
           padding: const EdgeInsets.only(top: 2),
-          child: label(text, 16, color: Palette.body, line: 24),
+          child: label(text, TypeScale.body1, color: Palette.body),
         ),
       ),
     ],

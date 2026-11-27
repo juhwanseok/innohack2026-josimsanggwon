@@ -28,19 +28,19 @@ class _BookingScreenState extends State<BookingScreen> {
       children: [
         label(
           '예약 내용을 확인해 주세요',
-          26,
+          TypeScale.title1,
           weight: FontWeight.w700,
           color: Palette.title,
-          line: 40,
         ),
         const SizedBox(height: 4),
         label(
           '미포 앞 대여점   ·   ${trip.party}명',
-          14,
+          TypeScale.body2,
           color: Palette.sub,
-          line: 22,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 16),
+        _partyCheck(),
+        const SizedBox(height: 12),
         _InfoCard(
           heading: '수령',
           value: '11월 28일 오전 9시',
@@ -59,13 +59,12 @@ class _BookingScreenState extends State<BookingScreen> {
             Expanded(
               child: label(
                 '대여 장비',
-                20,
+                TypeScale.title2,
                 weight: FontWeight.w700,
                 color: Palette.title,
-                line: 28,
               ),
             ),
-            label('1일 대여료 · 1인 기준', 13, color: Palette.sub, line: 20),
+            label('1일 대여료 · 1인 기준', TypeScale.caption, color: Palette.sub),
           ],
         ),
         const SizedBox(height: 8),
@@ -73,7 +72,7 @@ class _BookingScreenState extends State<BookingScreen> {
         if (trip.cart.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 16),
-            child: label('담은 장비가 없어요.', 15, color: Palette.sub),
+            child: label('담은 장비가 없어요.', TypeScale.body2, color: Palette.sub),
           ),
         Align(
           alignment: Alignment.centerLeft,
@@ -85,7 +84,7 @@ class _BookingScreenState extends State<BookingScreen> {
             icon: const Icon(Icons.add, size: 18, color: Palette.primary700),
             label: label(
               '장비 더 담기',
-              15,
+              TypeScale.body2,
               weight: FontWeight.w700,
               color: Palette.primary700,
             ),
@@ -97,24 +96,24 @@ class _BookingScreenState extends State<BookingScreen> {
             Expanded(
               child: label(
                 '합계  ·  ${trip.party}명 1일',
-                16,
+                TypeScale.body1,
                 weight: FontWeight.w500,
                 color: Palette.body,
               ),
             ),
-            label(won(trip.total), 22, weight: FontWeight.w700, line: 32),
+            label(won(trip.total), TypeScale.title2, weight: FontWeight.w700),
           ],
         ),
         const SizedBox(height: 6),
         label(
           '시연용 가격이에요. 인원에 맞춰 수량을 바꿀 수 있어요.',
-          13,
+          TypeScale.caption,
           color: Palette.sub,
-          line: 20,
         ),
       ],
     ),
     footer: FooterBar(
+      home: true,
       children: [
         AppButton(
           trip.cart.isEmpty ? '장비를 담아 주세요' : '예약 요청하기',
@@ -129,6 +128,60 @@ class _BookingScreenState extends State<BookingScreen> {
     ),
   );
 
+  /// Whether the cart has one rod (and life jacket) for each person.
+  Widget _partyCheck() {
+    final problems = trip.partyMismatches();
+    final ok = problems.isEmpty;
+    return SoftCard(
+      color: ok ? Palette.successBg : Palette.warningBg,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                ok ? Icons.check_circle_outline : Icons.warning_amber_rounded,
+                size: 20,
+                color: ok ? Palette.success : const Color(0xfff59e0b),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: label(
+                  ok
+                      ? '${trip.party}명 인원에 맞게 담았어요'
+                      : '${trip.party}명 인원과 수량이 맞지 않아요',
+                  TypeScale.title3,
+                  weight: FontWeight.w700,
+                  color: ok ? Palette.success : Palette.warning,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          if (ok)
+            label(
+              trip.ownsGear
+                  ? '가진 낚싯대를 쓰신다고 해서 낚싯대 수는 세지 않았어요.'
+                  : '한 사람에 낚싯대 하나씩, ${trip.countOf(FishingTrip.rods)}개예요.',
+              TypeScale.body2,
+              color: Palette.body,
+            ),
+          for (final problem in problems)
+            label('·  $problem', TypeScale.body2, color: Palette.warning),
+          if (!ok) ...[
+            const SizedBox(height: 10),
+            AppButton(
+              '인원에 맞추기',
+              secondary: true,
+              onTap: () => setState(trip.fitToParty),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
   Widget _itemRow(MapEntry<String, int> entry) {
     final gear = gearNamed(entry.key);
     return Container(
@@ -142,13 +195,12 @@ class _BookingScreenState extends State<BookingScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                label(gear.name, 17, weight: FontWeight.w700, line: 26),
+                label(gear.name, TypeScale.title3, weight: FontWeight.w700),
                 label(
                   '${gear.personal ? '1인' : '1개'} ${won(gear.price)}'
                   '  ·  ${won(gear.price * entry.value)}',
-                  13,
+                  TypeScale.caption,
                   color: Palette.sub,
-                  line: 20,
                 ),
               ],
             ),
@@ -179,15 +231,14 @@ class _InfoCard extends StatelessWidget {
       children: [
         label(
           heading,
-          14,
+          TypeScale.body2,
           weight: FontWeight.w700,
           color: const Color(0xff103b70),
-          line: 22,
         ),
         const SizedBox(height: 6),
-        label(value, 18, weight: FontWeight.w700, line: 28),
+        label(value, TypeScale.title3, weight: FontWeight.w700),
         const SizedBox(height: 2),
-        label(note, 13, color: Palette.sub, line: 20),
+        label(note, TypeScale.caption, color: Palette.sub),
       ],
     ),
   );

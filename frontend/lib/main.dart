@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'aquarium.dart';
 import 'booking.dart';
 import 'design.dart';
 import 'screen.dart';
@@ -36,6 +37,7 @@ class _FishingAppState extends State<FishingApp> {
         builder: (_) => switch (route) {
           // Screens built in code; every other route is a Figma JSON screen.
           'booking' => BookingScreen(trip: trip),
+          'aquarium' => const AquariumScreen(),
           _ when step != null => SetupStepScreen(index: step, trip: trip),
           _ => FishingScreen(route: route, catalog: catalog, trip: trip),
         },

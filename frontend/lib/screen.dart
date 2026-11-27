@@ -41,9 +41,19 @@ class _FishingScreenState extends State<FishingScreen> {
   };
   static const stock = 8;
 
+  /// Screens of the "가이드 시작하기" flow; their footers get a home button.
+  static const guideRoutes = {
+    'party',
+    'owned-gear',
+    'rental-map',
+    'catalog',
+    'equipment',
+    'spots',
+    'reservation',
+  };
+
   /// Chapter progress in each header as (step, total); null hides it.
   static const progress = <String, (int, int)?>{
-    'welcome': null,
     'party': null,
     'owned-gear': null,
     'setup': null,
@@ -59,6 +69,9 @@ class _FishingScreenState extends State<FishingScreen> {
     'spots': (3, 5),
     'reservation': (5, 5),
     'reservation-done': (5, 5),
+    'photo-guide': (1, 3),
+    'estimate': (2, 3),
+    'photo-map': (3, 3),
   };
 
   static const icons = {
@@ -70,8 +83,6 @@ class _FishingScreenState extends State<FishingScreen> {
   FishingTrip get trip => widget.trip;
   String get route => widget.route;
 
-  /// The fullscreen aquarium reuses the home screen's tank.
-  String get source => route == 'aquarium' ? 'home' : route;
   int get party => trip.party;
   String get unit => trip.mainItem.endsWith('세트') ? '세트' : '개';
 
@@ -94,13 +105,6 @@ class _FishingScreenState extends State<FishingScreen> {
   @override
   void initState() {
     super.initState();
-    if (route == 'aquarium') {
-      SystemChrome.setPreferredOrientations([
-        DeviceOrientation.landscapeLeft,
-        DeviceOrientation.landscapeRight,
-      ]);
-      SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-    }
     if (route == 'reservation' && !trip.confirmed) {
       approval = Timer(const Duration(seconds: 3), confirm);
     }
@@ -109,10 +113,6 @@ class _FishingScreenState extends State<FishingScreen> {
   @override
   void dispose() {
     approval?.cancel();
-    if (route == 'aquarium') {
-      SystemChrome.setPreferredOrientations([]);
-      SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-    }
     super.dispose();
   }
 
@@ -150,9 +150,15 @@ class _FishingScreenState extends State<FishingScreen> {
         confirm();
         return;
       case 'review-complete' when trip.rating == 0:
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('별점을 선택해 주세요.')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: label(
+              '별점을 선택해 주세요.',
+              TypeScale.body2,
+              color: Colors.white,
+            ),
+          ),
+        );
         return;
       case 'reservation' when route == 'equipment':
         // Menu "장비 선택": rent the chosen item, then pick a spot.
@@ -170,9 +176,11 @@ class _FishingScreenState extends State<FishingScreen> {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(
+          content: label(
             '장바구니에 담았어요  ·  ${gear.name} ${trip.cart[gear.name]}개'
             '  (모두 ${trip.cart.length}종)',
+            TypeScale.body2,
+            color: Colors.white,
           ),
         ),
       );
@@ -216,20 +224,18 @@ class _FishingScreenState extends State<FishingScreen> {
                   Expanded(
                     child: label(
                       '촬영 가이드를 먼저 볼까요?',
-                      20,
+                      TypeScale.title2,
                       weight: FontWeight.w700,
                       color: Palette.title,
-                      line: 28,
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 8),
               label(
-                '줄자와 함께 찍는 방법을 보면 크기를 더 정확하게 추정할 수 있어요.',
-                15,
+                '물고기를 바닥에 눕혀 찍는 방법을 보면 크기를 더 정확하게 추정할 수 있어요.',
+                TypeScale.body2,
                 color: Palette.sub,
-                line: 22,
               ),
               const SizedBox(height: 20),
               AppButton(
@@ -265,41 +271,22 @@ class _FishingScreenState extends State<FishingScreen> {
       if (mounted) move('estimate');
     } on PlatformException {
       messenger.showSnackBar(
-        const SnackBar(content: Text('카메라를 열 수 없어요. 카메라 권한을 확인해 주세요.')),
+        SnackBar(
+          content: label(
+            '카메라를 열 수 없어요. 카메라 권한을 확인해 주세요.',
+            TypeScale.body2,
+            color: Colors.white,
+          ),
+        ),
       );
     }
   }
 
-  Future<void> menu() async {
-    final next = await showModalBottomSheet<String>(
-      context: context,
-      builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final entry in {
-              'welcome': '출조 준비',
-              'equipment': '장비 선택',
-              'shop': '업소 현황',
-            }.entries)
-              ListTile(
-                title: Text(entry.value),
-                onTap: () => Navigator.pop(context, entry.key),
-              ),
-          ],
-        ),
-      ),
-    );
-    if (mounted && next != null) move(next);
-  }
-
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: route == 'aquarium'
-        ? const Color(0xff0f2740)
-        : Palette.page,
+    backgroundColor: Palette.page,
     body: FutureBuilder<DesignLayer>(
-      future: widget.catalog.load(source),
+      future: widget.catalog.load(route),
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return Center(
@@ -313,7 +300,6 @@ class _FishingScreenState extends State<FishingScreen> {
           return const Center(child: CircularProgressIndicator());
         }
         final screen = snapshot.requireData;
-        if (route == 'aquarium') return aquarium(screen);
         selectionFrame = findLayer(screen, '선택 테두리');
         final hasDeviceStatusBar = MediaQuery.viewPaddingOf(context).top > 0;
         return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -356,62 +342,6 @@ class _FishingScreenState extends State<FishingScreen> {
     ),
   );
 
-  /// "내 어항" on its own, as large as the landscape screen allows.
-  Widget aquarium(DesignLayer home) {
-    final tank = findLayer(home, '내 어항 · 수조')!.children.first;
-    return SafeArea(
-      child: Stack(
-        children: [
-          Positioned.fill(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 44),
-              child: FittedBox(
-                child: SizedBox(
-                  width: tank.box.width,
-                  height: tank.box.height,
-                  child: layer(tank),
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            left: 24,
-            right: 24,
-            bottom: 12,
-            child: label(
-              '내 어항  ·  1마리  ·  감성돔 약 24 cm (추정)  ·  11월 28일',
-              14,
-              weight: FontWeight.w500,
-              color: Colors.white,
-              align: TextAlign.center,
-              line: 22,
-            ),
-          ),
-          Positioned(
-            top: 20,
-            right: 20,
-            child: Semantics(
-              button: true,
-              label: '전체 화면 닫기',
-              child: Material(
-                color: Colors.white,
-                shape: const CircleBorder(),
-                child: InkWell(
-                  customBorder: const CircleBorder(),
-                  onTap: () => Navigator.of(context).pop(),
-                  child: const SizedBox.square(
-                    dimension: 48,
-                    child: Icon(Icons.close, color: Palette.ink),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget sectionWidget(DesignLayer section) {
     if (section.name.contains('세로 스크롤')) {
       final content = section.children.first;
@@ -425,7 +355,9 @@ class _FishingScreenState extends State<FishingScreen> {
         ),
       );
     }
-    if (route == 'map-fullscreen' && section.art != null) {
+    // Fullscreen maps stretch the map art to the screen.
+    if ((route == 'map-fullscreen' || route == 'rental-map-full') &&
+        section.art != null) {
       return Expanded(
         child: FittedBox(
           fit: BoxFit.fill,
@@ -438,7 +370,7 @@ class _FishingScreenState extends State<FishingScreen> {
       );
     }
     if (section.name.contains('푸터')) {
-      if (footer() case final footer?) return footer;
+      if (footer(section) case final footer?) return footer;
     }
     return SizedBox(
       width: section.box.width,
@@ -448,10 +380,11 @@ class _FishingScreenState extends State<FishingScreen> {
   }
 
   /// Footers whose buttons are not in the Figma file.
-  Widget? footer() {
+  Widget? footer(DesignLayer section) {
     if (gear case final gear?) {
       final inCart = trip.cart.containsKey(gear.name);
       return FooterBar(
+        home: true,
         flex: const [2, 3],
         children: [
           AppButton(
@@ -470,19 +403,35 @@ class _FishingScreenState extends State<FishingScreen> {
       );
     }
     return switch (route) {
-      'camera' => FooterBar(
-        flex: const [2, 3],
-        children: [
-          AppButton('홈으로', secondary: true, onTap: () => move('home')),
-          AppButton('카메라 촬영하기', onTap: capture),
-        ],
+      'photo-guide' => FooterBar(
+        home: true,
+        children: [AppButton('카메라 촬영하기', onTap: capture)],
       ),
       'setup' => FooterBar(
         children: [AppButton('세팅 마치고 홈으로', onTap: () => move('home'))],
       ),
+      // The Figma footer's single button, with a home button beside it.
+      _ when guideRoutes.contains(route) => switch (findTarget(section)) {
+        final button? => FooterBar(
+          home: true,
+          children: [
+            AppButton(
+              text(findText(button)!),
+              onTap: () => move(button.target!),
+            ),
+          ],
+        ),
+        null => null,
+      },
       _ => null,
     };
   }
+
+  static DesignLayer? findTarget(DesignLayer n) =>
+      n.target != null ? n : n.children.map(findTarget).nonNulls.firstOrNull;
+
+  static DesignLayer? findText(DesignLayer n) =>
+      n.text != null ? n : n.children.map(findText).nonNulls.firstOrNull;
 
   static DesignLayer? findLayer(DesignLayer n, String name) {
     if (n.name == name) return n;
@@ -529,8 +478,6 @@ class _FishingScreenState extends State<FishingScreen> {
             : '시연용 가격  ·  미포 앞 대여점에서 수령';
       case '장비 세팅 시작하기':
         return trip.cart.isEmpty ? '장비 빌리러 가기' : '이 장소로 예약하기';
-      case '카메라 열기':
-        return '다음 안내 보기';
       case '근처 낚시 장소 보기' when route == 'reservation':
         return '예약 확정 확인하기';
     }
@@ -564,31 +511,49 @@ class _FishingScreenState extends State<FishingScreen> {
 
   /// Where a child sits in its parent; the chapter title moves up to the
   /// back button's line when the step progress above it is hidden.
-  /// Centred button labels get the whole button, since some are now longer
-  /// than the Figma sample text.
+  /// The type scale step a Figma text layer is drawn at; null keeps the
+  /// exported size (the small map attribution inside its pill).
+  static TypeScale? scaleOf(DesignLayer n) =>
+      n.text!.startsWith('©') ? null : TypeScale.of(n.size, n.text!);
+
+  /// Paragraphs wrap inside their box; other text stays on its lines.
+  static bool wrapsText(DesignLayer n) =>
+      n.box.height > (n.line ?? n.size * 1.45) * 1.6 && !n.text!.contains('\n');
+
+  /// Where a child sits in its parent.
   Rect boxOf(DesignLayer parent, DesignLayer item) {
+    var box = item.box;
+    // The chapter title moves up to the back button's line when the step
+    // progress above it is hidden.
     if (parent.name == '챕터 안내' && item.text != null && stepsHidden) {
-      return item.box.shift(const Offset(0, -12.5));
+      box = box.shift(const Offset(0, -12.5));
     }
-    if (parent.name == '버튼 면' && item.text != null && item.align == 'CENTER') {
-      return Rect.fromLTWH(
-        12,
-        item.box.top,
-        parent.box.width - 24,
-        item.box.height,
+    if (item.text == null || wrapsText(item)) return box;
+    if (parent.name == '버튼 면' && item.align == 'CENTER') {
+      // Button labels get the whole button; some are longer than in Figma.
+      box = Rect.fromLTWH(12, box.top, parent.box.width - 24, box.height);
+    } else if (item.align == 'LEFT' && text(item) != item.text) {
+      // Replaced text may run past its Figma box: use the rest of the row.
+      box = Rect.fromLTWH(
+        box.left,
+        box.top,
+        math.max(box.width, parent.box.width - box.left),
+        box.height,
       );
     }
-    // Replaced left-aligned text may run past its Figma box: let it use the
-    // rest of the row rather than shrink.
-    if (item.text != null && item.align == 'LEFT' && text(item) != item.text) {
-      return Rect.fromLTWH(
-        item.box.left,
-        item.box.top,
-        math.max(item.box.width, parent.box.width - item.box.left),
-        item.box.height,
-      );
-    }
-    return item.box;
+    // Figma boxes hug their text, so a line set larger by the type scale
+    // gets a box grown to match instead of being shrunk back down.
+    final scale = scaleOf(item);
+    if (scale == null) return box;
+    final grow = math.max(scale.size / item.size, 1.0);
+    final width = box.width * grow + (grow > 1 ? 2 : 0);
+    final height = math.max(box.height, scale.line);
+    final left = switch (item.align) {
+      'CENTER' => box.center.dx - width / 2,
+      'RIGHT' => box.right - width,
+      _ => box.left,
+    };
+    return Rect.fromLTWH(left, box.center.dy - height / 2, width, height);
   }
 
   Widget layer(DesignLayer n, {int? star, bool hideDefault = false}) {
@@ -610,9 +575,6 @@ class _FishingScreenState extends State<FishingScreen> {
     // The mascot's white outline is a Figma vector exported without its path,
     // so it would draw as a white rectangle behind the otter.
     if (n.name == '캐릭터 윤곽') return const SizedBox.shrink();
-    if (n.name == '크게 보기' && route == 'aquarium') {
-      return const SizedBox.shrink();
-    }
     if (n.name == '진행바와 수치' && progress.containsKey(route)) {
       final p = progressFor(route);
       return p == null
@@ -641,10 +603,9 @@ class _FishingScreenState extends State<FishingScreen> {
         child: Center(
           child: label(
             '단계별로 따라 하기  ›',
-            15,
+            TypeScale.body2,
             weight: FontWeight.w700,
             color: Palette.primary700,
-            line: 23,
           ),
         ),
       );
@@ -666,12 +627,9 @@ class _FishingScreenState extends State<FishingScreen> {
         ),
       );
     } else if (n.text != null) {
-      // Text with its own line breaks keeps them and shrinks to fit instead
-      // of wrapping again into a line the box has no room for.
-      final wraps =
-          n.box.height > (n.line ?? n.size * 1.45) * 1.6 &&
-          n.id != '17:42' &&
-          !n.text!.contains('\n');
+      final wraps = wrapsText(n);
+      final scale = scaleOf(n);
+      final size = scale?.size ?? n.size;
       child = Text(
         keepAll(text(n)),
         textScaler: TextScaler.noScaling,
@@ -683,8 +641,8 @@ class _FishingScreenState extends State<FishingScreen> {
           _ => TextAlign.left,
         },
         style: TextStyle(
-          fontSize: n.size,
-          height: (n.line ?? n.size * 1.45) / n.size,
+          fontSize: size,
+          height: (scale?.line ?? n.line ?? n.size * 1.45) / size,
           fontFamily: 'Noto Sans KR',
           fontWeight: fontWeight,
           fontVariations: [FontVariation('wght', fontWeight.value.toDouble())],
@@ -692,12 +650,13 @@ class _FishingScreenState extends State<FishingScreen> {
         ),
       );
       if (!wraps) {
+        // Lines with their own breaks shrink to fit rather than wrap again.
         child = FittedBox(
           fit: BoxFit.scaleDown,
           alignment: switch (n.align) {
-            'CENTER' => Alignment.topCenter,
-            'RIGHT' => Alignment.topRight,
-            _ => Alignment.topLeft,
+            'CENTER' => Alignment.center,
+            'RIGHT' => Alignment.centerRight,
+            _ => Alignment.centerLeft,
           },
           child: child,
         );
@@ -763,18 +722,15 @@ class _FishingScreenState extends State<FishingScreen> {
         );
       }
     }
-    if (n.name == '첫 기록' && (route == 'home' || route == 'aquarium')) {
-      child = _SwimmingFish(child: child);
+    if (n.name == '첫 기록' && route == 'home') {
+      child = _SwimmingFish(box: n.box, child: child);
     }
     VoidCallback? action;
-    if (n.target != null && !(route == 'aquarium' && n.target == 'aquarium')) {
-      action = () => move(n.target!);
-    }
+    if (n.target != null) action = () => move(n.target!);
     if (choice != null) {
       action = () => setState(() => trip.choices[route] = choice);
     }
     if (setupStep != null) action = () => move('setup-step-$setupStep');
-    if (n.id == '17:42') action = menu;
     if (route == 'review' && RegExp(r'^[1-5]점$').hasMatch(n.name)) {
       final rating = star!;
       action = () => setState(() => trip.rating = rating);
@@ -801,12 +757,11 @@ class _FishingScreenState extends State<FishingScreen> {
               children: [
                 label(
                   '함께 가는 인원',
-                  17,
+                  TypeScale.title3,
                   weight: FontWeight.w700,
                   color: Palette.title,
-                  line: 26,
                 ),
-                label('나를 포함해 골라 주세요.', 13, color: Palette.sub, line: 20),
+                label('나를 포함해 골라 주세요.', TypeScale.caption, color: Palette.sub),
               ],
             ),
           ),
@@ -823,9 +778,14 @@ class _FishingScreenState extends State<FishingScreen> {
   }
 }
 
+/// The home tank's fish swims head first (to the left) across the tank and
+/// comes back in from the right.
 class _SwimmingFish extends StatefulWidget {
-  const _SwimmingFish({required this.child});
+  const _SwimmingFish({required this.child, required this.box});
   final Widget child;
+
+  /// The fish's place in the 350-point-wide tank.
+  final Rect box;
 
   @override
   State<_SwimmingFish> createState() => _SwimmingFishState();
@@ -833,9 +793,10 @@ class _SwimmingFish extends StatefulWidget {
 
 class _SwimmingFishState extends State<_SwimmingFish>
     with SingleTickerProviderStateMixin {
+  static const tank = 350.0;
   late final controller = AnimationController(
     vsync: this,
-    duration: const Duration(seconds: 4),
+    duration: const Duration(seconds: 14),
   );
 
   @override
@@ -845,7 +806,7 @@ class _SwimmingFishState extends State<_SwimmingFish>
       controller.stop();
       controller.value = 0;
     } else if (!controller.isAnimating) {
-      controller.repeat(reverse: true);
+      controller.repeat();
     }
   }
 
@@ -853,10 +814,18 @@ class _SwimmingFishState extends State<_SwimmingFish>
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: controller,
     child: widget.child,
-    builder: (_, child) => Transform.translate(
-      offset: Offset(-12 * Curves.easeInOut.transform(controller.value), 0),
-      child: child,
-    ),
+    builder: (_, child) {
+      final box = widget.box;
+      final lap = tank + box.width;
+      // Left edge runs from the drawn spot leftwards, wrapping at the tank.
+      final left =
+          (box.left + box.width - controller.value * lap) % lap - box.width;
+      final bob = math.sin(controller.value * math.pi * 8) * 2;
+      return Transform.translate(
+        offset: Offset(left - box.left, bob),
+        child: child,
+      );
+    },
   );
 
   @override

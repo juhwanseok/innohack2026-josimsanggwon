@@ -33,7 +33,7 @@
 {"id":"I35:1029;35:353","name":"© OpenStreet","box":[0,0,176,20],"children":[
 {"id":"I35:1029;35:354","name":"© OpenStreetMap contributors 영역","box":[0,3,176,17],"children":[
 {"id":"I35:1029;19:47","name":"© OpenStreetMap contributors","box":[6,0,162,17],"fill":4281616216,"text":"© OpenStreetMap contributors","size":11,"weight":"Medium","align":"LEFT","line":17}]}]}]},
-{"id":"51:850","name":"지도를 들여다보는 수달","box":[276,9,68,68],"clip":true,"children":[
+{"id":"51:850","name":"지도를 들여다보는 수달","box":[276,9,68,68],"clip":true,"target":"rental-map-full","children":[
 {"id":"I51:850;51:760","name":"지도를 살피는 수달","box":[-2,-9,72.96,72.96],"clip":true,"children":[
 {"id":"I51:850;51:760;47:730","name":"캐릭터 윤곽","box":[0,0,72.96,72.96],"clip":true,"children":[
 {"id":"I51:850;51:760;47:731","name":"Vector","box":[6.08,18.24,60.42,38.41],"fill":4294967295}]},

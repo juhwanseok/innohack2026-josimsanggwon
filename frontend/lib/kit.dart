@@ -39,14 +39,61 @@ String keepAll(String text) {
   return out.toString();
 }
 
+/// The app's type scale: every text uses one of these sizes.
+///
+/// Based on DESIGN_GUIDE.md 3.2, plus [display] for big status numbers.
+/// Nothing is smaller than 13 except [badge] labels.
+enum TypeScale {
+  /// Big numbers on status cards: reservation code, time, count.
+  display(32, 44),
+
+  /// Screen titles, one question per screen.
+  title1(24, 34),
+
+  /// Section titles and key values such as prices.
+  title2(20, 28),
+
+  /// Card titles, item names, list headings.
+  title3(17, 26),
+
+  /// Body text and button labels.
+  body1(16, 24),
+
+  /// Secondary body text, speech bubbles, subtitles.
+  body2(15, 22),
+
+  /// Meta information: breadcrumbs, distances, dates, tab labels.
+  caption(13, 20),
+
+  /// Badges only ("추천", "1단계", "내 장비").
+  badge(12, 18);
+
+  const TypeScale(this.size, this.line);
+  final double size, line;
+
+  /// The step a size exported from Figma belongs to.
+  static TypeScale of(double size, String text) => switch (size) {
+    >= 30 => display,
+    >= 24 => title1,
+    >= 19 => title2,
+    >= 17 => title3,
+    >= 16 => body1,
+    >= 14 => body2,
+    _ when size <= 12 && isBadge(text) => badge,
+    _ => caption,
+  };
+
+  static bool isBadge(String text) =>
+      text == '추천' || RegExp(r'^\d단계$').hasMatch(text);
+}
+
 TextStyle textStyle(
-  double size, {
+  TypeScale scale, {
   FontWeight weight = FontWeight.w400,
   Color color = Palette.ink,
-  double? line,
 }) => TextStyle(
-  fontSize: size,
-  height: (line ?? size * 1.5) / size,
+  fontSize: scale.size,
+  height: scale.line / scale.size,
   fontFamily: 'Noto Sans KR',
   fontWeight: weight,
   fontVariations: [FontVariation('wght', weight.value.toDouble())],
@@ -55,16 +102,15 @@ TextStyle textStyle(
 
 Widget label(
   String text,
-  double size, {
+  TypeScale scale, {
   FontWeight weight = FontWeight.w400,
   Color color = Palette.ink,
-  double? line,
   TextAlign align = TextAlign.left,
 }) => Text(
   keepAll(text),
   textAlign: align,
   textScaler: TextScaler.noScaling,
-  style: textStyle(size, weight: weight, color: color, line: line),
+  style: textStyle(scale, weight: weight, color: color),
 );
 
 /// The 390-wide white page used by every screen, centred on wider devices.
@@ -154,10 +200,9 @@ class StepProgress extends StatelessWidget {
         const SizedBox(width: 8),
         label(
           '$step / $total단계',
-          13,
+          TypeScale.caption,
           weight: FontWeight.w700,
           color: Palette.primary700,
-          line: 20,
         ),
       ],
     ),
@@ -203,10 +248,9 @@ class FlowHeader extends StatelessWidget {
               if (step != null) const SizedBox(height: 5),
               label(
                 crumb,
-                13,
+                TypeScale.caption,
                 weight: FontWeight.w500,
                 color: const Color(0xff4e5866),
-                line: 20,
               ),
             ],
           ),
@@ -249,9 +293,8 @@ class AppButton extends StatelessWidget {
             child: Center(
               child: label(
                 text,
-                16,
+                TypeScale.body1,
                 weight: FontWeight.w700,
-                line: 25,
                 color: !enabled
                     ? const Color(0xff9aa3ae)
                     : secondary
@@ -268,11 +311,19 @@ class AppButton extends StatelessWidget {
 
 /// The fixed white bar at the bottom of every flow screen.
 class FooterBar extends StatelessWidget {
-  const FooterBar({super.key, required this.children, this.flex});
+  const FooterBar({
+    super.key,
+    required this.children,
+    this.flex,
+    this.home = false,
+  });
   final List<Widget> children;
 
   /// Relative widths of [children]; equal when null.
   final List<int>? flex;
+
+  /// Starts with a home button, for screens of the "가이드 시작하기" flow.
+  final bool home;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -284,11 +335,39 @@ class FooterBar extends StatelessWidget {
     padding: const EdgeInsets.fromLTRB(20, 12.5, 20, 19.5),
     child: Row(
       children: [
+        if (home) ...[const HomeButton(), const SizedBox(width: 10)],
         for (var i = 0; i < children.length; i++) ...[
           if (i > 0) const SizedBox(width: 10),
           Expanded(flex: flex?[i] ?? 1, child: children[i]),
         ],
       ],
+    ),
+  );
+}
+
+/// Square button that leaves the current flow for the home screen.
+class HomeButton extends StatelessWidget {
+  const HomeButton({super.key});
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: '홈으로',
+    child: Material(
+      color: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: Color(0xffcfd8e3)),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () =>
+            Navigator.of(context).pushNamedAndRemoveUntil('/', (_) => false),
+        child: const SizedBox.square(
+          dimension: 52,
+          child: Icon(Icons.home_outlined, color: Palette.primary700),
+        ),
+      ),
     ),
   );
 }
@@ -369,14 +448,13 @@ class ChoiceChips extends StatelessWidget {
                   children: [
                     label(
                       option,
-                      14,
+                      TypeScale.body2,
                       weight: option == selected
                           ? FontWeight.w700
                           : FontWeight.w500,
                       color: option == selected
                           ? Palette.primary700
                           : const Color(0xff353d48),
-                      line: 22,
                     ),
                     if (mine.contains(option)) ...[
                       const SizedBox(width: 6),
@@ -391,10 +469,9 @@ class ChoiceChips extends StatelessWidget {
                         ),
                         child: label(
                           '내 장비',
-                          11,
+                          TypeScale.badge,
                           weight: FontWeight.w700,
                           color: Colors.white,
-                          line: 16,
                         ),
                       ),
                     ],
@@ -456,10 +533,9 @@ class CountStepper extends StatelessWidget {
         width: 56,
         child: label(
           '$value$unit',
-          17,
+          TypeScale.title3,
           weight: FontWeight.w700,
           align: TextAlign.center,
-          line: 24,
         ),
       ),
       _button(Icons.add, '늘리기', value + 1),
