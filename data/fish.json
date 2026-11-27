@@ -1,0 +1,20 @@
+[
+  {
+    "id": "scorpionfish",
+    "name_ko": "(예시) 쏨뱅이",
+    "water_type": "sea",
+    "danger": "spine",
+    "features": "형식 예시입니다. 조사한 특징으로 바꿔 주세요.",
+    "cautions": ["(예시) 지느러미 가시를 맨손으로 잡지 마세요."],
+    "source": "(조사 후 출처 기입)"
+  },
+  {
+    "id": "crucian_carp",
+    "name_ko": "(예시) 붕어",
+    "water_type": "fresh",
+    "danger": "none",
+    "features": "형식 예시입니다. 조사한 특징으로 바꿔 주세요.",
+    "cautions": [],
+    "source": "(조사 후 출처 기입)"
+  }
+]

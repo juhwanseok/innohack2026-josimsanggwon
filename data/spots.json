@@ -1,0 +1,22 @@
+[
+  {
+    "id": "spot-sea-1",
+    "name": "예시 방파제 낚시터 (임시 값)",
+    "water_type": "sea",
+    "address": "부산광역시 (예시 주소)",
+    "lat": 35.1600,
+    "lng": 129.1650,
+    "description": "형식 예시입니다. 실제 낚시터 정보로 바꿔 주세요.",
+    "guide_id": "guide-sea"
+  },
+  {
+    "id": "spot-fresh-1",
+    "name": "예시 저수지 낚시터 (임시 값)",
+    "water_type": "fresh",
+    "address": "경상남도 (예시 주소)",
+    "lat": 35.2300,
+    "lng": 128.6900,
+    "description": "형식 예시입니다. 실제 낚시터 정보로 바꿔 주세요.",
+    "guide_id": "guide-fresh"
+  }
+]
