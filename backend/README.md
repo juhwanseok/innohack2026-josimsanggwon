@@ -98,3 +98,27 @@ powershell -ExecutionPolicy Bypass -File backend\start_demo.ps1
 - 실행하면 `https://xxxx.trycloudflare.com` 주소가 출력됩니다. **주소는 켤 때마다 바뀝니다.**
 - 켜 있는 동안은 누구나 그 주소로 접속할 수 있으니 **시연할 때만 켜고 Ctrl+C로 끄세요.**
 - https 주소라 아이폰 Safari에서도 카메라/사진 업로드가 동작합니다.
+
+## 데이터 조회 API
+`data/*.json`을 읽어 돌려줍니다. 데이터 파일을 고치면 서버를 다시 켜지 않아도 다음 요청부터 반영됩니다. 모든 API는 `/docs`에서 직접 눌러 시험할 수 있습니다.
+
+| 주소 | 돌려주는 것 | 앱 화면 |
+|---|---|---|
+| `GET /shops` | 가게 목록(요약). 시연 가게가 맨 앞. `?featured=true`, `?water_type=sea\|fresh`, `?district=영도구`로 거르기 | 지도 |
+| `GET /shops/{id}` | 가게 전체 정보(시연 가게는 가격표·운영시간·대여 품목) + 추천 낚시터(이용요금 포함) | 가게 상세 |
+| `GET /spots` | 낚시터 목록(요약). `?water_type=`, `?indoor=` | — |
+| `GET /spots/{id}` | 낚시터 정보 + 이용요금 + 채비 가이드 요약 + 이 낚시터를 추천하는 가게 | 낚시터 상세 |
+| `GET /guides`, `GET /guides/{id}` | 채비 가이드(단계, 준비물과 참고 가격, 안전 수칙) | 채비 가이드 |
+| `GET /estimate?shop_id=&spot_id=&adults=1` | 오늘 예상 비용(이용료+낚싯대 대여+미끼) + "장비를 샀다면" 비교 | 비용 요약 카드 |
+| `GET /prices` | 조사한 가격 자료 전체 | — |
+
+시연 흐름 예시:
+```
+GET /shops?featured=true                         → shop-demo-dongsam
+GET /shops/shop-demo-dongsam                     → 06:00-16:30, 낚싯대 5,000원, 추천 낚시터 spot-202032800001000001
+GET /spots/spot-202032800001000001               → 성인 25,000원, 가이드 guide-sea
+GET /guides/guide-sea                            → 단계별 채비, 준비물 가격
+GET /estimate?shop_id=shop-demo-dongsam&spot_id=spot-202032800001000001
+                                                 → 합계 34,500원 / 장비를 샀다면 31,900~104,000원
+```
+금액은 모두 조사 시점 참고값이라 응답에 `price_note`(“실제 가격은 가게·낚시터에 확인”)가 함께 옵니다.
