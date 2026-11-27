@@ -1,0 +1,550 @@
+import 'dart:math' as math;
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
+import 'design.dart';
+
+class FishingTrip {
+  final choices = <String, int>{};
+  final completed = <int>{};
+  int rating = 0;
+  String review = '';
+  String equipment = '입문자 세트';
+
+  /// The last photo taken with the camera button, shown on the result screen.
+  Uint8List? photo;
+}
+
+class FishingScreen extends StatefulWidget {
+  const FishingScreen({
+    super.key,
+    required this.route,
+    required this.catalog,
+    required this.trip,
+  });
+  final String route;
+  final DesignCatalog catalog;
+  final FishingTrip trip;
+  @override
+  State<FishingScreen> createState() => _FishingScreenState();
+}
+
+class _FishingScreenState extends State<FishingScreen> {
+  static const ink = Color(0xff172a40);
+  static const detailNames = {
+    'starter-set': '입문자 세트',
+    'float-set': '찌낚시 세트',
+    'rod': '낚싯대 단품',
+    'reel': '스피닝 릴',
+    'life-jacket': '구명조끼',
+    'net': '뜰채',
+  };
+  static const success = Color(0xff1a6e3e);
+
+  /// Screens that describe the one reservation (HN-1128), so they follow the
+  /// chosen party size and equipment instead of the Figma sample values.
+  static const bookingRoutes = {
+    'reservation',
+    'return-guide',
+    'review',
+    'review-complete',
+    'shop',
+    'approve',
+    'pickup',
+    'check-return',
+    'return-complete',
+  };
+  static const stock = 3;
+
+  FishingTrip get trip => widget.trip;
+  String get route => widget.route;
+  int get party => (trip.choices['party'] ?? 0) == 0 ? 1 : 2;
+  String get unit => trip.equipment.endsWith('세트') ? '세트' : '개';
+
+  /// The first card's selection frame, reused so every selected card looks
+  /// the same as the one Figma draws for card 0.
+  DesignLayer? selectionFrame;
+
+  static const icons = {'camera': Icons.photo_camera_outlined};
+
+  void move(String target) {
+    final nav = Navigator.of(context);
+    if (target == 'capture') {
+      capture();
+      return;
+    }
+    if (target == 'back') {
+      if (nav.canPop()) {
+        nav.pop();
+      } else {
+        nav.pushReplacementNamed('/');
+      }
+      return;
+    }
+    if (target == 'review-complete' && trip.rating == 0) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('별점을 선택해 주세요.')));
+      return;
+    }
+    if (target == 'reservation') {
+      trip.equipment =
+          detailNames[route] ??
+          ((trip.choices['equipment'] ?? 0) == 0 ? '입문자 세트' : '낚싯대 단품');
+    }
+    if (target == 'home') {
+      nav.pushNamedAndRemoveUntil('/', (_) => false);
+    } else {
+      nav.pushNamed('/$target');
+    }
+  }
+
+  /// Opens the device camera; a taken photo goes to the estimate screen.
+  Future<void> capture() async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final shot = await ImagePicker().pickImage(
+        source: ImageSource.camera,
+        maxWidth: 1600,
+      );
+      if (shot == null) return;
+      trip.photo = await shot.readAsBytes();
+      if (mounted) move('estimate');
+    } on PlatformException {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('카메라를 열 수 없어요. 카메라 권한을 확인해 주세요.')),
+      );
+    }
+  }
+
+  Future<void> menu() async {
+    final next = await showModalBottomSheet<String>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final entry in {
+              'welcome': '출조 준비',
+              'equipment': '장비 선택',
+              'shop': '업소 현황',
+            }.entries)
+              ListTile(
+                title: Text(entry.value),
+                onTap: () => Navigator.pop(context, entry.key),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (mounted && next != null) move(next);
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: const Color(0xffeef3f6),
+    body: FutureBuilder<DesignLayer>(
+      future: widget.catalog.load(route),
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return Center(
+            child: TextButton(
+              onPressed: () => move('home'),
+              child: const Text('홈으로 돌아가기'),
+            ),
+          );
+        }
+        if (!snapshot.hasData) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        final screen = snapshot.requireData;
+        selectionFrame = findLayer(screen, '선택 테두리');
+        final hasDeviceStatusBar = MediaQuery.viewPaddingOf(context).top > 0;
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: SystemUiOverlayStyle.dark,
+          child: SafeArea(
+            child: LayoutBuilder(
+              builder: (context, viewport) {
+                final scale = math.min(viewport.maxWidth / 390, 1.0);
+                final height = viewport.maxHeight / scale;
+                return Center(
+                  child: SizedBox(
+                    width: 390 * scale,
+                    height: viewport.maxHeight,
+                    child: FittedBox(
+                      alignment: Alignment.topCenter,
+                      fit: BoxFit.fill,
+                      child: SizedBox(
+                        width: 390,
+                        height: height,
+                        child: ColoredBox(
+                          color: Colors.white,
+                          child: Column(
+                            children: [
+                              for (final section in screen.children)
+                                if (!hasDeviceStatusBar ||
+                                    section.name != '시스템 상태바')
+                                  sectionWidget(section),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        );
+      },
+    ),
+  );
+
+  Widget sectionWidget(DesignLayer section) {
+    if (section.name.contains('세로 스크롤')) {
+      final content = section.children.first;
+      return Expanded(
+        child: SingleChildScrollView(
+          child: SizedBox(
+            width: 390,
+            height: content.box.height,
+            child: layer(content),
+          ),
+        ),
+      );
+    }
+    if (route == 'map-fullscreen' && section.art != null) {
+      return Expanded(
+        child: FittedBox(
+          fit: BoxFit.fill,
+          child: SizedBox(
+            width: section.box.width,
+            height: section.box.height,
+            child: layer(section),
+          ),
+        ),
+      );
+    }
+    return SizedBox(
+      width: section.box.width,
+      height: section.box.height,
+      child: layer(section),
+    );
+  }
+
+  static DesignLayer? findLayer(DesignLayer n, String name) {
+    if (n.name == name) return n;
+    for (final child in n.children) {
+      final found = findLayer(child, name);
+      if (found != null) return found;
+    }
+    return null;
+  }
+
+  String label(DesignLayer n, bool checked) {
+    if (n.text == '0/5 완료') return '${trip.completed.length}/5 완료';
+    if (n.text == '마친 단계에 체크하세요' && trip.completed.length == 5) {
+      return '촬영 안내 보기 ›';
+    }
+    if (n.text?.contains('완료 체크') == true && checked) return '✓   완료';
+    if ((n.id == '12:245' || n.id == '12:260') && trip.rating > 0) {
+      return '${trip.rating}점';
+    }
+    if (n.id == '12:263') {
+      return trip.review.trim().isEmpty ? '남긴 한 줄 후기가 없어요.' : trip.review;
+    }
+    return booking(n.text ?? '');
+  }
+
+  /// Replaces the Figma sample booking (입문자 세트 × 2) with the user's choices.
+  String booking(String text) {
+    if (route == 'rental-map' || route == 'equipment') {
+      return text.replaceAll(RegExp(r'·   2명$'), '·   $party명');
+    }
+    if (!bookingRoutes.contains(route)) return text;
+    // Figma sample: 2 sets booked out of 3 in stock, 1 left after approval.
+    return text
+        .replaceAll('입문자 세트', trip.equipment)
+        .replaceAll(RegExp(r'× \d'), '× $party')
+        .replaceAllMapped(RegExp(r'(대여 가능 )?(\d)세트'), (m) {
+          final sample = int.parse(m[2]!);
+          final count = switch (sample) {
+            2 => party,
+            1 when m[1] != null => stock - party,
+            _ => sample,
+          };
+          return '${m[1] ?? ''}$count$unit';
+        });
+  }
+
+  /// Lets Korean wrap only at spaces, as Figma does, instead of mid-word.
+  static String keepAll(String text) {
+    bool hangul(int c) => c >= 0xac00 && c <= 0xd7a3;
+    final out = StringBuffer();
+    for (var i = 0; i < text.length; i++) {
+      final c = text.codeUnitAt(i);
+      if (i > 0) {
+        final p = text.codeUnitAt(i - 1);
+        final joined =
+            text[i].trim().isNotEmpty && text[i - 1].trim().isNotEmpty;
+        if (joined && (hangul(c) || hangul(p))) out.write('⁠');
+      }
+      out.writeCharCode(c);
+    }
+    return out.toString();
+  }
+
+  Widget layer(
+    DesignLayer n, {
+    int? star,
+    bool checked = false,
+    bool hideDefault = false,
+  }) {
+    final isChoice =
+        RegExp(r'^선택 [01]$').hasMatch(n.name) &&
+        n.box.top > 0 &&
+        n.children.any((child) => child.name == n.name);
+    final choice = isChoice ? int.parse(n.name.split(' ').last) : null;
+    final selected = choice != null && (trip.choices[route] ?? 0) == choice;
+    final checkButton =
+        RegExp(r'^체크 [0-4]$').hasMatch(n.name) && n.id.startsWith('11:');
+    final step = checkButton ? int.parse(n.name.split(' ').last) : null;
+    checked = checked || (step != null && trip.completed.contains(step));
+    star = RegExp(r'^[1-5]점$').hasMatch(n.name) ? int.parse(n.name[0]) : star;
+    hideDefault = hideDefault || (isChoice && (trip.choices[route] ?? 0) != 0);
+    if (hideDefault && (n.name == '선택 테두리' || n.text == '✓')) {
+      return const SizedBox.shrink();
+    }
+    // The mascot's white outline is a Figma vector exported without its path,
+    // so it would draw as a white rectangle behind the otter.
+    if (n.name == '캐릭터 윤곽') return const SizedBox.shrink();
+    final art = n.selectedArt != null && (star ?? 6) <= trip.rating
+        ? n.selectedArt
+        : n.art;
+    final fontWeight = switch (n.weight) {
+      'Bold' => FontWeight.w700,
+      'Medium' => FontWeight.w500,
+      'SemiBold' || 'Semi Bold' => FontWeight.w600,
+      _ => FontWeight.w400,
+    };
+    Widget child;
+    if (icons[n.icon] case final icon?) {
+      child = Icon(icon, size: n.box.shortestSide, color: n.fill ?? ink);
+    } else if (n.id == '12:168' && trip.photo != null) {
+      // Estimate screen: the photo just taken replaces the sample drawing.
+      child = ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: Image.memory(trip.photo!, fit: BoxFit.cover),
+      );
+    } else if (n.id == '12:248') {
+      child = TextFormField(
+        initialValue: trip.review,
+        onChanged: (value) => trip.review = value,
+        style: TextStyle(fontSize: n.size, color: ink),
+        decoration: InputDecoration(
+          isCollapsed: true,
+          hintText: n.text,
+          border: InputBorder.none,
+        ),
+      );
+    } else if (n.text != null) {
+      // Text with its own line breaks keeps them and shrinks to fit instead
+      // of wrapping again into a line the box has no room for.
+      final wraps =
+          n.box.height > (n.line ?? n.size * 1.45) * 1.6 &&
+          n.id != '17:42' &&
+          !n.text!.contains('\n');
+      final done = checked && n.text!.contains('완료 체크');
+      child = Text(
+        keepAll(label(n, checked)),
+        textScaler: TextScaler.noScaling,
+        softWrap: wraps,
+        overflow: TextOverflow.visible,
+        textAlign: switch (n.align) {
+          'CENTER' => TextAlign.center,
+          'RIGHT' => TextAlign.right,
+          _ => TextAlign.left,
+        },
+        style: TextStyle(
+          fontSize: n.size,
+          height: (n.line ?? n.size * 1.45) / n.size,
+          fontFamily: 'Noto Sans KR',
+          fontWeight: fontWeight,
+          fontVariations: [FontVariation('wght', fontWeight.value.toDouble())],
+          color: done ? success : n.fill ?? ink,
+        ),
+      );
+      if (!wraps) {
+        child = FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: switch (n.align) {
+            'CENTER' => Alignment.topCenter,
+            'RIGHT' => Alignment.topRight,
+            _ => Alignment.topLeft,
+          },
+          child: child,
+        );
+      }
+    } else {
+      child = Stack(
+        clipBehavior: Clip.none,
+        children: [
+          if (art != null)
+            Positioned.fill(
+              child: Image.asset(
+                'assets/art/$art',
+                fit: BoxFit.fill,
+                excludeFromSemantics: true,
+              ),
+            ),
+          for (final item in n.children)
+            Positioned(
+              left: item.box.left,
+              top: item.box.top,
+              width: item.box.width,
+              height: item.box.height,
+              child: layer(
+                item,
+                star: star,
+                checked: checked,
+                hideDefault: hideDefault,
+              ),
+            ),
+          if (selected && choice != 0 && selectionFrame != null)
+            for (final card in n.children.where((c) => c.name == n.name))
+              Positioned(
+                left: card.box.left,
+                top: card.box.top,
+                width: card.box.width,
+                height: card.box.height,
+                child: IgnorePointer(child: layer(selectionFrame!)),
+              ),
+          // Setup guide header: fill the progress track as steps are checked.
+          if (n.id == '40:709')
+            Positioned(
+              left: 0,
+              top: 0,
+              bottom: 0,
+              width: n.box.width * trip.completed.length / 5,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xff1858aa), Color(0xff1d6db1)],
+                  ),
+                  borderRadius: BorderRadius.circular(n.radius),
+                ),
+              ),
+            ),
+        ],
+      );
+      if (n.fill != null ||
+          n.border != null ||
+          n.gradient != null ||
+          checked && checkButton) {
+        child = DecoratedBox(
+          decoration: BoxDecoration(
+            color: checked && checkButton ? const Color(0xffd8f4df) : n.fill,
+            gradient: n.gradient == null
+                ? null
+                : LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: n.gradient!,
+                  ),
+            borderRadius: BorderRadius.circular(n.radius),
+          ),
+          child: child,
+        );
+        if (n.border != null) {
+          child = DecoratedBox(
+            position: DecorationPosition.foreground,
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: n.border!,
+                width: n.name == '선택 테두리' ? 2 : 1,
+              ),
+              borderRadius: BorderRadius.circular(n.radius),
+            ),
+            child: child,
+          );
+        }
+      }
+      if (n.clip) {
+        child = ClipRRect(
+          borderRadius: BorderRadius.circular(n.radius),
+          child: child,
+        );
+      }
+    }
+    if (n.name == '첫 기록' && route == 'home') {
+      child = _SwimmingFish(child: child);
+    }
+    VoidCallback? action;
+    if (n.target != null) action = () => move(n.target!);
+    if (choice != null) {
+      action = () => setState(() => trip.choices[route] = choice);
+    }
+    if (step != null) {
+      action = () => setState(() {
+        if (!trip.completed.remove(step)) trip.completed.add(step);
+      });
+    }
+    if (n.id == '40:717' && trip.completed.length == 5) {
+      action = () => move('photo-guide');
+    }
+    if (n.id == '17:42') action = menu;
+    if (route == 'review' && RegExp(r'^[1-5]점$').hasMatch(n.name)) {
+      final rating = star!;
+      action = () => setState(() => trip.rating = rating);
+    }
+    if (action == null) return child;
+    return Semantics(
+      button: true,
+      label: n.name,
+      child: InkWell(onTap: action, child: child),
+    );
+  }
+}
+
+class _SwimmingFish extends StatefulWidget {
+  const _SwimmingFish({required this.child});
+  final Widget child;
+
+  @override
+  State<_SwimmingFish> createState() => _SwimmingFishState();
+}
+
+class _SwimmingFishState extends State<_SwimmingFish>
+    with SingleTickerProviderStateMixin {
+  late final controller = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 4),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      controller.stop();
+      controller.value = 0;
+    } else if (!controller.isAnimating) {
+      controller.repeat(reverse: true);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: controller,
+    child: widget.child,
+    builder: (_, child) => Transform.translate(
+      offset: Offset(-12 * Curves.easeInOut.transform(controller.value), 0),
+      child: child,
+    ),
+  );
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+}
