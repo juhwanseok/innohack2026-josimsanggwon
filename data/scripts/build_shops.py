@@ -27,6 +27,37 @@ SEA_KM, SEA_MAX = 10, 2
 FRESH_KM, FRESH_MAX = 20, 1
 SAME_PLACE_KM = 0.15
 
+# 시연용 가게: 직접 조사한 실제 정보 (조사일 2026-11-28). 다시 만들어도 항상 맨 앞에 들어간다.
+DEMO_SPOT_ID = "spot-202032800001000001"  # 동삼어촌계 유어장 낚시터
+DEMO_SHOP = {
+    "id": "shop-demo-dongsam",
+    "name": "동삼어촌체험휴양마을 (동삼어촌계 유어장 낚시터)",
+    "address": "부산광역시 영도구 하리해안길 17-5",
+    "region": "부산광역시",
+    "district": "영도구",
+    "water_types": ["sea"],
+    "phone": "051-404-0798",
+    "phone_note": "매표소. 마을 대표 051-405-0207",
+    "hours": "06:00-16:30",
+    "hours_note": "승선(좌대 들어가는 배) 매시 정각 — 하절기 05~11시, 동절기 06~11시. 기상·물때에 따라 운영하지 않을 수 있어 당일 매표소 확인 필요",
+    "prices": [
+        {"item": "좌대 이용료(성인)", "price_won": 25000},
+        {"item": "좌대 이용료(어린이)", "price_won": 15000},
+        {"item": "낚싯대 대여(1개)", "price_won": 5000},
+    ],
+    "rental_items": ["낚싯대 (1개 5,000원)", "구명조끼 (구비되어 있음)"],
+    "bring_items": ["미끼·밑밥 (근처 낚시점에서 구입)", "물·간식", "선크림"],
+    "nearby": ["태종대", "흰여울문화마을", "국립해양박물관"],
+    "featured": True,
+    "rental_confirmed": False,
+    "rental_note": "공공데이터(2026-05)와 마을 안내에 낚싯대 대여가 있음. 현재 운영 여부는 시연을 위해 가정함",
+    "intro": "태종대 입구 바다 위 좌대에서 하는 낚시 체험. 낚싯대를 빌릴 수 있고 구명조끼가 갖춰져 있어 장비 없이 온 초보도 바로 시작할 수 있습니다.",
+    "rating": None,
+    "review_count": 0,
+    "daangn_url": None,
+    "source": "공공데이터 낚시터정보(부산 영도구, 2026-05-14) ; 바낚 https://banakk.com (동삼어촌체험휴양마을) ; 바다여행 동삼어촌체험마을 유어장좌대낚시(2026-07) ; 동삼어촌체험휴양마을 공식 안내·페이스북 ; 영도구청 관광명소",
+}
+
 
 def km(a_lat, a_lng, b_lat, b_lng):
     r = math.radians
@@ -94,6 +125,11 @@ def main(src):
         })
 
     shops.sort(key=lambda s: (s["at_spot"] is None, -s["review_count"], s["name"]))
+    demo_spot = next(s for s in spots if s["id"] == DEMO_SPOT_ID)
+    for s in shops:
+        s.setdefault("featured", False)
+    shops.insert(0, dict(DEMO_SHOP, lat=demo_spot["lat"], lng=demo_spot["lng"], spot_ids=[DEMO_SPOT_ID],
+                         spot_distance_km={DEMO_SPOT_ID: 0.0}, at_spot=DEMO_SPOT_ID))
     (DATA / "shops.json").write_text(json.dumps(shops, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"원본 {len(rows)}곳 → 남김 {len(shops)}곳, 뺀 이유: {dropped}")
 
