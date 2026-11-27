@@ -23,6 +23,7 @@ flutter:
   assets:
     - assets/art/
     - assets/screens/
+    - assets/guide/
     - assets/fonts/OFL.txt
   fonts:
     - family: Noto Sans KR

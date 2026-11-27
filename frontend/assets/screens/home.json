@@ -32,15 +32,15 @@
 {"id":"I35:956;35:271","name":"장소 추천 영역","box":[36,7,69,33],"children":[
 {"id":"I35:956;17:56","name":"장소 추천","box":[10,0,59,23],"fill":4279708224,"text":"장소 추천","size":15,"weight":"Bold","align":"LEFT","line":23}]}]},
 {"id":"I35:956;17:57","name":"내 주변 낚시터","box":[46,32,72,19],"fill":4283590009,"text":"내 주변 낚시터","size":12,"weight":"Regular","align":"LEFT","line":19}]}]},
-{"id":"35:304","name":"줄 묶기 · 사진 지도","box":[20,226,350,88],"children":[
-{"id":"35:966","name":"줄 묶기","box":[0,24,169,64],"gradient":[1945499125,2279337471],"radius":16,"clip":true,"target":"knot-guide","children":[
-{"id":"I35:966;35:272","name":"knot · 줄 묶기","box":[0,0,169,40],"children":[
+{"id":"35:304","name":"장비 세팅 · 사진 지도","box":[20,226,350,88],"children":[
+{"id":"35:966","name":"장비 세팅","box":[0,24,169,64],"gradient":[1945499125,2279337471],"radius":16,"clip":true,"target":"setup","children":[
+{"id":"I35:966;35:272","name":"rod · 장비 세팅","box":[0,0,169,40],"children":[
 {"id":"I35:966;35:273","name":"rod 영역","box":[0,7,36,33],"children":[
 {"id":"I35:966;17:59","name":"rod","box":[12,9,24,24],"clip":true,"children":[
 {"id":"I35:966;17:60","name":"Group","box":[3,4,18,16],"art":"17-Group.png"}]}]},
-{"id":"I35:966;35:274","name":"줄 묶기 영역","box":[36,7,69,33],"children":[
-{"id":"I35:966;17:63","name":"줄 묶기","box":[10,0,59,23],"fill":4279708224,"text":"줄 묶기","size":15,"weight":"Bold","align":"LEFT","line":23}]}]},
-{"id":"I35:966;17:64","name":"7단계 따라 하기","box":[46,32,79,19],"fill":4283590009,"text":"7단계 따라 하기","size":12,"weight":"Regular","align":"LEFT","line":19}]},
+{"id":"I35:966;35:274","name":"장비 세팅 영역","box":[36,7,69,33],"children":[
+{"id":"I35:966;17:63","name":"장비 세팅","box":[10,0,59,23],"fill":4279708224,"text":"장비 세팅","size":15,"weight":"Bold","align":"LEFT","line":23}]}]},
+{"id":"I35:966;17:64","name":"방법별 조립 안내","box":[46,32,79,19],"fill":4283590009,"text":"5단계 따라 하기","size":12,"weight":"Regular","align":"LEFT","line":19}]},
 {"id":"35:976","name":"사진 지도","box":[181,24,169,64],"fill":4293850879,"radius":16,"clip":true,"target":"photo-map","children":[
 {"id":"I35:976;35:275","name":"book · 사진 지도","box":[0,0,169,40],"children":[
 {"id":"I35:976;35:276","name":"book 영역","box":[0,7,36,33],"children":[
