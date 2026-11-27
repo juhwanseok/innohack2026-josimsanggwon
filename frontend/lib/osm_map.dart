@@ -2,11 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
-/// 지도에 꽂는 핀 하나.
+/// 핀 모양: 선택됨(이름 말풍선 + 파란 점), 다른 곳(작은 파란 점), 가게(작은 주황 점).
+enum PinKind { selected, other, shop }
+
+/// 지도에 꽂는 핀 하나. [id]가 있으면 눌러서 고를 수 있다.
 class MapPin {
-  const MapPin(this.point, this.label);
+  const MapPin(this.point, this.label, {this.id, this.kind = PinKind.selected});
   final LatLng point;
   final String label;
+  final String? id;
+  final PinKind kind;
 }
 
 /// 지도에 보여 줄 내용 (가운데 좌표, 확대 단계, 핀들).
@@ -17,51 +22,96 @@ class MapSpec {
   final double zoom;
 }
 
+const _blue = Color(0xff1f6fd0);
+const _ink = Color(0xff172a40);
+
 /// OpenStreetMap 실제 지도 (API 키가 필요 없음). 출처 표시(© OpenStreetMap contributors)는
 /// 화면 디자인에 이미 들어 있다.
 /// [interactive]가 false면 화면 안의 작은 지도라서 두 손가락 확대만 허용한다
-/// (한 손가락으로 끌면 지도가 아니라 화면이 스크롤되도록).
+/// (한 손가락으로 끌면 지도가 아니라 화면이 스크롤되도록). 핀 누르기는 항상 된다.
 class OsmMap extends StatelessWidget {
-  const OsmMap({super.key, required this.spec, this.interactive = false});
+  const OsmMap({
+    super.key,
+    required this.spec,
+    this.interactive = false,
+    this.onPinTap,
+  });
   final MapSpec spec;
   final bool interactive;
+  final void Function(String id)? onPinTap;
 
   @override
-  Widget build(BuildContext context) => FlutterMap(
-    key: ValueKey('${spec.center}-${spec.pins.length}-$interactive'),
-    options: MapOptions(
-      initialCenter: spec.center,
-      initialZoom: spec.zoom,
-      minZoom: 6,
-      maxZoom: 18,
-      interactionOptions: InteractionOptions(
-        flags: interactive
-            ? InteractiveFlag.all & ~InteractiveFlag.rotate
-            : InteractiveFlag.pinchZoom | InteractiveFlag.doubleTapZoom,
+  Widget build(BuildContext context) {
+    // 선택된 핀이 맨 위에 그려지도록 마지막에 둔다.
+    final pins = [
+      ...spec.pins.where((p) => p.kind != PinKind.selected),
+      ...spec.pins.where((p) => p.kind == PinKind.selected),
+    ];
+    return FlutterMap(
+      key: ValueKey('${spec.center}-${spec.pins.length}-$interactive'),
+      options: MapOptions(
+        initialCenter: spec.center,
+        initialZoom: spec.zoom,
+        minZoom: 6,
+        maxZoom: 18,
+        interactionOptions: InteractionOptions(
+          flags: interactive
+              ? InteractiveFlag.all & ~InteractiveFlag.rotate
+              : InteractiveFlag.pinchZoom | InteractiveFlag.doubleTapZoom,
+        ),
       ),
+      children: [
+        TileLayer(
+          urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+          userAgentPackageName: 'com.example.first_fishing',
+        ),
+        MarkerLayer(
+          markers: [
+            for (final pin in pins)
+              if (pin.kind == PinKind.selected)
+                Marker(
+                  point: pin.point,
+                  width: 170,
+                  height: _Pin.height,
+                  // 상자 가운데가 좌표이므로, 파란 점의 중심이 가운데에 오도록 위로 올려 그린다.
+                  alignment: Alignment.center,
+                  child: Transform.translate(
+                    offset: Offset(0, -(_Pin.dotCenter - _Pin.height / 2)),
+                    child: _Pin(pin.label),
+                  ),
+                )
+              else
+                Marker(
+                  point: pin.point,
+                  width: 40,
+                  height: 40,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: pin.id == null ? null : () => onPinTap?.call(pin.id!),
+                    child: Center(child: _Dot(pin.kind == PinKind.shop)),
+                  ),
+                ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _Dot extends StatelessWidget {
+  const _Dot(this.shop);
+  final bool shop;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 14,
+    height: 14,
+    decoration: BoxDecoration(
+      color: shop ? const Color(0xffe8833a) : _blue,
+      shape: BoxShape.circle,
+      border: Border.all(color: Colors.white, width: 2.5),
+      boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 3)],
     ),
-    children: [
-      TileLayer(
-        urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        userAgentPackageName: 'com.example.first_fishing',
-      ),
-      MarkerLayer(
-        markers: [
-          for (final pin in spec.pins)
-            Marker(
-              point: pin.point,
-              width: 170,
-              height: _Pin.height,
-              // 상자 가운데가 좌표이므로, 파란 점의 중심이 가운데에 오도록 위로 올려 그린다.
-              alignment: Alignment.center,
-              child: Transform.translate(
-                offset: Offset(0, -(_Pin.dotCenter - _Pin.height / 2)),
-                child: _Pin(pin.label),
-              ),
-            ),
-        ],
-      ),
-    ],
   );
 }
 
@@ -93,7 +143,7 @@ class _Pin extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.phishing, size: 16, color: Color(0xff1f6fd0)),
+            const Icon(Icons.phishing, size: 16, color: _blue),
             const SizedBox(width: 5),
             Flexible(
               child: Text(
@@ -104,19 +154,19 @@ class _Pin extends StatelessWidget {
                   fontFamily: 'Noto Sans KR',
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xff172a40),
+                  color: _ink,
                 ),
               ),
             ),
           ],
         ),
       ),
-      const SizedBox(height: 3),
+      const SizedBox(height: _gap),
       Container(
-        width: 12,
-        height: 12,
+        width: _dot,
+        height: _dot,
         decoration: BoxDecoration(
-          color: const Color(0xff1f6fd0),
+          color: _blue,
           shape: BoxShape.circle,
           border: Border.all(color: Colors.white, width: 2.5),
           boxShadow: const [BoxShadow(color: Color(0x44000000), blurRadius: 3)],
