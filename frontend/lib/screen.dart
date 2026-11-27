@@ -87,6 +87,27 @@ class _FishingScreenState extends State<FishingScreen> {
   };
   static const stock = 3;
 
+  /// 실제로는 예약·승인·반납이 이루어지지 않는 시연용 화면들 (예약 흐름 전체).
+  static const demoRoutes = {...bookingRoutes, 'equipment'};
+
+  /// "시연 화면" 표시: 서비스의 핵심(가게 위치 확인 → 대여 → 낚시터 → 채비 → 어항)이 아니라
+  /// 예약 흐름을 보여 주는 화면이라는 것을 알린다.
+  Widget demoBanner() => Container(
+    width: 390,
+    height: 26,
+    color: const Color(0xfffff3d6),
+    alignment: Alignment.center,
+    child: const Text(
+      '시연 화면  ·  실제 예약은 이루어지지 않아요',
+      style: TextStyle(
+        fontFamily: 'Noto Sans KR',
+        fontSize: 12,
+        fontWeight: FontWeight.w700,
+        color: Color(0xff8a5a00),
+      ),
+    ),
+  );
+
   FishingTrip get trip => widget.trip;
   String get route => widget.route;
   int get party => (trip.choices['party'] ?? 0) == 0 ? 1 : 2;
@@ -407,7 +428,18 @@ class _FishingScreenState extends State<FishingScreen> {
                                 if (!hasDeviceStatusBar ||
                                     section.name != '시스템 상태바')
                                   sectionWidget(section),
-                            ],
+                              // (아래 demoBanner는 상태바 바로 다음에 끼워 넣는다)
+                            ]..insert(
+                              demoRoutes.contains(route) &&
+                                      !hasDeviceStatusBar &&
+                                      screen.children.isNotEmpty &&
+                                      screen.children.first.name == '시스템 상태바'
+                                  ? 1
+                                  : 0,
+                              demoRoutes.contains(route)
+                                  ? demoBanner()
+                                  : const SizedBox.shrink(),
+                            ),
                           ),
                         ),
                       ),

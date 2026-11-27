@@ -47,6 +47,22 @@ def identify(file: UploadFile = File(..., description="물고기 사진 (10MB �
     return svc.build_result(ranked, cutout)
 
 
+@router.get("/warmup")
+def warmup():
+    """어종 판별 모델과 배경 제거 모델을 미리 불러온다.
+
+    서버를 켠 뒤 첫 사진은 모델을 불러오느라 10초쯤 걸리므로, 시연 직전에 한 번 부른다.
+    """
+    blank = Image.new("RGB", (256, 256), (128, 128, 128))
+    try:
+        svc.classify(blank)
+    except svc.ModelNotReady as e:
+        svc.log.warning("%s", e)
+        raise HTTPException(503, "어종 판별 모델이 아직 준비되지 않았습니다.")
+    svc.cutout_png_base64(blank)
+    return {"status": "ready"}
+
+
 @router.get("/photo-guide")
 def photo_guide():
     """판별이 잘 되도록 사진 찍는 요령."""
