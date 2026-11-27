@@ -53,6 +53,6 @@
 {"id":"12:117","name":"직원이 장비 사용법을 알려줘요.","box":[16,0,318,20],"fill":4283590009,"text":"직원이 장비 사용법을 알려줘요.","size":13,"weight":"Regular","align":"LEFT","line":20}]}]},
 {"id":"12:116","name":"실내  ·  난이도 쉬움  ·  대여점에서 650 m","box":[16,56,318,25],"fill":4279380027,"text":"실내  ·  난이도 쉬움  ·  대여점에서 650 m","size":16,"weight":"Medium","align":"LEFT","line":25}]}]}]}]},
 {"id":"40:702","name":"고정 푸터","box":[0,716,390,84],"fill":4294967295,"border":4292863975,"clip":true,"children":[
-{"id":"12:118","name":"장비 세팅 시작하기","box":[20,12.5,350,52],"fill":4280250320,"radius":16,"target":"setup","children":[
+{"id":"12:118","name":"장비 세팅 시작하기","box":[20,12.5,350,52],"fill":4280250320,"radius":16,"target":"spot-next","children":[
 {"id":"I12:118;12:8","name":"버튼 면","box":[0,0,350,52],"radius":16,"clip":true,"children":[
 {"id":"I12:118;12:9","name":"다음","box":[112.5,13.5,125,25],"fill":4294967295,"text":"장비 세팅 시작하기","size":16,"weight":"Bold","align":"CENTER","line":25}]}]}]}]}

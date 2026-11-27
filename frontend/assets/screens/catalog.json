@@ -29,7 +29,7 @@
 {"id":"I51:823;51:758","name":"이 장비를 빌려볼까요?","box":[14,17.5,225,23],"fill":4279785642,"text":"처음이라면 세트부터 살펴보세요.","size":15,"weight":"Medium","align":"LEFT","line":23}]}]},
 {"id":"35:772","name":"대여 장비 6종   · · 1일 대여료 · 예시","box":[20,134,350,35],"children":[
 {"id":"20:49","name":"대여 장비 6종   ·   1일 대여료 예시","box":[0,12,85,23],"fill":4283590009,"text":"대여 장비 6종","size":15,"weight":"Medium","align":"LEFT","line":23},
-{"id":"25:46","name":"1일 대여료 · 예시","box":[261,14,89,19],"fill":4283590009,"text":"1일 대여료 · 예시","size":12,"weight":"Medium","align":"LEFT","line":19}]},
+{"id":"25:46","name":"1일 대여료 · 예시","box":[200,14,150,19],"fill":4283590009,"text":"1일 대여료 · 예시","size":12,"weight":"Medium","align":"RIGHT","line":19}]},
 {"id":"35:775","name":"입문자 세트","box":[20,169,350,106],"children":[
 {"id":"35:1070","name":"입문자 세트","box":[0,24,350,82],"clip":true,"target":"starter-set","children":[
 {"id":"I35:1070;35:732","name":"장비 그림 · 입문자 세트 · 18,000원 / 일","box":[0,0,350,61.3],"children":[
@@ -109,6 +109,6 @@
 {"id":"I35:1135;25:52","name":"구분선","box":[0,0,350,1],"fill":4292863722,"clip":true,"children":[]}]}]},
 {"id":"I35:1135;20:83","name":"단품","box":[68,44,63,17],"fill":4283590009,"text":"접이식 뜰채","size":13,"weight":"Medium","align":"LEFT","line":17}]}]}]}]},
 {"id":"40:663","name":"고정 푸터","box":[0,716,390,84],"fill":4294967295,"border":4292863975,"clip":true,"children":[
-{"id":"34:197","name":"대여점 지도로","box":[20,12.5,350,52],"fill":4280250320,"radius":16,"target":"rental-map","children":[
+{"id":"34:197","name":"대여점 지도로","box":[20,12.5,350,52],"fill":4280250320,"radius":16,"target":"checkout","children":[
 {"id":"I34:197;12:8","name":"버튼 면","box":[0,0,350,52],"radius":16,"clip":true,"children":[
 {"id":"I34:197;12:9","name":"다음","box":[119.5,13.5,111,25],"fill":4294967295,"text":"대여점 지도 보기","size":16,"weight":"Bold","align":"CENTER","line":25}]}]}]}]}
