@@ -100,7 +100,9 @@ class _FishingScreenState extends State<FishingScreen> {
   Timer? approval;
 
   (int, int)? progressFor(String route) =>
-      route == 'spots' && trip.cart.isEmpty ? null : progress[route];
+      route == 'spots'
+      ? (trip.spotsFromHome ? (1, 5) : (trip.cart.isEmpty ? null : (3, 5)))
+      : progress[route];
 
   @override
   void initState() {
@@ -193,6 +195,8 @@ class _FishingScreenState extends State<FishingScreen> {
 
   void move(String target) {
     final nav = Navigator.of(context);
+    // 홈의 "장소 추천"으로 들어오면 단계 표시가 1단계부터 시작한다.
+    if (target == 'spots') trip.spotsFromHome = route == 'home';
     switch (target) {
       case 'capture':
         askGuide();
@@ -456,9 +460,13 @@ class _FishingScreenState extends State<FishingScreen> {
         Positioned(
           left: fishSlots[i].dx,
           top: fishSlots[i].dy,
-          width: 92,
-          height: 52,
+          width: 80,
+          height: 45,
           child: _SwimmingFish(
+            seed: trip.records[i].id.hashCode,
+            // 수조 안(낚싯줄 오른쪽, 물 가운데)에서만 돌아다닌다.
+            xRange: (100 - fishSlots[i].dx, 268 - fishSlots[i].dx),
+            yRange: (22 - fishSlots[i].dy, 92 - fishSlots[i].dy),
             child: Image.memory(trip.records[i].cutoutPng!, fit: BoxFit.contain),
           ),
         ),
@@ -536,7 +544,6 @@ class _FishingScreenState extends State<FishingScreen> {
         final screen = snapshot.requireData;
         if (route == 'aquarium') return aquarium(screen);
         selectionFrame = findLayer(screen, '선택 테두리');
-        final hasDeviceStatusBar = MediaQuery.viewPaddingOf(context).top > 0;
         return AnnotatedRegion<SystemUiOverlayStyle>(
           value: SystemUiOverlayStyle.dark,
           child: SafeArea(
@@ -559,16 +566,11 @@ class _FishingScreenState extends State<FishingScreen> {
                           child: Column(
                             children: [
                               for (final section in screen.children)
-                                if (!hasDeviceStatusBar ||
-                                    section.name != '시스템 상태바')
+                                // 디자인에 그려진 가짜 상태 표시줄(9:41, 와이파이)은 그리지 않는다.
+                                if (section.name != '시스템 상태바')
                                   sectionWidget(section),
                             ]..insert(
-                              demoRoutes.contains(route) &&
-                                      !hasDeviceStatusBar &&
-                                      screen.children.isNotEmpty &&
-                                      screen.children.first.name == '시스템 상태바'
-                                  ? 1
-                                  : 0,
+                              0,
                               demoRoutes.contains(route)
                                   ? const DemoBanner()
                                   : const SizedBox.shrink(),
@@ -656,18 +658,21 @@ class _FishingScreenState extends State<FishingScreen> {
   /// "내 어항" on its own, as large as the landscape screen allows.
   Widget aquarium(DesignLayer home) {
     final tank = findLayer(home, '내 어항 · 수조')!.children.first;
-    return SafeArea(
-      child: Stack(
+    return Stack(
         children: [
+          // 수조가 화면을 꽉 채우도록 크게 맞춘다 (남는 가장자리는 잘라 낸다).
           Positioned.fill(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 44),
-              child: FittedBox(
-                child: SizedBox(
-                  width: tank.box.width,
-                  height: tank.box.height,
-                  child: layer(tank),
-                ),
+            child: FittedBox(
+              // 가로 화면이면 꽉 채우고(아래 모래만 잘림), 세로 화면이면 통째로 보여 준다.
+              fit: MediaQuery.sizeOf(context).aspectRatio >= 1
+                  ? BoxFit.cover
+                  : BoxFit.contain,
+              alignment: Alignment.topCenter,
+              clipBehavior: Clip.hardEdge,
+              child: SizedBox(
+                width: tank.box.width,
+                height: tank.box.height,
+                child: layer(tank),
               ),
             ),
           ),
@@ -675,16 +680,27 @@ class _FishingScreenState extends State<FishingScreen> {
             left: 24,
             right: 24,
             bottom: 12,
-            child: label(
-              trip.records.isEmpty
-                  ? '내 어항  ·  아직 담은 물고기가 없어요'
-                  : '내 어항  ·  ${trip.records.length}마리  ·  '
-                        '${trip.records.first.nameKo}  ·  ${trip.records.first.when}',
-              14,
-              weight: FontWeight.w500,
-              color: Colors.white,
-              align: TextAlign.center,
-              line: 22,
+            child: Center(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: const Color(0x99102a43),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                  child: label(
+                    trip.records.isEmpty
+                        ? '내 어항  ·  아직 담은 물고기가 없어요'
+                        : '내 어항  ·  ${trip.records.length}마리  ·  '
+                              '${trip.records.first.nameKo.split('(').first}  ·  ${trip.records.first.when}',
+                    14,
+                    weight: FontWeight.w500,
+                    color: Colors.white,
+                    align: TextAlign.center,
+                    line: 22,
+                  ),
+                ),
+              ),
             ),
           ),
           const Positioned(top: 20, left: 20, child: HomeButton(dark: true)),
@@ -745,7 +761,6 @@ class _FishingScreenState extends State<FishingScreen> {
             ),
           ),
         ],
-      ),
     );
   }
 
@@ -1383,9 +1398,6 @@ class _FishingScreenState extends State<FishingScreen> {
         );
       }
     }
-    if (n.name == '첫 기록' && (route == 'home' || route == 'aquarium')) {
-      child = _SwimmingFish(child: child);
-    }
     VoidCallback? action;
     if (n.target != null && !(route == 'aquarium' && n.target == 'aquarium')) {
       action = () => move(n.target!);
@@ -1447,9 +1459,20 @@ class _FishingScreenState extends State<FishingScreen> {
   }
 }
 
+/// 어항 속 물고기 한 마리. 마리마다 속도·방향·움직임 범위가 다르게 (기록 id로 정한 무작위 값)
+/// 수조 안을 이리저리 돌아다니고, 가는 쪽을 바라본다.
 class _SwimmingFish extends StatefulWidget {
-  const _SwimmingFish({required this.child});
+  const _SwimmingFish({
+    required this.child,
+    required this.seed,
+    required this.xRange,
+    required this.yRange,
+  });
   final Widget child;
+  final int seed;
+
+  /// 제자리에서 움직일 수 있는 가로·세로 범위 (왼쪽·위가 음수).
+  final (double, double) xRange, yRange;
 
   @override
   State<_SwimmingFish> createState() => _SwimmingFishState();
@@ -1457,10 +1480,21 @@ class _SwimmingFish extends StatefulWidget {
 
 class _SwimmingFishState extends State<_SwimmingFish>
     with SingleTickerProviderStateMixin {
+  static const seconds = 600;
   late final controller = AnimationController(
     vsync: this,
-    duration: const Duration(seconds: 4),
+    duration: const Duration(seconds: seconds),
   );
+  late final rng = math.Random(widget.seed);
+  // 마리마다 다른 빠르기(주기)와 시작 위치
+  late final fx1 = 0.05 + rng.nextDouble() * 0.09;
+  late final fx2 = 0.11 + rng.nextDouble() * 0.12;
+  late final fy1 = 0.04 + rng.nextDouble() * 0.07;
+  late final fy2 = 0.09 + rng.nextDouble() * 0.10;
+  late final px1 = rng.nextDouble() * 2 * math.pi;
+  late final px2 = rng.nextDouble() * 2 * math.pi;
+  late final py1 = rng.nextDouble() * 2 * math.pi;
+  late final py2 = rng.nextDouble() * 2 * math.pi;
 
   @override
   void didChangeDependencies() {
@@ -1469,7 +1503,7 @@ class _SwimmingFishState extends State<_SwimmingFish>
       controller.stop();
       controller.value = 0;
     } else if (!controller.isAnimating) {
-      controller.repeat(reverse: true);
+      controller.repeat();
     }
   }
 
@@ -1477,10 +1511,26 @@ class _SwimmingFishState extends State<_SwimmingFish>
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: controller,
     child: widget.child,
-    builder: (_, child) => Transform.translate(
-      offset: Offset(-12 * Curves.easeInOut.transform(controller.value), 0),
-      child: child,
-    ),
+    builder: (_, child) {
+      final t = controller.value * seconds;
+      const tau = 2 * math.pi;
+      double wave(double f1, double p1, double f2, double p2) =>
+          .65 * math.sin(tau * f1 * t + p1) + .35 * math.sin(tau * f2 * t + p2);
+      final u = wave(fx1, px1, fx2, px2); // -1..1
+      final v = wave(fy1, py1, fy2, py2);
+      final vx = .65 * fx1 * math.cos(tau * fx1 * t + px1) +
+          .35 * fx2 * math.cos(tau * fx2 * t + px2);
+      final (x0, x1) = widget.xRange;
+      final (y0, y1) = widget.yRange;
+      return Transform.translate(
+        offset: Offset(
+          x0 + (x1 - x0) * (u + 1) / 2,
+          y0 + (y1 - y0) * (v + 1) / 2,
+        ),
+        // 그림은 왼쪽을 보고 있다고 보고, 오른쪽으로 갈 때 뒤집는다.
+        child: Transform.flip(flipX: vx > 0, child: child),
+      );
+    },
   );
 
   @override
