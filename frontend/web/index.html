@@ -18,21 +18,34 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="동남권 여행객을 위한 첫 낚시 장비 대여와 현장 가이드">
+  <meta name="description" content="동남권 여행객을 위한 낚시 장비 대여와 현장 가이드, 달수">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="첫낚시">
+  <meta name="apple-mobile-web-app-title" content="달수">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>첫낚시</title>
+  <title>달수</title>
   <link rel="manifest" href="manifest.json">
 </head>
-<body>
+<body style="margin:0;background:#eef3f6">
+  <!-- 앱이 첫 화면을 그릴 때까지 보여 주는 로딩 표시 (글꼴과 엔진을 받는 동안 빈 화면이 되지 않게) -->
+  <div id="splash" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;color:#172a40">
+    <div style="font-size:34px;font-weight:800;letter-spacing:2px">달수</div>
+    <div style="margin-top:6px;font-size:14px;color:#4e5866">낚시 처음인 여행자를 위한 안내</div>
+    <div style="margin-top:22px;width:28px;height:28px;border:3px solid #cfe0f5;border-top-color:#1f6fd0;border-radius:50%;animation:spin 0.9s linear infinite"></div>
+  </div>
+  <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('splash');
+      if (s) s.remove();
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

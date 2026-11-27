@@ -45,7 +45,7 @@ class _FishingAppState extends State<FishingApp> {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: '첫낚시',
+    title: '달수',
     debugShowCheckedModeBanner: false,
     theme: ThemeData(
       fontFamily: 'Noto Sans KR',

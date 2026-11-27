@@ -105,6 +105,12 @@ void main() {
       navigator.pushReplacementNamed('/$route');
       await tester.pumpAndSettle();
       expect(find.text('9:41'), findsOneWidget, reason: route);
+      // 홈을 뺀 모든 화면에 홈으로 가는 버튼이 하나 있다.
+      expect(
+        find.byTooltip('홈으로'),
+        route == 'home' ? findsNothing : findsOneWidget,
+        reason: route,
+      );
       expect(tester.takeException(), isNull, reason: route);
     }
     // Screens built in code rather than exported from Figma.
@@ -116,6 +122,7 @@ void main() {
       final navigator = tester.state<NavigatorState>(find.byType(Navigator));
       navigator.pushReplacementNamed('/$route');
       await tester.pumpAndSettle();
+      expect(find.byTooltip('홈으로'), findsOneWidget, reason: route);
       expect(tester.takeException(), isNull, reason: route);
     }
     for (final image in images) {

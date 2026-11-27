@@ -9,7 +9,7 @@
 {"id":"47:801","name":"홈 브랜드","box":[0,0,158,46],"clip":true,"children":[
 {"id":"47:799","name":"첫낚시 로고","box":[0,5,36,36],"children":[
 {"id":"I47:799;47:722","name":"원본 PNG","box":[0,0,36,36],"art":"14-원본-PNG.png"}]},
-{"id":"17:41","name":"첫낚시","box":[45,3.5,69,39],"fill":4279708224,"text":"첫낚시","size":25,"weight":"Bold","align":"LEFT","line":39}]},
+{"id":"17:41","name":"달수","box":[45,3.5,69,39],"fill":4279708224,"text":"달수","size":25,"weight":"Bold","align":"LEFT","line":39}]},
 {"id":"17:42","name":"해운대구  ⌄","box":[285,1,65,44],"fill":4283590009,"text":"해운대구  ⌄","size":14,"weight":"Medium","align":"LEFT","line":22}]},
 {"id":"35:299","name":"처음 방문 · 다음 행","box":[20,62,350,76],"children":[
 {"id":"34:143","name":"처음 방문 · 다음 행동","box":[0,24,350,52],"fill":4280250320,"radius":16,"target":"welcome","children":[

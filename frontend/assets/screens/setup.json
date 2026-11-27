@@ -10,7 +10,7 @@
 {"id":"40:708","name":"진행바와 수치","box":[0,0,220,20],"clip":true,"children":[
 {"id":"40:709","name":"현재 단계와 진행률","box":[0,6,164,8],"fill":4292603391,"radius":3,"clip":true,"children":[]},
 {"id":"40:715","name":"0/5 완료","box":[172,0,48,20],"fill":4279785642,"text":"0/5 완료","size":13,"weight":"Bold","align":"LEFT","line":20}]},
-{"id":"40:716","name":"첫 낚시 / 장비 세팅","box":[119,25,101,20],"fill":4283324518,"text":"첫 낚시 / 장비 세팅","size":13,"weight":"Medium","align":"LEFT","line":20}]}]},
+{"id":"40:716","name":"달수 / 장비 세팅","box":[119,25,101,20],"fill":4283324518,"text":"달수 / 장비 세팅","size":13,"weight":"Medium","align":"LEFT","line":20}]}]},
 {"id":"38:320","name":"본문 · 세로 스크롤","box":[0,120,390,1633],"clip":true,"children":[
 {"id":"38:321","name":"본문 콘텐츠","box":[0,0,390,1662],"clip":true,"children":[
 {"id":"35:210","name":"낚싯대 조립","box":[20,4,350,306],"children":[

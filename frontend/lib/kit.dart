@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'home_button.dart';
 import 'package:flutter/services.dart';
 
 /// Native building blocks that match the screens exported from Figma, for
@@ -194,6 +195,8 @@ class FlowHeader extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(width: 8),
+          const HomeButton(),
           const Spacer(),
           Column(
             mainAxisAlignment: MainAxisAlignment.center,

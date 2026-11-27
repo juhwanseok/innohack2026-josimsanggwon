@@ -9,6 +9,7 @@ import 'data_api.dart';
 import 'demo_banner.dart';
 import 'design.dart';
 import 'fish_api.dart';
+import 'home_button.dart';
 import 'kit.dart';
 import 'osm_map.dart';
 import 'trip.dart';
@@ -166,6 +167,18 @@ class _FishingScreenState extends State<FishingScreen> {
   /// 지도에서 핀을 눌렀을 때: 대여점 지도에서는 가게를, 장소 추천에서는 낚시터를 고른다.
   void onPinTap(String id) {
     final data = trip.data;
+    if (route == 'map-fullscreen') {
+      // 전체 화면 지도에서 고르면 원래 화면으로 돌아가 그 가게·낚시터가 선택된 채로 보여 준다.
+      if (trip.lastMapRoute == 'rental-map') {
+        data.selectShop(id);
+      } else if (trip.lastMapRoute == 'spots') {
+        data.selectedSpotId = id;
+      } else {
+        return;
+      }
+      Navigator.of(context).pop();
+      return;
+    }
     if (route == 'rental-map') {
       setState(() => data.selectShop(id));
       data.loadDetail(id).then((_) {
@@ -403,7 +416,10 @@ class _FishingScreenState extends State<FishingScreen> {
             ? '아직 남긴 기록이 없어요'
             : '${latest.when}  ·  ${records.length}개 기록',
       '12:217' =>
-        latest == null ? '첫 기록을 남겨 보세요' : (latest.spotName ?? '낚시터를 찾지 못했어요'),
+        latest == null
+            ? '첫 기록을 남겨 보세요'
+            : (latest.spotName ??
+                  (latest.lat == null ? '위치는 저장되지 않았어요' : '등록된 낚시터 밖에서 잡았어요')),
       '12:218' =>
         latest == null
             ? '물고기를 찍으면 여기에 쌓여요'
@@ -591,6 +607,7 @@ class _FishingScreenState extends State<FishingScreen> {
               line: 22,
             ),
           ),
+          const Positioned(top: 20, left: 20, child: HomeButton(dark: true)),
           Positioned(
             top: 20,
             right: 20,
@@ -643,6 +660,20 @@ class _FishingScreenState extends State<FishingScreen> {
     }
     if (section.name.contains('푸터')) {
       if (footer() case final footer?) return footer;
+    }
+    if (section.name.startsWith('챕터')) {
+      // 뒤로 가기(20~68)와 진행 표시(147~) 사이의 빈 자리에 홈 버튼
+      return SizedBox(
+        width: section.box.width,
+        height: section.box.height,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned.fill(child: layer(section)),
+            const Positioned(left: 84, top: 16, child: HomeButton()),
+          ],
+        ),
+      );
     }
     return SizedBox(
       width: section.box.width,
@@ -767,6 +798,13 @@ class _FishingScreenState extends State<FishingScreen> {
     final data = trip.data;
     final shop = data.selectedShop;
     final detail = data.detail;
+    if (route == 'map-fullscreen' && n.id == '54:871') {
+      return switch (trip.lastMapRoute) {
+        'rental-map' => '대여점 지도',
+        'spots' => '낚시터 지도',
+        _ => '사진 지도',
+      };
+    }
     if (route == 'home' && n.id == 'I35:946;17:50') {
       return data.shops.isEmpty ? null : '근처 가게 ${data.shops.length}곳';
     }
@@ -911,6 +949,7 @@ class _FishingScreenState extends State<FishingScreen> {
         spec = MapSpec(demo, [MapPin(demo, trip.place.shortName)]);
     }
     trip.lastMap = spec;
+    trip.lastMapRoute = route;
     return spec;
   }
 
@@ -997,10 +1036,8 @@ class _FishingScreenState extends State<FishingScreen> {
     }
     // 홈의 '해운대 앞바다' 날씨 카드는 가짜 예시 관측값이고 날씨는 서비스 범위가 아니라 숨긴다.
     if (source == 'home' && n.id == '35:314') return const SizedBox.shrink();
-    // 홈 수조: 담은 물고기가 있으면 샘플 물고기 대신 내가 잡은 물고기를 헤엄치게 한다.
-    if (source == 'home' &&
-        n.id == 'I17:201;17:178' &&
-        trip.records.isNotEmpty) {
+    // 홈 수조: Figma 샘플 물고기는 항상 숨기고, 내가 잡아서 담은 물고기만 헤엄치게 한다.
+    if (source == 'home' && n.id == 'I17:201;17:178') {
       return const SizedBox.shrink();
     }
     if (n.name == '크게 보기' && route == 'aquarium') {
@@ -1123,20 +1160,67 @@ class _FishingScreenState extends State<FishingScreen> {
               rect: boxOf(n, item),
               child: layer(item, star: star, hideDefault: hideDefault),
             ),
+          if (route == 'map-fullscreen' && n.id == '54:869')
+            const Positioned(left: 122, top: 18, child: HomeButton()),
           if (source == 'home' && n.id == '17:201') ...aquariumFish(),
+          // 지도 전체 화면 버튼 (사진 지도와 같은 모양)
+          if ((route == 'rental-map' || route == 'spots') && isMapArt(art))
+            Positioned(
+              left: 273,
+              top: 74,
+              width: 74,
+              height: 23,
+              child: Semantics(
+                button: true,
+                label: '지도 전체 화면',
+                child: InkWell(
+                  onTap: () => move('map-fullscreen'),
+                  borderRadius: BorderRadius.circular(12),
+                  child: Container(
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: const [
+                        BoxShadow(color: Color(0x33000000), blurRadius: 4),
+                      ],
+                    ),
+                    child: const Text(
+                      '전체 화면',
+                      style: TextStyle(
+                        fontFamily: 'Noto Sans KR',
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xff1f6fd0),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
           // 사진 지도: 가장 최근에 담은 물고기 사진을 카드 오른쪽에 보여 준다.
           if (route == 'photo-map' &&
               n.id == '12:216' &&
               trip.records.isNotEmpty &&
               trip.records.first.cutoutPng != null)
             Positioned(
-              left: 232,
-              top: 8,
-              width: 104,
-              height: 66,
-              child: Image.memory(
-                trip.records.first.cutoutPng!,
-                fit: BoxFit.contain,
+              right: 14,
+              top: 10,
+              width: 108,
+              height: 72,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: const Color(0xffdbe6f3)),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(6),
+                  child: Image.memory(
+                    trip.records.first.cutoutPng!,
+                    fit: BoxFit.contain,
+                  ),
+                ),
               ),
             ),
           if (selected && choice != 0 && selectionFrame != null)
@@ -1194,6 +1278,10 @@ class _FishingScreenState extends State<FishingScreen> {
       action = () => setState(() => trip.choices[route] = choice);
     }
     if (setupStep != null) action = () => move('setup-step-$setupStep');
+    if ((route == 'rental-map' || route == 'spots') &&
+        n.name == '지도를 들여다보는 수달') {
+      action = () => move('map-fullscreen');
+    }
     if (n.id == '17:42') action = menu;
     if (route == 'review' && RegExp(r'^[1-5]점$').hasMatch(n.name)) {
       final rating = star!;
