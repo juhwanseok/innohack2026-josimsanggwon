@@ -18,8 +18,8 @@ class Gear {
 }
 
 const gears = [
-  Gear('입문자 세트', 'starter-set', 18000),
-  Gear('찌낚시 세트', 'float-set', 22000),
+  Gear('바다용 세트', 'starter-set', 18000),
+  Gear('민물용 세트', 'float-set', 22000),
   Gear('낚싯대 단품', 'rod', 8000),
   Gear('스피닝 릴', 'reel', 6000),
   Gear('구명조끼', 'life-jacket', 5000),
@@ -107,7 +107,7 @@ class FishingTrip {
   /// What to rent for this party: the rod this shop actually lists (else a
   /// starter set), or only life jackets for visitors who bring their own rod.
   Gear get recommended => gearNamed(
-    ownsGear ? '구명조끼' : (priceOf(gearNamed('낚싯대 단품')) != null ? '낚싯대 단품' : '입문자 세트'),
+    ownsGear ? '구명조끼' : (priceOf(gearNamed('낚싯대 단품')) != null ? '낚싯대 단품' : '바다용 세트'),
   );
 
   int defaultQuantity(Gear gear) => gear.personal ? party : 1;
