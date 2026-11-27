@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 load_dotenv()
 
+from .data_router import router as data_router  # noqa: E402
 from .fish_router import router as fish_router  # noqa: E402  (.env를 먼저 읽은 뒤 불러온다)
 
 app = FastAPI(title="조심상권 API", version="0.1.0")
@@ -25,6 +26,7 @@ app.add_middleware(
 )
 
 app.include_router(fish_router)
+app.include_router(data_router)
 
 
 @app.get("/health")
