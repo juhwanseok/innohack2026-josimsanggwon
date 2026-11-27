@@ -49,16 +49,20 @@
 {"id":"I35:976;35:277","name":"사진 지도 영역","box":[36,7,69,33],"children":[
 {"id":"I35:976;17:71","name":"사진 지도","box":[10,0,59,23],"fill":4279708224,"text":"사진 지도","size":15,"weight":"Bold","align":"LEFT","line":23}]}]},
 {"id":"I35:976;17:72","name":"나의 낚시 기록","box":[46,32,72,19],"fill":4283590009,"text":"나의 낚시 기록","size":12,"weight":"Regular","align":"LEFT","line":19}]}]},
-{"id":"new:camera","name":"카메라 촬영","box":[20,314,350,88],"children":[
-{"id":"new:camera-tile","name":"카메라 촬영하기","box":[0,24,350,64],"gradient":[1945499125,2279337471],"radius":16,"clip":true,"target":"capture","children":[
+{"id":"new:camera","name":"카메라 촬영 · 촬영 가이드","box":[20,314,350,88],"children":[
+{"id":"new:camera-tile","name":"카메라 촬영하기","box":[0,24,169,64],"gradient":[1945499125,2279337471],"radius":16,"clip":true,"target":"capture","children":[
 {"id":"new:camera-icon","name":"camera","box":[12,16,24,24],"fill":4281424585,"icon":"camera"},
-{"id":"new:camera-title","name":"카메라 촬영하기","box":[46,7,200,23],"fill":4279708224,"text":"카메라 촬영하기","size":15,"weight":"Bold","align":"LEFT","line":23},
-{"id":"new:camera-sub","name":"잡은 물고기를 찍어 어종·크기를 추정해요","box":[46,32,280,19],"fill":4283590009,"text":"잡은 물고기를 찍어 어종·크기를 추정해요","size":12,"weight":"Regular","align":"LEFT","line":19}]}]},
+{"id":"new:camera-title","name":"카메라 촬영하기","box":[46,7,116,23],"fill":4279708224,"text":"카메라 촬영하기","size":15,"weight":"Bold","align":"LEFT","line":23},
+{"id":"new:camera-sub","name":"물고기 찍고 기록","box":[46,32,110,19],"fill":4283590009,"text":"물고기 찍고 기록","size":12,"weight":"Regular","align":"LEFT","line":19}]},
+{"id":"new:guide-tile","name":"촬영 가이드","box":[181,24,169,64],"gradient":[1945499125,2279337471],"radius":16,"clip":true,"target":"photo-guide","children":[
+{"id":"new:guide-icon","name":"guide","box":[12,16,24,24],"fill":4281424585,"icon":"guide"},
+{"id":"new:guide-title","name":"촬영 가이드","box":[46,7,110,23],"fill":4279708224,"text":"촬영 가이드","size":15,"weight":"Bold","align":"LEFT","line":23},
+{"id":"new:guide-sub","name":"줄자로 크기 재기","box":[46,32,110,19],"fill":4283590009,"text":"줄자로 크기 재기","size":12,"weight":"Regular","align":"LEFT","line":19}]}]},
 {"id":"35:307","name":"내 어항 · 1마리","box":[20,402,350,48],"children":[
 {"id":"17:73","name":"내 어항","box":[0,12,69,36],"fill":4279708224,"text":"내 어항","size":23,"weight":"Bold","align":"LEFT","line":36},
 {"id":"17:74","name":"1마리","box":[81,20,32,20],"fill":4281424585,"text":"1마리","size":13,"weight":"Medium","align":"LEFT","line":20}]},
 {"id":"35:310","name":"내 어항 · 수조","box":[20,450,350,226],"children":[
-{"id":"17:76","name":"내 어항 · 수조","box":[0,24,350,202],"fill":4291751407,"radius":16,"clip":true,"children":[
+{"id":"17:76","name":"내 어항 · 수조","box":[0,24,350,202],"fill":4291751407,"radius":16,"clip":true,"target":"aquarium","children":[
 {"id":"17:77","name":"햇빛과 바닥 모래","box":[0,0,350,202],"clip":true,"art":"19-햇빛과-바닥-모래.png"},
 {"id":"47:733","name":"하늘과 물가","box":[0,0,350,82],"clip":true,"art":"20-하늘과-물가.png"},
 {"id":"47:739","name":"낚시 자리","box":[0,56,96,26],"clip":true,"art":"21-낚시-자리.png"},
@@ -71,7 +75,9 @@
 {"id":"I17:201;47:752","name":"낚시하는 수달","box":[24,-7,86.4,86.4],"clip":true,"children":[
 {"id":"I17:201;47:752;47:726","name":"캐릭터 윤곽","box":[0,0,86.4,86.4],"clip":true,"children":[
 {"id":"I17:201;47:752;47:727","name":"Vector","box":[10.8,16.12,66.68,50.82],"fill":4294967295}]},
-{"id":"I17:201;47:752;47:728","name":"로고 원화","box":[0,0,86.4,86.4],"art":"26-로고-원화.png"}]}]}]}]},
+{"id":"I17:201;47:752;47:728","name":"로고 원화","box":[0,0,86.4,86.4],"art":"26-로고-원화.png"}]}]},
+{"id":"new:aquarium-expand","name":"크게 보기","box":[306,10,34,34],"fill":4294967295,"radius":17,"children":[
+{"id":"new:aquarium-expand-icon","name":"expand","box":[8,8,18,18],"fill":4280250320,"icon":"expand"}]}]}]},
 {"id":"35:312","name":"어항 기록 보기","box":[20,676,350,72],"children":[
 {"id":"34:140","name":"어항 기록 보기","box":[0,24,350,48],"fill":4280250320,"radius":16,"target":"photo-map","children":[
 {"id":"I34:140;12:8","name":"버튼 면","box":[0,0,350,48],"radius":16,"clip":true,"children":[

@@ -43,6 +43,6 @@
 {"id":"I41:833;12:39","name":"낚시 경험이 있어요.","box":[54,0,114,22],"fill":4283590009,"text":"부족한 장비만 빌릴게요.","size":14,"weight":"Regular","align":"LEFT","line":22}]}]}]},
 {"id":"43:721","name":"선택 그림","box":[286,50,44,44],"clip":true,"art":"63-선택-그림.png"}]}]}]},
 {"id":"41:846","name":"고정 푸터","box":[0,716,390,84],"fill":4294967295,"border":4292863975,"clip":true,"children":[
-{"id":"41:847","name":"내 준비에 맞춰 시작하기","box":[20,12.5,350,52],"fill":4280250320,"radius":16,"target":"home","children":[
+{"id":"41:847","name":"내 준비에 맞춰 시작하기","box":[20,12.5,350,52],"fill":4280250320,"radius":16,"target":"rental-map","children":[
 {"id":"I41:847;12:8","name":"버튼 면","box":[0,0,350,52],"radius":16,"clip":true,"children":[
 {"id":"I41:847;12:9","name":"다음","box":[119.5,13.5,111,25],"fill":4294967295,"text":"출조 준비 마치기","size":16,"weight":"Bold","align":"CENTER","line":25}]}]}]}]}

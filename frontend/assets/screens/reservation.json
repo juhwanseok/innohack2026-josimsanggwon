@@ -52,6 +52,6 @@
 {"id":"35:422","name":"미포 앞 대여점  ·  입문자 세트 × 2 영역","box":[0,35,350,20],"children":[
 {"id":"12:97","name":"미포 앞 대여점  ·  입문자 세트 × 2","box":[16,0,318,20],"fill":4283590009,"text":"입문자 세트 × 2","size":13,"weight":"Regular","align":"LEFT","line":20}]}]}]}]}]}]},
 {"id":"40:691","name":"고정 푸터","box":[0,716,390,84],"fill":4294967295,"border":4292863975,"clip":true,"children":[
-{"id":"12:98","name":"근처 낚시 장소 보기","box":[20,12.5,350,52],"fill":4280250320,"radius":16,"target":"spots","children":[
+{"id":"12:98","name":"근처 낚시 장소 보기","box":[20,12.5,350,52],"fill":4280250320,"radius":16,"target":"reservation-done","children":[
 {"id":"I12:98;12:8","name":"버튼 면","box":[0,0,350,52],"radius":16,"clip":true,"children":[
 {"id":"I12:98;12:9","name":"다음","box":[110.5,13.5,129,25],"fill":4294967295,"text":"근처 낚시 장소 보기","size":16,"weight":"Bold","align":"CENTER","line":25}]}]}]}]}

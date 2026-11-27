@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:first_fishing/main.dart';
 import 'package:first_fishing/design.dart';
+import 'package:first_fishing/trip.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -41,6 +42,24 @@ void main() {
     }
     expect(outside, isEmpty);
   });
+  test('The cart follows the party size and prices are per person', () {
+    final trip = FishingTrip()
+      ..choices['party'] = 1
+      ..groupSize = 3;
+    expect(trip.summary, '입문자 세트 × 3');
+    trip
+      ..add(gearNamed('구명조끼'))
+      ..add(gearNamed('뜰채'));
+    expect(trip.cart, {'구명조끼': 3, '뜰채': 1});
+    expect(trip.total, 5000 * 3 + 4000);
+    // Shop screens track the set even when something else went in first.
+    trip.add(gearNamed('입문자 세트'));
+    expect((trip.mainItem, trip.mainQuantity), ('입문자 세트', 3));
+    trip
+      ..setQuantity('입문자 세트', 0)
+      ..setQuantity('구명조끼', 0);
+    expect(trip.summary, '뜰채 × 1');
+  });
   testWidgets('Every design route renders with its bundled artwork', (
     tester,
   ) async {
@@ -56,7 +75,7 @@ void main() {
         .listAssets()
         .where((p) => p.startsWith('assets/screens/'))
         .toList();
-    expect(files, hasLength(29));
+    expect(files, hasLength(30));
     final catalog = DesignCatalog();
     final images = <String>{};
     void inspect(DesignLayer node) {
@@ -76,6 +95,17 @@ void main() {
       navigator.pushReplacementNamed('/$route');
       await tester.pumpAndSettle();
       expect(find.text('9:41'), findsOneWidget, reason: route);
+      expect(tester.takeException(), isNull, reason: route);
+    }
+    // Screens built in code rather than exported from Figma.
+    for (final route in [
+      'booking',
+      for (var i = 0; i < 5; i++) 'setup-step-$i',
+      'aquarium',
+    ]) {
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+      navigator.pushReplacementNamed('/$route');
+      await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: route);
     }
     for (final image in images) {

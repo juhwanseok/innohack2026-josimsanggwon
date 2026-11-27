@@ -14,7 +14,7 @@
 {"id":"38:320","name":"본문 · 세로 스크롤","box":[0,120,390,1633],"clip":true,"children":[
 {"id":"38:321","name":"본문 콘텐츠","box":[0,0,390,1662],"clip":true,"children":[
 {"id":"35:210","name":"낚싯대 조립","box":[20,4,350,306],"children":[
-{"id":"11:6","name":"낚싯대 조립","box":[0,0,350,306],"fill":4294967295,"border":4293323504,"radius":16,"clip":true,"children":[
+{"id":"11:6","name":"낚싯대 조립","box":[0,0,350,306],"fill":4294967295,"border":4293323504,"radius":16,"clip":true,"target":"setup-step-0","children":[
 {"id":"35:146","name":"STEP 01","box":[1,1,348,33],"children":[
 {"id":"35:147","name":"STEP 01 영역","box":[0,14,46,19],"children":[
 {"id":"11:7","name":"STEP 01","box":[16,0,30,19],"fill":4279330119,"text":"1단계","size":12,"weight":"Bold","align":"LEFT","line":19}]}]},
@@ -35,7 +35,7 @@
 {"id":"11:14","name":"체크 0","box":[16,0,316,48],"fill":4280250320,"radius":16,"children":[
 {"id":"I11:14;11:3","name":"○   완료 체크","box":[116,12.5,84,23],"fill":4294967295,"text":"○   완료 체크","size":15,"weight":"Bold","align":"LEFT","line":23}]}]}]}]}]},
 {"id":"35:212","name":"줄 연결","box":[20,310,350,330],"children":[
-{"id":"11:18","name":"줄 연결","box":[0,24,350,306],"fill":4294967295,"border":4293323504,"radius":16,"clip":true,"children":[
+{"id":"11:18","name":"줄 연결","box":[0,24,350,306],"fill":4294967295,"border":4293323504,"radius":16,"clip":true,"target":"setup-step-1","children":[
 {"id":"35:158","name":"STEP 02","box":[1,1,348,33],"children":[
 {"id":"35:159","name":"STEP 02 영역","box":[0,14,46,19],"children":[
 {"id":"11:19","name":"STEP 02","box":[16,0,30,19],"fill":4279330119,"text":"2단계","size":12,"weight":"Bold","align":"LEFT","line":19}]}]},
@@ -56,7 +56,7 @@
 {"id":"11:27","name":"체크 1","box":[16,0,316,48],"fill":4280250320,"radius":16,"children":[
 {"id":"I11:27;11:3","name":"○   완료 체크","box":[116,12.5,84,23],"fill":4294967295,"text":"○   완료 체크","size":15,"weight":"Bold","align":"LEFT","line":23}]}]}]}]}]},
 {"id":"35:214","name":"찌 연결","box":[20,640,350,330],"children":[
-{"id":"11:31","name":"찌 연결","box":[0,24,350,306],"fill":4294967295,"border":4293323504,"radius":16,"clip":true,"children":[
+{"id":"11:31","name":"찌 연결","box":[0,24,350,306],"fill":4294967295,"border":4293323504,"radius":16,"clip":true,"target":"setup-step-2","children":[
 {"id":"35:170","name":"STEP 03","box":[1,1,348,33],"children":[
 {"id":"35:171","name":"STEP 03 영역","box":[0,14,46,19],"children":[
 {"id":"11:32","name":"STEP 03","box":[16,0,30,19],"fill":4279330119,"text":"3단계","size":12,"weight":"Bold","align":"LEFT","line":19}]}]},
@@ -77,7 +77,7 @@
 {"id":"11:39","name":"체크 2","box":[16,0,316,48],"fill":4280250320,"radius":16,"children":[
 {"id":"I11:39;11:3","name":"○   완료 체크","box":[116,12.5,84,23],"fill":4294967295,"text":"○   완료 체크","size":15,"weight":"Bold","align":"LEFT","line":23}]}]}]}]}]},
 {"id":"35:216","name":"미끼 조합","box":[20,970,350,330],"children":[
-{"id":"11:43","name":"미끼 조합","box":[0,24,350,306],"fill":4294967295,"border":4293323504,"radius":16,"clip":true,"children":[
+{"id":"11:43","name":"미끼 조합","box":[0,24,350,306],"fill":4294967295,"border":4293323504,"radius":16,"clip":true,"target":"setup-step-3","children":[
 {"id":"35:182","name":"STEP 04","box":[1,1,348,33],"children":[
 {"id":"35:183","name":"STEP 04 영역","box":[0,14,46,19],"children":[
 {"id":"11:44","name":"STEP 04","box":[16,0,30,19],"fill":4279330119,"text":"4단계","size":12,"weight":"Bold","align":"LEFT","line":19}]}]},
@@ -98,7 +98,7 @@
 {"id":"11:51","name":"체크 3","box":[16,0,316,48],"fill":4280250320,"radius":16,"children":[
 {"id":"I11:51;11:3","name":"○   완료 체크","box":[116,12.5,84,23],"fill":4294967295,"text":"○   완료 체크","size":15,"weight":"Bold","align":"LEFT","line":23}]}]}]}]}]},
 {"id":"35:218","name":"채비 완성","box":[20,1300,350,330],"children":[
-{"id":"11:55","name":"채비 완성","box":[0,24,350,306],"fill":4294967295,"border":4293323504,"radius":16,"clip":true,"children":[
+{"id":"11:55","name":"채비 완성","box":[0,24,350,306],"fill":4294967295,"border":4293323504,"radius":16,"clip":true,"target":"setup-step-4","children":[
 {"id":"35:194","name":"STEP 05","box":[1,1,348,33],"children":[
 {"id":"35:195","name":"STEP 05 영역","box":[0,14,46,19],"children":[
 {"id":"11:56","name":"STEP 05","box":[16,0,30,19],"fill":4279330119,"text":"5단계","size":12,"weight":"Bold","align":"LEFT","line":19}]}]},
