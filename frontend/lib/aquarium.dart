@@ -106,6 +106,16 @@ class AquariumStore {
   Future<void> add(AquariumRecord r) async {
     records.insert(0, r);
     if (records.length > maxRecords) records.removeRange(maxRecords, records.length);
+    await _persist();
+  }
+
+  /// 어항에서 물고기 한 마리를 지운다.
+  Future<void> remove(String id) async {
+    records.removeWhere((r) => r.id == id);
+    await _persist();
+  }
+
+  Future<void> _persist() async {
     try {
       await (await SharedPreferences.getInstance()).setString(
         _key,

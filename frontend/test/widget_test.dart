@@ -47,11 +47,11 @@ void main() {
     final trip = FishingTrip()
       ..choices['party'] = 1
       ..groupSize = 3;
-    // 이 가게가 가격을 알려 주는 낚싯대를 추천한다 (입문자 세트는 가격 정보가 없다).
+    // 이 가게가 가격을 알려 주는 낚싯대를 추천한다 (바다용 세트는 가격 정보가 없다).
     expect(trip.summary, '낚싯대 단품 × 3');
     expect(trip.priceLabel(gearNamed('낚싯대 단품')), '5,000원');
     expect(trip.priceLabel(gearNamed('구명조끼')), '무료');
-    expect(trip.priceLabel(gearNamed('입문자 세트')), '가게에 문의');
+    expect(trip.priceLabel(gearNamed('바다용 세트')), '가게에 문의');
     trip
       ..add(gearNamed('구명조끼'))
       ..add(gearNamed('뜰채'));
@@ -62,10 +62,10 @@ void main() {
     trip.add(gearNamed('낚싯대 단품'));
     expect(trip.total, 5000 * 3);
     // Shop screens track the set even when something else went in first.
-    trip.add(gearNamed('입문자 세트'));
-    expect((trip.mainItem, trip.mainQuantity), ('입문자 세트', 3));
+    trip.add(gearNamed('바다용 세트'));
+    expect((trip.mainItem, trip.mainQuantity), ('바다용 세트', 3));
     trip
-      ..setQuantity('입문자 세트', 0)
+      ..setQuantity('바다용 세트', 0)
       ..setQuantity('낚싯대 단품', 0)
       ..setQuantity('구명조끼', 0);
     expect(trip.summary, '뜰채 × 1');
