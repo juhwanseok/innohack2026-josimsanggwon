@@ -2,12 +2,21 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:latlong2/latlong.dart';
 import 'aquarium.dart';
+import 'demo_place.dart';
 import 'design.dart';
 import 'fish_api.dart';
+import 'osm_map.dart';
 
 class FishingTrip {
-  FishingTrip(this.aquarium);
+  FishingTrip(this.aquarium, [this.place = DemoPlace.fallback]);
+
+  /// 시연 장소 (영도 동삼어촌체험휴양마을).
+  final DemoPlace place;
+
+  /// 마지막으로 보여 준 지도 — 전체 화면 지도가 같은 내용을 크게 보여 준다.
+  MapSpec? lastMap;
 
   /// 폰에 저장되는 나의 어항.
   final AquariumStore aquarium;
@@ -410,8 +419,45 @@ class _FishingScreenState extends State<FishingScreen> {
     if (n.id == '12:263') {
       return trip.review.trim().isEmpty ? '남긴 한 줄 후기가 없어요.' : trip.review;
     }
-    return booking(n.text ?? '');
+    return place(booking(n.text ?? ''));
   }
+
+  /// Figma 샘플의 해운대 문구를 시연 장소(영도 동삼)로 바꾼다.
+  String place(String text) => text
+      .replaceAll('미포 앞 대여점', trip.place.shortName)
+      .replaceAll('해운대 실내 낚시카페', trip.place.spotShort)
+      .replaceAll('해운대 미포', '영도 동삼')
+      .replaceAll('해운대구', trip.place.district);
+
+  /// 이 화면의 지도에 보여 줄 내용. 전체 화면 지도는 직전에 본 지도를 크게 보여 준다.
+  MapSpec mapSpec() {
+    final demo = LatLng(trip.place.lat, trip.place.lng);
+    final MapSpec spec;
+    switch (route) {
+      case 'photo-map':
+        final located = trip.records.where((r) => r.lat != null).toList();
+        spec = MapSpec(
+          located.isEmpty ? demo : LatLng(located.first.lat!, located.first.lng!),
+          [
+            // 오래된 기록부터 그려서 가장 최근 기록의 핀이 맨 위에 보이게 한다.
+            for (final r in located.take(8).toList().reversed)
+              MapPin(LatLng(r.lat!, r.lng!), r.nameKo),
+          ],
+        );
+      case 'spots':
+        spec = MapSpec(demo, [MapPin(demo, trip.place.spotShort)]);
+      case 'map-fullscreen':
+        return trip.lastMap ?? MapSpec(demo, [MapPin(demo, trip.place.shortName)]);
+      default:
+        spec = MapSpec(demo, [MapPin(demo, trip.place.shortName)]);
+    }
+    trip.lastMap = spec;
+    return spec;
+  }
+
+  static bool isMapArt(String? art) =>
+      art == '31-해운대-미포-실제-지도-핀은-시연-예시.png' ||
+      art == '64-해운대-미포-전체-지도.png';
 
   /// Replaces the Figma sample booking (입문자 세트 × 2) with the user's choices.
   String booking(String text) {
@@ -475,6 +521,12 @@ class _FishingScreenState extends State<FishingScreen> {
     // The mascot's white outline is a Figma vector exported without its path,
     // so it would draw as a white rectangle behind the otter.
     if (n.name == '캐릭터 윤곽') return const SizedBox.shrink();
+    // 지도 위의 샘플 핀은 실제 지도의 핀으로 대신한다.
+    if (n.name.startsWith('플로팅 선택 핀') || n.id == '54:872') {
+      return const SizedBox.shrink();
+    }
+    // 홈의 '해운대 앞바다' 날씨 카드는 가짜 예시 관측값이고 날씨는 서비스 범위가 아니라 숨긴다.
+    if (route == 'home' && n.id == '35:314') return const SizedBox.shrink();
     // 홈 수조: 담은 물고기가 있으면 샘플 물고기 대신 내가 잡은 물고기를 헤엄치게 한다.
     if (route == 'home' &&
         n.id == 'I17:201;17:178' &&
@@ -558,11 +610,17 @@ class _FishingScreenState extends State<FishingScreen> {
         children: [
           if (art != null)
             Positioned.fill(
-              child: Image.asset(
-                'assets/art/$art',
-                fit: BoxFit.fill,
-                excludeFromSemantics: true,
-              ),
+              child: isMapArt(art)
+                  // 해운대 지도 그림 대신 실제 OpenStreetMap 지도
+                  ? OsmMap(
+                      spec: mapSpec(),
+                      interactive: route == 'map-fullscreen',
+                    )
+                  : Image.asset(
+                      'assets/art/$art',
+                      fit: BoxFit.fill,
+                      excludeFromSemantics: true,
+                    ),
             ),
           for (final item in n.children)
             Positioned(
