@@ -9,6 +9,7 @@ class DesignLayer {
       target = data['target'],
       art = data['art'],
       icon = data['icon'],
+      widget = data['widget'],
       selectedArt = data['selectedArt'],
       text = data['text'],
       box = _rect(data['box']),
@@ -37,8 +38,9 @@ class DesignLayer {
 
   final String id, name;
 
-  /// A Material icon name, for layers added in code rather than exported art.
-  final String? target, art, icon, selectedArt, text, weight, align;
+  /// Layers added by hand rather than exported from Figma may name a Material
+  /// [icon] or a native [widget] drawn in its box (see screen.dart).
+  final String? target, art, icon, widget, selectedArt, text, weight, align;
   final Rect box;
   final Color? fill, border;
   final List<Color>? gradient;

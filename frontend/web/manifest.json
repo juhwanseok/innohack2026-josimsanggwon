@@ -1,11 +1,11 @@
 {
-    "name": "첫낚시",
-    "short_name": "첫낚시",
+    "name": "달수",
+    "short_name": "달수",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "해운대 첫 낚시 가이드",
+    "description": "달수 - 동남권 여행객을 위한 낚시 가이드",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

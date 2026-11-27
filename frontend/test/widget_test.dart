@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:first_fishing/main.dart';
 import 'package:first_fishing/design.dart';
+import 'package:first_fishing/trip.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -41,6 +42,34 @@ void main() {
     }
     expect(outside, isEmpty);
   });
+  test('The cart follows the party size and prices come from the shop data', () {
+    // 서버에 연결하지 못하면 시연 가게(낚싯대 5,000원, 구명조끼 무료)로 계산한다.
+    final trip = FishingTrip()
+      ..choices['party'] = 1
+      ..groupSize = 3;
+    // 이 가게가 가격을 알려 주는 낚싯대를 추천한다 (바다용 세트는 가격 정보가 없다).
+    expect(trip.summary, '낚싯대 단품 × 3');
+    expect(trip.priceLabel(gearNamed('낚싯대 단품')), '5,000원');
+    expect(trip.priceLabel(gearNamed('구명조끼')), '무료');
+    expect(trip.priceLabel(gearNamed('바다용 세트')), '가게에 문의');
+    trip
+      ..add(gearNamed('구명조끼'))
+      ..add(gearNamed('뜰채'));
+    expect(trip.cart, {'구명조끼': 3, '뜰채': 1});
+    // 무료인 구명조끼와 가격을 모르는 뜰채는 합계가 0원이고, 모르는 장비는 따로 센다.
+    expect(trip.total, 0);
+    expect(trip.unpricedKinds, 1);
+    trip.add(gearNamed('낚싯대 단품'));
+    expect(trip.total, 5000 * 3);
+    // Shop screens track the set even when something else went in first.
+    trip.add(gearNamed('바다용 세트'));
+    expect((trip.mainItem, trip.mainQuantity), ('바다용 세트', 3));
+    trip
+      ..setQuantity('바다용 세트', 0)
+      ..setQuantity('낚싯대 단품', 0)
+      ..setQuantity('구명조끼', 0);
+    expect(trip.summary, '뜰채 × 1');
+  });
   testWidgets('Every design route renders with its bundled artwork', (
     tester,
   ) async {
@@ -56,7 +85,7 @@ void main() {
         .listAssets()
         .where((p) => p.startsWith('assets/screens/'))
         .toList();
-    expect(files, hasLength(29));
+    expect(files, hasLength(30));
     final catalog = DesignCatalog();
     final images = <String>{};
     void inspect(DesignLayer node) {
@@ -68,7 +97,7 @@ void main() {
       }
     }
 
-    await tester.pumpWidget(const FishingApp());
+    await tester.pumpWidget(FishingApp());
     for (final file in files) {
       final route = file.split('/').last.split('.').first;
       inspect(await catalog.load(route));
@@ -76,6 +105,24 @@ void main() {
       navigator.pushReplacementNamed('/$route');
       await tester.pumpAndSettle();
       expect(find.text('9:41'), findsOneWidget, reason: route);
+      // 홈을 뺀 모든 화면에 홈으로 가는 버튼이 하나 있다.
+      expect(
+        find.byTooltip('홈으로'),
+        route == 'home' ? findsNothing : findsOneWidget,
+        reason: route,
+      );
+      expect(tester.takeException(), isNull, reason: route);
+    }
+    // Screens built in code rather than exported from Figma.
+    for (final route in [
+      'booking',
+      for (var i = 0; i < 5; i++) 'setup-step-$i',
+      'aquarium',
+    ]) {
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+      navigator.pushReplacementNamed('/$route');
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('홈으로'), findsOneWidget, reason: route);
       expect(tester.takeException(), isNull, reason: route);
     }
     for (final image in images) {
