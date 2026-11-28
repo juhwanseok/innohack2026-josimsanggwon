@@ -35,7 +35,7 @@
 <body style="margin:0;background:#f5f5f5">
   <!-- 앱이 준비되는 동안 원본 배 움직임이 있는 달수 인트로 영상을 재생 -->
   <div id="splash" style="position:fixed;inset:0;z-index:20;background:#2e64de">
-    <video id="splash-video" autoplay muted playsinline preload="auto" poster="video/dalsu-splash-poster.png" aria-label="달수 인트로 영상" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#2e64de"></video>
+    <video id="splash-video" src="video/dalsu-splash-intro.mp4" autoplay muted playsinline preload="auto" poster="video/dalsu-splash-poster.png" aria-label="달수 인트로 영상" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#2e64de"></video>
   </div>
   <script>
     (function () {
@@ -57,7 +57,7 @@
       }
 
       if (splashVideo) {
-        splashVideo.src = 'video/dalsu-splash-intro.mp4';
+        splashVideo.muted = true; // iOS 자동재생 조건
         splashVideo.addEventListener('ended', finishSplash, { once: true });
         splashVideo.addEventListener('error', finishSplash, { once: true });
         var splashPlayback = splashVideo.play();
@@ -71,7 +71,26 @@
       });
     })();
   </script>
-  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    // 인트로 영상이 먼저 받아져 바로 재생되도록, 앱 파일은 영상이 시작된 뒤(늦어도 1.5초 뒤) 받기 시작한다.
+    (function () {
+      var loaded = false;
+      function loadApp() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.src = 'flutter_bootstrap.js';
+        s.async = true;
+        document.body.appendChild(s);
+      }
+      var v = document.getElementById('splash-video');
+      if (v) {
+        v.addEventListener('playing', loadApp, { once: true });
+        v.addEventListener('error', loadApp, { once: true });
+      }
+      setTimeout(loadApp, 1500);
+    })();
+  </script>
 </body>
 </html>
 

@@ -77,6 +77,7 @@ class _FishingScreenState extends State<FishingScreen> {
     'camera': Icons.photo_camera_outlined,
     'guide': Icons.tips_and_updates_outlined,
     'expand': Icons.open_in_full,
+    'knot': Icons.gesture,
   };
 
   FishingTrip get trip => widget.trip;
