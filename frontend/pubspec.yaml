@@ -22,6 +22,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/art/
+    - assets/art/setup/
     - assets/screens/
     - assets/fonts/OFL.txt
   fonts:
