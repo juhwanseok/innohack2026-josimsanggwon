@@ -138,7 +138,7 @@ class _SetupStepScreenState extends State<SetupStepScreen> {
     };
     return DesignFrame(
       header: FlowHeader(
-        crumb: '장비 세팅 / ${step.title}',
+        crumb: '달수 / 장비 세팅',
         step: widget.index + 1,
         total: setupSteps.length,
       ),

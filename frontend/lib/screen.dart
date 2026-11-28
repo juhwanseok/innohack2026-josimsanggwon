@@ -1239,9 +1239,23 @@ class _FishingScreenState extends State<FishingScreen> {
         }
       case 'map-fullscreen':
         if (trip.lastMapRoute == 'browse') {
-          // 가게 위치를 모두 찍는다 (눌러서 이름만 확인).
+          // 가게·낚시터 위치를 모두 찍는다 (눌러서 이름만 확인).
+          // 처음 화면은 모든 점이 한눈에 들어오도록 점들의 가운데에서 넓게 본다.
+          final all = [
+            for (final s in trip.data.shops) LatLng(s.lat, s.lng),
+            for (final s in trip.data.allSpots)
+              if (s.lat != null && s.lng != null) LatLng(s.lat!, s.lng!),
+          ];
+          final center = all.isEmpty
+              ? demo
+              : LatLng(
+                  all.map((p) => p.latitude).reduce(math.min) / 2 +
+                      all.map((p) => p.latitude).reduce(math.max) / 2,
+                  all.map((p) => p.longitude).reduce(math.min) / 2 +
+                      all.map((p) => p.longitude).reduce(math.max) / 2,
+                );
           return MapSpec(
-            demo,
+            center,
             [
               // 바다 낚시터는 파란색, 민물 낚시터는 초록색, 대여점은 주황색
               for (final s in trip.data.allSpots)
@@ -1263,7 +1277,7 @@ class _FishingScreenState extends State<FishingScreen> {
                 ),
               if (trip.data.shops.isEmpty) MapPin(demo, trip.place.shortName),
             ],
-            zoom: 12,
+            zoom: all.length > 1 ? 9 : 12,
           );
         }
         return trip.lastMap ?? MapSpec(demo, [MapPin(demo, trip.place.shortName)]);
