@@ -48,6 +48,40 @@ class DesignLayer {
   final double? line;
   final bool clip;
   final List<DesignLayer> children;
+
+  DesignLayer._copy(DesignLayer o, this.box, this.children)
+    : id = o.id,
+      name = o.name,
+      target = o.target,
+      art = o.art,
+      icon = o.icon,
+      widget = o.widget,
+      selectedArt = o.selectedArt,
+      text = o.text,
+      fill = o.fill,
+      border = o.border,
+      gradient = o.gradient,
+      radius = o.radius,
+      clip = o.clip,
+      size = o.size,
+      line = o.line,
+      weight = o.weight,
+      align = o.align;
+
+  /// 자식 없이 바탕(색·테두리)만 남긴 사본.
+  DesignLayer withoutChildren() => DesignLayer._copy(this, box, const []);
+
+  /// 너비만 바꾼 사본: 왼쪽 끝부터 꽉 차 있던 자식(버튼 면 등)도 같이 줄인다.
+  DesignLayer withWidth(double width) => DesignLayer._copy(
+    this,
+    Rect.fromLTWH(box.left, box.top, width, box.height),
+    [
+      for (final c in children)
+        c.box.left.abs() < 0.5 && (c.box.width - box.width).abs() < 0.5
+            ? c.withWidth(width)
+            : c,
+    ],
+  );
 }
 
 class DesignCatalog {

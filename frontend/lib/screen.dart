@@ -101,8 +101,7 @@ class _FishingScreenState extends State<FishingScreen> {
   /// Simulated approval by the shop while "예약을 요청했어요" is shown.
   Timer? approval;
 
-  (int, int)? progressFor(String route) =>
-      route == 'spots'
+  (int, int)? progressFor(String route) => route == 'spots'
       ? (trip.spotsFromHome ? (1, 3) : (trip.cart.isEmpty ? null : (3, 5)))
       : trip.spotsFromHome &&
             (route == 'reservation' || route == 'reservation-done')
@@ -153,8 +152,15 @@ class _FishingScreenState extends State<FishingScreen> {
     final shopId = data.selectedShopId;
     if (shopId == null) return;
     const needsShop = {
-      'rental-map', 'spots', 'catalog', 'starter-set', 'float-set', 'rod',
-      'reel', 'life-jacket', 'net',
+      'rental-map',
+      'spots',
+      'catalog',
+      'starter-set',
+      'float-set',
+      'rod',
+      'reel',
+      'life-jacket',
+      'net',
     };
     if (!needsShop.contains(route)) return;
     await data.loadDetail(shopId);
@@ -264,13 +270,15 @@ class _FishingScreenState extends State<FishingScreen> {
       case 'reservation-done':
         confirm();
         return;
-      case 'photo-map' when route == 'estimate' && trip.fish?.identified == false:
+      case 'photo-map'
+          when route == 'estimate' && trip.fish?.identified == false:
         // 판독하지 못한 사진은 어항에 담지 않고 다시 찍게 한다.
         trip.fish = null;
         trip.photo = null;
         nav.pop();
         return;
-      case 'photo-map' when route == 'estimate' && trip.fish != null && !trip.saved:
+      case 'photo-map'
+          when route == 'estimate' && trip.fish != null && !trip.saved:
         saveToAquarium();
         return;
       case 'review-complete' when trip.rating == 0:
@@ -478,9 +486,7 @@ class _FishingScreenState extends State<FishingScreen> {
             : (latest.spotName ??
                   (latest.lat == null ? '위치는 저장되지 않았어요' : '등록된 낚시터 밖에서 잡았어요')),
       '12:218' =>
-        latest == null
-            ? '물고기를 찍으면 여기에 쌓여요'
-            : latest.nameKo.split('(').first,
+        latest == null ? '물고기를 찍으면 여기에 쌓여요' : latest.nameKo.split('(').first,
       '12:219' =>
         latest == null ? '' : '${latest.when}에 잡음  ·  ${latest.dangerLabel}',
       _ => null,
@@ -498,8 +504,8 @@ class _FishingScreenState extends State<FishingScreen> {
 
   /// 물고기를 눌렀을 때 보여 줄 글: 이름, 잡은 때, 잡은 곳.
   String catchInfo(AquariumRecord r) {
-    final where = r.spotName ??
-        (r.lat == null ? '잡은 곳은 저장되지 않았어요' : '등록된 낚시터 밖');
+    final where =
+        r.spotName ?? (r.lat == null ? '잡은 곳은 저장되지 않았어요' : '등록된 낚시터 밖');
     return '${r.nameKo.split('(').first}\n${r.when} 잡음\n$where';
   }
 
@@ -510,7 +516,13 @@ class _FishingScreenState extends State<FishingScreen> {
   List<Widget> portraitFish(Size size, double top) {
     const w = 112.0, h = 64.0;
     final bottom = size.height * 0.78 - h; // 아래 모래는 피한다
-    const starts = [(0.55, 0.30), (0.10, 0.50), (0.60, 0.62), (0.05, 0.22), (0.45, 0.85)];
+    const starts = [
+      (0.55, 0.30),
+      (0.10, 0.50),
+      (0.60, 0.62),
+      (0.05, 0.22),
+      (0.45, 0.85),
+    ];
     return [
       for (var i = 0; i < math.min(starts.length, trip.records.length); i++)
         if (trip.records[i].cutoutPng != null)
@@ -522,9 +534,18 @@ class _FishingScreenState extends State<FishingScreen> {
             child: _SwimmingFish(
               seed: trip.records[i].id.hashCode,
               info: catchInfo(trip.records[i]),
-              xRange: (-starts[i].$1 * (size.width - w), (1 - starts[i].$1) * (size.width - w)),
-              yRange: (-starts[i].$2 * (bottom - top), (1 - starts[i].$2) * (bottom - top)),
-              child: Image.memory(trip.records[i].cutoutPng!, fit: BoxFit.contain),
+              xRange: (
+                -starts[i].$1 * (size.width - w),
+                (1 - starts[i].$1) * (size.width - w),
+              ),
+              yRange: (
+                -starts[i].$2 * (bottom - top),
+                (1 - starts[i].$2) * (bottom - top),
+              ),
+              child: Image.memory(
+                trip.records[i].cutoutPng!,
+                fit: BoxFit.contain,
+              ),
             ),
           ),
     ];
@@ -545,7 +566,10 @@ class _FishingScreenState extends State<FishingScreen> {
             infoFontSize: 7, // 수조 그림이 화면에 맞춰 크게 늘어나므로 작게 잡는다
             xRange: (100 - fishSlots[i].dx, 268 - fishSlots[i].dx),
             yRange: (22 - fishSlots[i].dy, 92 - fishSlots[i].dy),
-            child: Image.memory(trip.records[i].cutoutPng!, fit: BoxFit.contain),
+            child: Image.memory(
+              trip.records[i].cutoutPng!,
+              fit: BoxFit.contain,
+            ),
           ),
         ),
   ];
@@ -557,20 +581,18 @@ class _FishingScreenState extends State<FishingScreen> {
     if (route != 'estimate' || fish == null) return null;
     final percent = '확신 ${(fish.confidence * 100).round()}%';
     return switch (n.id) {
-      '12:165' => fish.identified
-          ? '사진으로 어종을 판별했어요.'
-          : '물고기가 아니거나 사진이 흐려서 판독할 수 없어요.',
+      '12:165' =>
+        fish.identified ? '사진으로 어종을 판별했어요.' : '물고기가 아니거나 사진이 흐려서 판독할 수 없어요.',
       '12:167' => fish.identified ? fish.title : '판독할 수 없어요',
-      '12:195' => fish.identified
-          ? '${fish.dangerLabel}  ·  $percent'
-          : '비슷한 후보  ·  ${fish.candidateText}',
+      '12:195' =>
+        fish.identified
+            ? '${fish.dangerLabel}  ·  $percent'
+            : '비슷한 후보  ·  ${fish.candidateText}',
       '12:197' => fish.noticeTitle,
       '12:198' => fish.notice,
       '12:199' => 'AI 판별 결과라 실제와 다를 수 있어요',
       'I12:200;12:9' =>
-        !fish.identified
-            ? '다시 찍기'
-            : (trip.saved ? '사진 지도 보기' : '내 어항에 담기'),
+        !fish.identified ? '다시 찍기' : (trip.saved ? '사진 지도 보기' : '내 어항에 담기'),
       _ => null,
     };
   }
@@ -602,70 +624,71 @@ class _FishingScreenState extends State<FishingScreen> {
   Widget build(BuildContext context) => route == 'knot-guide'
       ? const KnotGuideScreen()
       : Scaffold(
-    backgroundColor: route == 'aquarium'
-        ? const Color(0xff0f2740)
-        : Palette.page,
-    body: FutureBuilder<DesignLayer>(
-      future: widget.catalog.load(source),
-      builder: (context, snapshot) {
-        if (snapshot.hasError) {
-          return Center(
-            child: TextButton(
-              onPressed: () => move('home'),
-              child: const Text('홈으로 돌아가기'),
-            ),
-          );
-        }
-        if (!snapshot.hasData) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        final screen = snapshot.requireData;
-        if (route == 'aquarium') return aquarium(screen);
-        selectionFrame = findLayer(screen, '선택 테두리');
-        return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: SystemUiOverlayStyle.dark,
-          child: SafeArea(
-            child: LayoutBuilder(
-              builder: (context, viewport) {
-                final scale = math.min(viewport.maxWidth / 390, 1.0);
-                final height = viewport.maxHeight / scale;
+          backgroundColor: route == 'aquarium'
+              ? const Color(0xff0f2740)
+              : Palette.page,
+          body: FutureBuilder<DesignLayer>(
+            future: widget.catalog.load(source),
+            builder: (context, snapshot) {
+              if (snapshot.hasError) {
                 return Center(
-                  child: SizedBox(
-                    width: 390 * scale,
-                    height: viewport.maxHeight,
-                    child: FittedBox(
-                      alignment: Alignment.topCenter,
-                      fit: BoxFit.fill,
-                      child: SizedBox(
-                        width: 390,
-                        height: height,
-                        child: ColoredBox(
-                          color: Palette.page,
-                          child: Column(
-                            children: [
-                              for (final section in screen.children)
-                                // 디자인에 그려진 가짜 상태 표시줄(9:41, 와이파이)은 그리지 않는다.
-                                if (section.name != '시스템 상태바')
-                                  sectionWidget(section),
-                            ]..insert(
-                              0,
-                              demoRoutes.contains(route)
-                                  ? const DemoBanner()
-                                  : const SizedBox.shrink(),
+                  child: TextButton(
+                    onPressed: () => move('home'),
+                    child: const Text('홈으로 돌아가기'),
+                  ),
+                );
+              }
+              if (!snapshot.hasData) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              final screen = snapshot.requireData;
+              if (route == 'aquarium') return aquarium(screen);
+              selectionFrame = findLayer(screen, '선택 테두리');
+              return AnnotatedRegion<SystemUiOverlayStyle>(
+                value: SystemUiOverlayStyle.dark,
+                child: SafeArea(
+                  child: LayoutBuilder(
+                    builder: (context, viewport) {
+                      final scale = math.min(viewport.maxWidth / 390, 1.0);
+                      final height = viewport.maxHeight / scale;
+                      return Center(
+                        child: SizedBox(
+                          width: 390 * scale,
+                          height: viewport.maxHeight,
+                          child: FittedBox(
+                            alignment: Alignment.topCenter,
+                            fit: BoxFit.fill,
+                            child: SizedBox(
+                              width: 390,
+                              height: height,
+                              child: ColoredBox(
+                                color: Palette.page,
+                                child: Column(
+                                  children:
+                                      [
+                                        for (final section in screen.children)
+                                          // 디자인에 그려진 가짜 상태 표시줄(9:41, 와이파이)은 그리지 않는다.
+                                          if (section.name != '시스템 상태바')
+                                            sectionWidget(section),
+                                      ]..insert(
+                                        0,
+                                        demoRoutes.contains(route)
+                                            ? const DemoBanner()
+                                            : const SizedBox.shrink(),
+                                      ),
+                                ),
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ),
+                      );
+                    },
                   ),
-                );
-              },
-            ),
+                ),
+              );
+            },
           ),
         );
-      },
-    ),
-  );
 
   /// 어항에 담은 물고기 목록: 하나씩 지울 수 있다.
   Future<void> manageFish() => showModalBottomSheet<void>(
@@ -739,37 +762,37 @@ class _FishingScreenState extends State<FishingScreen> {
     final size = MediaQuery.sizeOf(context);
     tankPortrait = size.aspectRatio < 1;
     return Stack(
-        children: [
-          if (tankPortrait) ...[
-            // 세로 화면: 바다 바탕을 화면 전체로 늘리고, 위쪽에 수달·낚싯줄, 나머지는 물고기가 헤엄친다.
-            Positioned.fill(
-              child: Image.asset(
-                'assets/art/19-햇빛과-바닥-모래.png',
-                fit: BoxFit.fill,
-              ),
-            ),
-            Positioned(
-              left: 0,
-              right: 0,
-              top: 0,
-              child: FittedBox(
-                fit: BoxFit.fitWidth,
-                child: SizedBox(
-                  width: tank.box.width,
-                  height: tank.box.height,
-                  // 수조의 둥근 물색 바탕은 빼고 속 그림(하늘·수달·낚싯줄)만 얹어 물이 자연스럽게 이어지게 한다.
-                  child: Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      for (final c in tank.children)
-                        Positioned.fromRect(rect: boxOf(tank, c), child: layer(c)),
-                    ],
-                  ),
+      children: [
+        if (tankPortrait) ...[
+          // 세로 화면: 바다 바탕을 화면 전체로 늘리고, 위쪽에 수달·낚싯줄, 나머지는 물고기가 헤엄친다.
+          Positioned.fill(
+            child: Image.asset('assets/art/19-햇빛과-바닥-모래.png', fit: BoxFit.fill),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 0,
+            child: FittedBox(
+              fit: BoxFit.fitWidth,
+              child: SizedBox(
+                width: tank.box.width,
+                height: tank.box.height,
+                // 수조의 둥근 물색 바탕은 빼고 속 그림(하늘·수달·낚싯줄)만 얹어 물이 자연스럽게 이어지게 한다.
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    for (final c in tank.children)
+                      Positioned.fromRect(
+                        rect: boxOf(tank, c),
+                        child: layer(c),
+                      ),
+                  ],
                 ),
               ),
             ),
-            ...portraitFish(size, size.width / tank.box.width * 90),
-          ] else
+          ),
+          ...portraitFish(size, size.width / tank.box.width * 90),
+        ] else
           // 수조가 화면을 꽉 채우도록 크게 맞춘다 (남는 가장자리는 잘라 낸다).
           Positioned.fill(
             child: FittedBox(
@@ -786,92 +809,103 @@ class _FishingScreenState extends State<FishingScreen> {
               ),
             ),
           ),
-          Positioned(
-            left: 24,
-            right: 24,
-            bottom: 12,
-            child: Center(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: const Color(0x99102a43),
-                  borderRadius: BorderRadius.circular(16),
+        Positioned(
+          left: 24,
+          right: 24,
+          bottom: 12,
+          child: Center(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: const Color(0x99102a43),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 6,
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                  child: label(
-                    trip.records.isEmpty
-                        ? '내 어항  ·  아직 담은 물고기가 없어요'
-                        : '내 어항  ·  ${trip.records.length}마리  ·  '
-                              '${trip.records.first.nameKo.split('(').first}  ·  ${trip.records.first.when}',
-                    14,
-                    weight: FontWeight.w500,
-                    color: Colors.white,
-                    align: TextAlign.center,
-                    line: 22,
-                  ),
+                child: label(
+                  trip.records.isEmpty
+                      ? '내 어항  ·  아직 담은 물고기가 없어요'
+                      : '내 어항  ·  ${trip.records.length}마리  ·  '
+                            '${trip.records.first.nameKo.split('(').first}  ·  ${trip.records.first.when}',
+                  14,
+                  weight: FontWeight.w500,
+                  color: Colors.white,
+                  align: TextAlign.center,
+                  line: 22,
                 ),
               ),
             ),
           ),
-          // 세로 화면에서는 왼쪽 위의 수달을 가리지 않게 옆으로 옮긴다.
-          Positioned(top: 20, left: tankPortrait ? 118 : 20, child: const HomeButton(dark: true)),
-          if (trip.records.isNotEmpty)
-            Positioned(
-              top: 24,
-              right: 80,
-              child: Semantics(
-                button: true,
-                label: '물고기 정리',
-                child: Material(
-                  color: Colors.white,
+        ),
+        // 세로 화면에서는 왼쪽 위의 수달을 가리지 않게 옆으로 옮긴다.
+        Positioned(
+          top: 20,
+          left: tankPortrait ? 118 : 20,
+          child: const HomeButton(dark: true),
+        ),
+        if (trip.records.isNotEmpty)
+          Positioned(
+            top: 24,
+            right: 80,
+            child: Semantics(
+              button: true,
+              label: '물고기 정리',
+              child: Material(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(24),
+                child: InkWell(
                   borderRadius: BorderRadius.circular(24),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(24),
-                    onTap: manageFish,
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(Icons.delete_outline, size: 20, color: Palette.ink),
-                          SizedBox(width: 6),
-                          Text(
-                            '물고기 정리',
-                            style: TextStyle(
-                              fontFamily: 'Noto Sans KR',
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                              color: Palette.ink,
-                            ),
+                  onTap: manageFish,
+                  child: const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.delete_outline,
+                          size: 20,
+                          color: Palette.ink,
+                        ),
+                        SizedBox(width: 6),
+                        Text(
+                          '물고기 정리',
+                          style: TextStyle(
+                            fontFamily: 'Noto Sans KR',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: Palette.ink,
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ),
             ),
-          Positioned(
-            top: 20,
-            right: 20,
-            child: Semantics(
-              button: true,
-              label: '전체 화면 닫기',
-              child: Material(
-                color: Colors.white,
-                shape: const CircleBorder(),
-                child: InkWell(
-                  customBorder: const CircleBorder(),
-                  onTap: () => Navigator.of(context).pop(),
-                  child: const SizedBox.square(
-                    dimension: 48,
-                    child: Icon(Icons.close, color: Palette.ink),
-                  ),
+          ),
+        Positioned(
+          top: 20,
+          right: 20,
+          child: Semantics(
+            button: true,
+            label: '전체 화면 닫기',
+            child: Material(
+              color: Colors.white,
+              shape: const CircleBorder(),
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: () => Navigator.of(context).pop(),
+                child: const SizedBox.square(
+                  dimension: 48,
+                  child: Icon(Icons.close, color: Palette.ink),
                 ),
               ),
             ),
           ),
-        ],
+        ),
+      ],
     );
   }
 
@@ -903,24 +937,24 @@ class _FishingScreenState extends State<FishingScreen> {
             for (final c in section.children)
               // 흰 제목 상자는 쓰지 않고, 제목·색 안내를 지도 위에 바로 놓는다.
               if (c.id != '54:870')
-              Positioned(
-                // 디자인(390 너비)에서 오른쪽에 있던 것은 오른쪽에, 아래에 있던 것은 아래에 붙인다.
-                left: c.box.center.dx > section.box.width / 2
-                    ? null
-                    : c.box.left,
-                right: c.box.center.dx > section.box.width / 2
-                    ? section.box.width - c.box.right
-                    : null,
-                top: c.box.center.dy > section.box.height / 2
-                    ? null
-                    : c.box.top,
-                bottom: c.box.center.dy > section.box.height / 2
-                    ? section.box.height - c.box.bottom
-                    : null,
-                width: c.box.width,
-                height: c.box.height,
-                child: layer(c),
-              ),
+                Positioned(
+                  // 디자인(390 너비)에서 오른쪽에 있던 것은 오른쪽에, 아래에 있던 것은 아래에 붙인다.
+                  left: c.box.center.dx > section.box.width / 2
+                      ? null
+                      : c.box.left,
+                  right: c.box.center.dx > section.box.width / 2
+                      ? section.box.width - c.box.right
+                      : null,
+                  top: c.box.center.dy > section.box.height / 2
+                      ? null
+                      : c.box.top,
+                  bottom: c.box.center.dy > section.box.height / 2
+                      ? section.box.height - c.box.bottom
+                      : null,
+                  width: c.box.width,
+                  height: c.box.height,
+                  child: layer(c),
+                ),
             if (trip.lastMapRoute == 'browse') ...[
               const Positioned(left: 20, top: 18, child: _MapLegend()),
               const Positioned(left: 136, top: 14, child: HomeButton()),
@@ -945,6 +979,39 @@ class _FishingScreenState extends State<FishingScreen> {
     }
     if (section.name.contains('푸터')) {
       if (footer() case final footer?) return footer;
+      // 디자인의 고정 푸터: 맨 왼쪽에 네모난 홈 버튼을 두고, 원래 버튼은 남은 너비로 줄인다.
+      final buttons = section.children.where((c) => c.target != null).toList();
+      final goesHome = buttons.any((b) => b.target == 'home');
+      if (!section.name.contains('하단 탐색') && buttons.length == 1 && !goesHome) {
+        final b = buttons.single;
+        const left = 20.0 + 52 + 10;
+        final width = section.box.width - left - 20;
+        return SizedBox(
+          width: section.box.width,
+          height: section.box.height,
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: layer(
+                  section.withWidth(section.box.width).withoutChildren(),
+                ),
+              ),
+              Positioned(
+                left: 20,
+                top: b.box.top,
+                child: const FooterHomeButton(),
+              ),
+              Positioned(
+                left: left,
+                top: b.box.top,
+                width: width,
+                height: b.box.height,
+                child: layer(b.withWidth(width)),
+              ),
+            ],
+          ),
+        );
+      }
     }
     if (section.name.startsWith('챕터')) {
       // 뒤로 가기(20~68)와 진행 표시(147~) 사이의 빈 자리에 홈 버튼
@@ -953,10 +1020,7 @@ class _FishingScreenState extends State<FishingScreen> {
         height: section.box.height,
         child: Stack(
           clipBehavior: Clip.none,
-          children: [
-            Positioned.fill(child: layer(section)),
-            const Positioned(left: 84, top: 16, child: HomeButton()),
-          ],
+          children: [Positioned.fill(child: layer(section))],
         ),
       );
     }
@@ -990,14 +1054,9 @@ class _FishingScreenState extends State<FishingScreen> {
       );
     }
     return switch (route) {
-      'camera' => FooterBar(
-        flex: const [2, 3],
-        children: [
-          AppButton('홈으로', secondary: true, onTap: () => move('home')),
-          AppButton('카메라 촬영하기', onTap: capture),
-        ],
-      ),
+      'camera' => FooterBar(children: [AppButton('카메라 촬영하기', onTap: capture)]),
       'setup' => FooterBar(
+        home: false,
         children: [AppButton('세팅 마치고 홈으로', onTap: () => move('home'))],
       ),
       _ => null,
@@ -1076,7 +1135,8 @@ class _FishingScreenState extends State<FishingScreen> {
       .replaceAll('1일 대여료 · 예시', '대여료 · 가게 안내 기준');
 
   /// 지금 고른 가게 이름 (서버에서 못 받았으면 시연 장소).
-  String get shopName => trip.data.selectedShop?.shortName ?? trip.place.shortName;
+  String get shopName =>
+      trip.data.selectedShop?.shortName ?? trip.place.shortName;
 
   /// 서버 데이터로 채우는 글자. 해당 없으면 null.
   String? dataLabel(DesignLayer n) {
@@ -1177,7 +1237,9 @@ class _FishingScreenState extends State<FishingScreen> {
                 LatLng(r.lat!, r.lng!),
                 r.nameKo.split('(').first,
                 id: r.id,
-                kind: r.id == shownRecord?.id ? PinKind.selected : PinKind.other,
+                kind: r.id == shownRecord?.id
+                    ? PinKind.selected
+                    : PinKind.other,
               ),
           ],
         );
@@ -1191,10 +1253,15 @@ class _FishingScreenState extends State<FishingScreen> {
           final shopPoint = LatLng(shop.lat, shop.lng);
           final selected = trip.data.selectedSpotId;
           // 가게와 추천 낚시터가 모두 보이도록 가운데와 확대 단계를 정한다.
-          final points = [shopPoint, for (final s in located) LatLng(s.lat!, s.lng!)];
+          final points = [
+            shopPoint,
+            for (final s in located) LatLng(s.lat!, s.lng!),
+          ];
           final center = LatLng(
-            points.map((p) => p.latitude).reduce((a, b) => a + b) / points.length,
-            points.map((p) => p.longitude).reduce((a, b) => a + b) / points.length,
+            points.map((p) => p.latitude).reduce((a, b) => a + b) /
+                points.length,
+            points.map((p) => p.longitude).reduce((a, b) => a + b) /
+                points.length,
           );
           final far = points
               .map((p) => const Distance().as(LengthUnit.Kilometer, center, p))
@@ -1211,7 +1278,17 @@ class _FishingScreenState extends State<FishingScreen> {
                   kind: s.id == selected ? PinKind.selected : PinKind.other,
                 ),
             ],
-            zoom: far < 0.6 ? 15 : far < 1.5 ? 14 : far < 3 ? 13 : far < 6 ? 12 : far < 12 ? 11 : 10,
+            zoom: far < 0.6
+                ? 15
+                : far < 1.5
+                ? 14
+                : far < 3
+                ? 13
+                : far < 6
+                ? 12
+                : far < 12
+                ? 11
+                : 10,
           );
         }
       case 'rental-map':
@@ -1221,22 +1298,19 @@ class _FishingScreenState extends State<FishingScreen> {
         } else {
           final selected = trip.data.selectedShopId;
           const dist = Distance();
-          spec = MapSpec(
-            demo,
-            [
-              for (final s in shops)
-                // 시연 장소에서 8km 안의 가게만 지도에 찍는다.
-                if (s.id == selected ||
-                    dist.as(LengthUnit.Kilometer, demo, LatLng(s.lat, s.lng)) <= 8)
-                  MapPin(
-                    LatLng(s.lat, s.lng),
-                    s.shortName,
-                    id: s.id,
-                    kind: s.id == selected ? PinKind.selected : PinKind.other,
-                  ),
-            ],
-            zoom: 13,
-          );
+          spec = MapSpec(demo, [
+            for (final s in shops)
+              // 시연 장소에서 8km 안의 가게만 지도에 찍는다.
+              if (s.id == selected ||
+                  dist.as(LengthUnit.Kilometer, demo, LatLng(s.lat, s.lng)) <=
+                      8)
+                MapPin(
+                  LatLng(s.lat, s.lng),
+                  s.shortName,
+                  id: s.id,
+                  kind: s.id == selected ? PinKind.selected : PinKind.other,
+                ),
+          ], zoom: 13);
         }
       case 'map-fullscreen':
         if (trip.lastMapRoute == 'browse') {
@@ -1255,33 +1329,30 @@ class _FishingScreenState extends State<FishingScreen> {
                   all.map((p) => p.longitude).reduce(math.min) / 2 +
                       all.map((p) => p.longitude).reduce(math.max) / 2,
                 );
-          return MapSpec(
-            center,
-            [
-              // 바다 낚시터는 파란색, 민물 낚시터는 초록색, 대여점은 주황색
-              for (final s in trip.data.allSpots)
-                if (s.lat != null && s.lng != null)
-                  MapPin(
-                    LatLng(s.lat!, s.lng!),
-                    s.name,
-                    id: s.id,
-                    kind: s.id == browseSelected
-                        ? PinKind.selected
-                        : (s.waterType == 'sea' ? PinKind.other : PinKind.fresh),
-                  ),
-              for (final s in trip.data.shops)
+          return MapSpec(center, [
+            // 바다 낚시터는 파란색, 민물 낚시터는 초록색, 대여점은 주황색
+            for (final s in trip.data.allSpots)
+              if (s.lat != null && s.lng != null)
                 MapPin(
-                  LatLng(s.lat, s.lng),
-                  s.shortName,
+                  LatLng(s.lat!, s.lng!),
+                  s.name,
                   id: s.id,
-                  kind: s.id == browseSelected ? PinKind.selected : PinKind.shop,
+                  kind: s.id == browseSelected
+                      ? PinKind.selected
+                      : (s.waterType == 'sea' ? PinKind.other : PinKind.fresh),
                 ),
-              if (trip.data.shops.isEmpty) MapPin(demo, trip.place.shortName),
-            ],
-            zoom: all.length > 1 ? 9 : 12,
-          );
+            for (final s in trip.data.shops)
+              MapPin(
+                LatLng(s.lat, s.lng),
+                s.shortName,
+                id: s.id,
+                kind: s.id == browseSelected ? PinKind.selected : PinKind.shop,
+              ),
+            if (trip.data.shops.isEmpty) MapPin(demo, trip.place.shortName),
+          ], zoom: all.length > 1 ? 9 : 12);
         }
-        return trip.lastMap ?? MapSpec(demo, [MapPin(demo, trip.place.shortName)]);
+        return trip.lastMap ??
+            MapSpec(demo, [MapPin(demo, trip.place.shortName)]);
       default:
         spec = MapSpec(demo, [MapPin(demo, trip.place.shortName)]);
     }
@@ -1291,8 +1362,7 @@ class _FishingScreenState extends State<FishingScreen> {
   }
 
   static bool isMapArt(String? art) =>
-      art == '31-해운대-미포-실제-지도-핀은-시연-예시.png' ||
-      art == '64-해운대-미포-전체-지도.png';
+      art == '31-해운대-미포-실제-지도-핀은-시연-예시.png' || art == '64-해운대-미포-전체-지도.png';
 
   /// Replaces the Figma sample booking with the visitor's party and cart.
   String booking(String text) {
@@ -1553,19 +1623,19 @@ class _FishingScreenState extends State<FishingScreen> {
                   photoSelectedId = records[(i + 1) % records.length].id;
                 }),
                 child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0xffdbe6f3)),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(6),
-                  child: Image.memory(
-                    shownRecord!.cutoutPng!,
-                    fit: BoxFit.contain,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: const Color(0xffdbe6f3)),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(6),
+                    child: Image.memory(
+                      shownRecord!.cutoutPng!,
+                      fit: BoxFit.contain,
+                    ),
                   ),
                 ),
-              ),
               ),
             ),
           if (selected && choice != 0 && selectionFrame != null)
@@ -1580,7 +1650,8 @@ class _FishingScreenState extends State<FishingScreen> {
         child = DecoratedBox(
           decoration: BoxDecoration(
             // 화면 바탕·머리글·아래 바의 흰색은 앱 배경색(F5F5F5)으로 맞춘다.
-            color: n.fill == Colors.white &&
+            color:
+                n.fill == Colors.white &&
                     (n.name.startsWith('챕터 헤더') ||
                         n.name.startsWith('고정 푸터') ||
                         (n.box.width >= 380 && n.box.height >= 700))
@@ -1827,7 +1898,8 @@ class _SwimmingFishState extends State<_SwimmingFish>
           .65 * math.sin(tau * f1 * t + p1) + .35 * math.sin(tau * f2 * t + p2);
       final u = wave(fx1, px1, fx2, px2); // -1..1
       final v = wave(fy1, py1, fy2, py2);
-      final vx = .65 * fx1 * math.cos(tau * fx1 * t + px1) +
+      final vx =
+          .65 * fx1 * math.cos(tau * fx1 * t + px1) +
           .35 * fx2 * math.cos(tau * fx2 * t + px2);
       final (x0, x1) = widget.xRange;
       final (y0, y1) = widget.yRange;
