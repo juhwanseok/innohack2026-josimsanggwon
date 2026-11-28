@@ -4,6 +4,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'home_button.dart';
+
 class KnotGuideScreen extends StatefulWidget {
   const KnotGuideScreen({super.key});
 
@@ -103,7 +105,7 @@ class _KnotGuideScreenState extends State<KnotGuideScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffeef2f6),
+      backgroundColor: const Color(0xfff5f5f5),
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, viewport) {
@@ -163,6 +165,7 @@ class _KnotGuideScreenState extends State<KnotGuideScreen> {
             padding: EdgeInsets.zero,
           ),
         ),
+        const Positioned(left: 84, top: 16, child: HomeButton()),
         Positioned(
           left: 147,
           right: 20,
@@ -199,7 +202,7 @@ class _KnotGuideScreenState extends State<KnotGuideScreen> {
               ),
               const SizedBox(height: 5),
               const Text(
-                '첫 낚시 / 매듭 안내',
+                '달수 / 매듭 묶기',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Color(0xff536171),

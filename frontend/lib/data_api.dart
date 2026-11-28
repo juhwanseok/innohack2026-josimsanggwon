@@ -158,6 +158,18 @@ class CatalogCache {
 
   Estimate? get estimate => estimates['$selectedShopId|$selectedSpotId'];
 
+  /// 모든 낚시터 (지도에서 대여점과 색으로 구분해 보여 줄 때 쓴다).
+  List<SpotInfo> allSpots = [];
+
+  Future<void> loadAllSpots() async {
+    if (allSpots.isNotEmpty) return;
+    final j = await _get('/spots');
+    if (j == null) return;
+    allSpots = [
+      for (final s in j['spots'] as List) SpotInfo(s as Map<String, dynamic>),
+    ];
+  }
+
   Future<void> loadShops() async {
     final j = await _get('/shops');
     if (j == null) return;

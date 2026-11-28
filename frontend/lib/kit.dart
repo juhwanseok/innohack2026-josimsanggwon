@@ -15,7 +15,7 @@ abstract final class Palette {
   static const primary100 = Color(0xffdbedff);
   static const cardBorder = Color(0xffe6eaf0);
   static const divider = Color(0xffdfe7e7);
-  static const page = Color(0xffeef3f6);
+  static const page = Color(0xfff5f5f5);
   static const success = Color(0xff1a6e3e);
   static const successBg = Color(0xffe8f6ee);
   static const warning = Color(0xff845008);
@@ -89,7 +89,7 @@ class DesignFrame extends StatelessWidget {
           child: SizedBox(
             width: 390,
             child: ColoredBox(
-              color: Colors.white,
+              color: Palette.page,
               child: Column(
                 children: [
                   header,
@@ -281,7 +281,7 @@ class FooterBar extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     height: 84,
     decoration: const BoxDecoration(
-      color: Colors.white,
+      color: Palette.page,
       border: Border(top: BorderSide(color: Palette.divider)),
     ),
     padding: const EdgeInsets.fromLTRB(20, 12.5, 20, 19.5),
