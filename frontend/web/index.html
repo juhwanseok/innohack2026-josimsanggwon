@@ -32,47 +32,45 @@
   <title>달수</title>
   <link rel="manifest" href="manifest.json">
 </head>
-<body style="margin:0;background:#eef3f6">
-  <!-- 앱이 첫 화면을 그릴 때까지 보여 주는 로딩 표시 (글꼴과 엔진을 받는 동안 빈 화면이 되지 않게) -->
-  <div id="splash" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;color:#172a40">
-    <div style="font-size:34px;font-weight:800;letter-spacing:2px">달수</div>
-    <div style="margin-top:6px;font-size:14px;color:#4e5866">낚시 처음인 여행자를 위한 안내</div>
-    <div style="margin-top:22px;width:28px;height:28px;border:3px solid #cfe0f5;border-top-color:#1f6fd0;border-radius:50%;animation:spin 0.9s linear infinite"></div>
+<body style="margin:0;background:#2e64de">
+  <!-- 앱이 준비되는 동안 배 움직임이 담긴 인트로 영상을 재생 -->
+  <div id="splash" style="position:fixed;inset:0;z-index:20;background:#2e64de">
+    <video id="splash-video" autoplay muted playsinline preload="auto" poster="video/dalsu-splash-poster.png" aria-label="달수 인트로 영상" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#2e64de"></video>
   </div>
-  <!-- 처음 열 때 한 번 보여 주는 인트로 영상 (탭하거나 건너뛰기를 누르면 닫힘) -->
-  <div id="intro" style="display:none;position:fixed;inset:0;z-index:30;background:#0f2740;align-items:center;justify-content:center">
-    <!-- 영상 원본은 화면 녹화 틀 안에 작게 들어 있어, 그림 부분만 잘라 보여 준다 -->
-    <div style="position:relative;overflow:hidden;aspect-ratio:348/428;width:min(92vw,calc(88vh * 0.813));border-radius:20px;background:#2f6fd6">
-      <video id="introvid" src="video/intro.mp4" muted playsinline preload="auto" style="position:absolute;width:271.8%;left:-84.5%;top:-5.1%"></video>
-    </div>
-    <button id="introskip" style="position:absolute;right:16px;top:16px;padding:8px 14px;border:0;border-radius:18px;background:rgba(255,255,255,.9);font:700 14px -apple-system,'Apple SD Gothic Neo',sans-serif;color:#172a40">건너뛰기</button>
-  </div>
-  <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
   <script>
-    window.addEventListener('flutter-first-frame', function () {
-      var s = document.getElementById('splash');
-      if (s) s.remove();
-      var intro = document.getElementById('intro');
-      if (!intro) return;
-      function hideIntro() { var i = document.getElementById('intro'); if (i) i.remove(); }
-      var seen = false;
-      try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
-      if (seen) { hideIntro(); return; }
-      try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
-      var iv = document.getElementById('introvid');
-      var started = false;
-      iv.addEventListener('playing', function () { started = true; });
-      iv.addEventListener('ended', hideIntro);
-      iv.addEventListener('error', hideIntro);
-      document.getElementById('introskip').addEventListener('click', hideIntro);
-      intro.addEventListener('click', hideIntro);
-      intro.style.display = 'flex';
-      var p = iv.play();
-      if (p && p.catch) p.catch(hideIntro);
-      // 영상이 5초 안에 시작하지 않거나(느린 망·자동재생 막힘) 20초가 지나면 앱 화면이 가려지지 않게 닫는다.
-      setTimeout(function () { if (!started) hideIntro(); }, 5000);
-      setTimeout(hideIntro, 20000);
-    });
+    (function () {
+      var splash = document.getElementById('splash');
+      var splashVideo = document.getElementById('splash-video');
+      var flutterReady = false;
+      var splashFinished = !splashVideo;
+      var advanced = false;
+
+      function advanceWhenReady() {
+        if (advanced || !flutterReady || !splashFinished) return;
+        advanced = true;
+        if (splash) splash.remove();
+      }
+
+      function finishSplash() {
+        splashFinished = true;
+        advanceWhenReady();
+      }
+
+      if (splashVideo) {
+        splashVideo.src = 'video/dalsu-splash-intro.mp4';
+        splashVideo.addEventListener('ended', finishSplash, { once: true });
+        splashVideo.addEventListener('error', finishSplash, { once: true });
+        var splashPlayback = splashVideo.play();
+        if (splashPlayback && splashPlayback.catch) splashPlayback.catch(finishSplash);
+        // Keep startup resilient if the video load or playback stalls.
+        setTimeout(finishSplash, 10000);
+      }
+
+      window.addEventListener('flutter-first-frame', function () {
+        flutterReady = true;
+        advanceWhenReady();
+      });
+    })();
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
