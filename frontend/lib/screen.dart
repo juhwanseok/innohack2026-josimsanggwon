@@ -169,6 +169,9 @@ class _FishingScreenState extends State<FishingScreen> {
       data.selectedSpotId ??= spots.isEmpty ? null : spots.first.id;
       if (mounted) setState(() {});
       await loadSpotData();
+      // 조사한 낚시터 전체도 지도에 찍는다.
+      await data.loadAllSpots();
+      if (mounted) setState(() {});
     } else if (mounted) {
       setState(() {});
     }
@@ -217,6 +220,14 @@ class _FishingScreenState extends State<FishingScreen> {
         data.selectShop(id);
       } else if (trip.lastMapRoute == 'spots') {
         data.selectedSpotId = id;
+        // 고른 낚시터의 요금·예상 비용을 받아 둔 뒤 돌아간다.
+        final nav = Navigator.of(context);
+        final shopId = data.selectedShopId;
+        data.loadSpot(id).then((_) async {
+          if (shopId != null) await data.loadEstimate(shopId, id);
+          if (nav.canPop()) nav.pop();
+        });
+        return;
       } else {
         return;
       }
@@ -949,7 +960,8 @@ class _FishingScreenState extends State<FishingScreen> {
                   height: c.box.height,
                   child: layer(c),
                 ),
-            if (trip.lastMapRoute == 'browse') ...[
+            if (trip.lastMapRoute == 'browse' ||
+                trip.lastMapRoute == 'spots') ...[
               const Positioned(left: 20, top: 18, child: _MapLegend()),
             ] else ...[
               Positioned(
@@ -1261,6 +1273,19 @@ class _FishingScreenState extends State<FishingScreen> {
           spec = MapSpec(
             center,
             [
+              // 우리가 조사한 낚시터 전체 (바다 파랑, 민물 초록). 추천 낚시터는 아래에서 다시 그린다.
+              for (final s in trip.data.allSpots)
+                if (s.lat != null &&
+                    s.lng != null &&
+                    !located.any((l) => l.id == s.id))
+                  MapPin(
+                    LatLng(s.lat!, s.lng!),
+                    s.name,
+                    id: s.id,
+                    kind: s.id == selected
+                        ? PinKind.selected
+                        : (s.waterType == 'sea' ? PinKind.other : PinKind.fresh),
+                  ),
               MapPin(shopPoint, shop.shortName, kind: PinKind.shop),
               for (final s in located)
                 MapPin(
@@ -1343,8 +1368,21 @@ class _FishingScreenState extends State<FishingScreen> {
             if (trip.data.shops.isEmpty) MapPin(demo, trip.place.shortName),
           ], zoom: all.length > 1 ? 9 : 12);
         }
-        return trip.lastMap ??
-            MapSpec(demo, [MapPin(demo, trip.place.shortName)]);
+        final last = trip.lastMap;
+        if (trip.lastMapRoute == 'spots' && last != null && last.pins.length > 2) {
+          // 낚시터 지도 전체 화면: 조사한 낚시터가 모두 보이도록 넓게 본다.
+          final lats = last.pins.map((p) => p.point.latitude);
+          final lngs = last.pins.map((p) => p.point.longitude);
+          return MapSpec(
+            LatLng(
+              (lats.reduce(math.min) + lats.reduce(math.max)) / 2,
+              (lngs.reduce(math.min) + lngs.reduce(math.max)) / 2,
+            ),
+            last.pins,
+            zoom: 9,
+          );
+        }
+        return last ?? MapSpec(demo, [MapPin(demo, trip.place.shortName)]);
       default:
         spec = MapSpec(demo, [MapPin(demo, trip.place.shortName)]);
     }

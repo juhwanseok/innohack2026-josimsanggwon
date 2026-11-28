@@ -16,7 +16,8 @@ class _BookingScreenState extends State<BookingScreen> {
   FishingTrip get trip => widget.trip;
 
   /// 지금 고른 가게와 낚시터 (서버에서 못 받았으면 시연 장소).
-  String get shopName => trip.data.selectedShop?.shortName ?? trip.place.shortName;
+  String get shopName =>
+      trip.data.selectedShop?.shortName ?? trip.place.shortName;
 
   @override
   void initState() {
@@ -28,6 +29,9 @@ class _BookingScreenState extends State<BookingScreen> {
   Future<void> _prepare() async {
     final id = trip.data.selectedShopId;
     if (id != null) await trip.data.loadDetail(id);
+    // 낚시터를 골랐으면 이용료·미끼 등 그 밖의 비용도 받아 둔다.
+    final spotId = trip.data.selectedSpotId;
+    if (id != null && spotId != null) await trip.data.loadEstimate(id, spotId);
     if (!mounted) return;
     setState(() {
       if (trip.cart.isEmpty) trip.add(trip.recommended);
@@ -46,7 +50,10 @@ class _BookingScreenState extends State<BookingScreen> {
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
       children: [
         // 예약은 실제로 이루어지지 않는 시연 화면이라는 표시
-        ClipRRect(borderRadius: BorderRadius.circular(8), child: const DemoBanner()),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: const DemoBanner(),
+        ),
         const SizedBox(height: 12),
         label(
           '예약 내용을 확인해 주세요',
@@ -109,6 +116,44 @@ class _BookingScreenState extends State<BookingScreen> {
             ),
           ),
         ),
+        // 낚시터 이용료·미끼 (장소 추천에서 낚시터를 골랐을 때)
+        if (extras.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          label(
+            '낚시터 이용·미끼',
+            20,
+            weight: FontWeight.w700,
+            color: Palette.title,
+            line: 28,
+          ),
+          const SizedBox(height: 4),
+          for (final (name, price) in extras)
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              decoration: const BoxDecoration(
+                border: Border(bottom: BorderSide(color: Palette.cardBorder)),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        label(name, 16, weight: FontWeight.w700, line: 24),
+                        label(
+                          '1인 ${won(price)}  ·  ${trip.party}명',
+                          13,
+                          color: Palette.sub,
+                          line: 20,
+                        ),
+                      ],
+                    ),
+                  ),
+                  label(won(price * trip.party), 16, weight: FontWeight.w700),
+                ],
+              ),
+            ),
+        ],
         const Divider(height: 24, color: Palette.cardBorder),
         Row(
           children: [
@@ -121,7 +166,9 @@ class _BookingScreenState extends State<BookingScreen> {
               ),
             ),
             label(
-              trip.total == 0 && trip.unpricedKinds > 0 ? '가격 문의' : won(trip.total),
+              trip.total == 0 && trip.unpricedKinds > 0 && extras.isEmpty
+                  ? '가격 문의'
+                  : won(trip.total + extrasTotal),
               22,
               weight: FontWeight.w700,
               line: 32,
@@ -153,6 +200,13 @@ class _BookingScreenState extends State<BookingScreen> {
       ],
     ),
   );
+
+  /// 장비 대여료 말고 드는 비용 (1인 기준 항목·금액). 낚시터를 안 골랐으면 비어 있다.
+  List<(String, int)> get extras => trip.data.selectedSpotId == null
+      ? const []
+      : (trip.data.estimate?.extras ?? const []);
+
+  int get extrasTotal => extras.fold(0, (sum, e) => sum + e.$2 * trip.party);
 
   /// 장소 추천에서 고른 낚시터 (서버 데이터).
   Widget _spotCard() {
