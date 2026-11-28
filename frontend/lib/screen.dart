@@ -1161,7 +1161,7 @@ class _FishingScreenState extends State<FishingScreen> {
             for (final r in located.take(8).toList().reversed)
               MapPin(
                 LatLng(r.lat!, r.lng!),
-                '${r.nameKo.split('(').first}  ·  ${r.when.split(' ').last}',
+                r.nameKo.split('(').first,
                 id: r.id,
                 kind: r.id == shownRecord?.id ? PinKind.selected : PinKind.other,
               ),
