@@ -1612,6 +1612,23 @@ class _FishingScreenState extends State<FishingScreen> {
 
 /// 어항 속 물고기 한 마리. 마리마다 속도·방향·움직임 범위가 다르게 (기록 id로 정한 무작위 값)
 /// 수조 안을 이리저리 돌아다니고, 가는 쪽을 바라본다.
+/// 물방울 모양 작은 동그라미 (정보 방울 아래에 달린다).
+class _Bubble extends StatelessWidget {
+  const _Bubble(this.size);
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: size,
+    height: size,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      color: const Color(0x66ffffff),
+      border: Border.all(color: const Color(0xccffffff), width: size * .12),
+    ),
+  );
+}
+
 /// 둘러보는 지도의 색 안내: 주황 = 대여점, 파랑 = 낚시터. 흰 상자 없이 지도 위에 바로 세로로 놓는다.
 class _MapLegend extends StatelessWidget {
   const _MapLegend();
@@ -1767,34 +1784,56 @@ class _SwimmingFishState extends State<_SwimmingFish>
                 top: 0,
                 child: IgnorePointer(
                   child: FractionalTranslation(
-                    translation: const Offset(0, -1.05),
-                    child: Center(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: const Color(0xe6102a43),
-                          borderRadius: BorderRadius.circular(
-                            widget.infoFontSize,
+                    translation: const Offset(0, -1.0),
+                    // 물방울 느낌: 투명한 물색 방울 + 아래로 작은 방울 두 개
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [Color(0xd9ffffff), Color(0x99bfeaf5)],
+                            ),
+                            borderRadius: BorderRadius.circular(
+                              widget.infoFontSize * 1.8,
+                            ),
+                            border: Border.all(
+                              color: const Color(0xccffffff),
+                              width: widget.infoFontSize * .14,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0x552f8fb5),
+                                blurRadius: widget.infoFontSize * .8,
+                              ),
+                            ],
                           ),
-                        ),
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: widget.infoFontSize * .8,
-                            vertical: widget.infoFontSize * .5,
-                          ),
-                          child: Text(
-                            widget.info,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontFamily: 'Noto Sans KR',
-                              fontSize: widget.infoFontSize,
-                              height: 1.35,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.white,
-                              decoration: TextDecoration.none,
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: widget.infoFontSize * 1.1,
+                              vertical: widget.infoFontSize * .7,
+                            ),
+                            child: Text(
+                              widget.info,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontFamily: 'Noto Sans KR',
+                                fontSize: widget.infoFontSize,
+                                height: 1.35,
+                                fontWeight: FontWeight.w600,
+                                color: const Color(0xff12395a),
+                                decoration: TextDecoration.none,
+                              ),
                             ),
                           ),
                         ),
-                      ),
+                        SizedBox(height: widget.infoFontSize * .25),
+                        _Bubble(widget.infoFontSize * .75),
+                        SizedBox(height: widget.infoFontSize * .15),
+                        _Bubble(widget.infoFontSize * .45),
+                      ],
                     ),
                   ),
                 ),
