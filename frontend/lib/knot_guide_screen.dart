@@ -165,7 +165,6 @@ class _KnotGuideScreenState extends State<KnotGuideScreen> {
             padding: EdgeInsets.zero,
           ),
         ),
-        const Positioned(left: 84, top: 16, child: HomeButton()),
         Positioned(
           left: 147,
           right: 20,
@@ -297,22 +296,32 @@ class _KnotGuideScreenState extends State<KnotGuideScreen> {
       color: Colors.white,
       border: Border(top: BorderSide(color: Color(0xffe5e8ee))),
     ),
-    child: SizedBox(
-      width: double.infinity,
-      height: 52,
-      child: FilledButton.icon(
-        onPressed: _scrollToStart,
-        icon: const Icon(Icons.replay_rounded, size: 19),
-        label: const Text('처음부터 다시 보기'),
-        style: FilledButton.styleFrom(
-          backgroundColor: _blue,
-          foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+    child: Row(
+      children: [
+        const FooterHomeButton(),
+        const SizedBox(width: 10),
+        Expanded(
+          child: SizedBox(
+            height: 52,
+            child: FilledButton.icon(
+              onPressed: _scrollToStart,
+              icon: const Icon(Icons.replay_rounded, size: 19),
+              label: const Text('처음부터 다시 보기'),
+              style: FilledButton.styleFrom(
+                backgroundColor: _blue,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                textStyle: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
           ),
-          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
         ),
-      ),
+      ],
     ),
   );
 }

@@ -31,3 +31,32 @@ class HomeButton extends StatelessWidget {
     ),
   );
 }
+
+/// 아래 고정 바 맨 왼쪽의 네모난 홈 버튼 (모든 흐름 화면에서 같은 자리, 같은 모양).
+class FooterHomeButton extends StatelessWidget {
+  const FooterHomeButton({super.key});
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: '홈으로',
+    child: Tooltip(
+      message: '홈으로',
+      child: Material(
+        color: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: Color(0xffcfd8e3)),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => HomeButton.goHome(context),
+          child: const SizedBox.square(
+            dimension: 52,
+            child: Icon(Icons.home_outlined, color: Color(0xff1858aa)),
+          ),
+        ),
+      ),
+    ),
+  );
+}

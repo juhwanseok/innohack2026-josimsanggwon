@@ -195,8 +195,6 @@ class FlowHeader extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 8),
-          const HomeButton(),
           const Spacer(),
           Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -271,8 +269,16 @@ class AppButton extends StatelessWidget {
 
 /// The fixed white bar at the bottom of every flow screen.
 class FooterBar extends StatelessWidget {
-  const FooterBar({super.key, required this.children, this.flex});
+  const FooterBar({
+    super.key,
+    required this.children,
+    this.flex,
+    this.home = true,
+  });
   final List<Widget> children;
+
+  /// 맨 왼쪽에 네모난 홈 버튼을 둔다 (기본).
+  final bool home;
 
   /// Relative widths of [children]; equal when null.
   final List<int>? flex;
@@ -287,6 +293,7 @@ class FooterBar extends StatelessWidget {
     padding: const EdgeInsets.fromLTRB(20, 12.5, 20, 19.5),
     child: Row(
       children: [
+        if (home) ...[const FooterHomeButton(), const SizedBox(width: 10)],
         for (var i = 0; i < children.length; i++) ...[
           if (i > 0) const SizedBox(width: 10),
           Expanded(flex: flex?[i] ?? 1, child: children[i]),
