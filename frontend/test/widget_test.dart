@@ -129,7 +129,12 @@ void main() {
       final navigator = tester.state<NavigatorState>(find.byType(Navigator));
       navigator.pushReplacementNamed('/$route');
       await tester.pumpAndSettle();
-      expect(find.byTooltip('홈으로'), findsOneWidget, reason: route);
+      // 어항 전체 화면은 닫기 버튼만 둔다.
+      expect(
+        find.byTooltip('홈으로'),
+        route == 'aquarium' ? findsNothing : findsOneWidget,
+        reason: route,
+      );
       expect(tester.takeException(), isNull, reason: route);
     }
     for (final image in images) {
