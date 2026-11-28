@@ -102,7 +102,7 @@
 {"id":"I35:1148;35:286","name":"홈","box":[0,28,116.67,24],"children":[
 {"id":"I35:1148;35:287","name":"홈 영역","box":[0,5,63,19],"children":[
 {"id":"I35:1148;17:98","name":"홈","box":[51,0,12,19],"fill":4281424585,"text":"홈","size":12,"weight":"Bold","align":"LEFT","line":19}]}]}]},
-{"id":"35:987","name":"지도","box":[136.67,8.5,116.67,60],"fill":4294967295,"clip":true,"target":"rental-map","children":[
+{"id":"35:987","name":"지도","box":[136.67,8.5,116.67,60],"fill":4294967295,"clip":true,"target":"map-browse","children":[
 {"id":"I35:987;35:288","name":"pin","box":[0,0,116.67,28],"children":[
 {"id":"I35:987;35:289","name":"pin 영역","box":[0,4,70,24],"children":[
 {"id":"I35:987;17:100","name":"pin","box":[46,0,24,24],"clip":true,"children":[

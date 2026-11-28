@@ -36,7 +36,12 @@ class _BookingScreenState extends State<BookingScreen> {
 
   @override
   Widget build(BuildContext context) => DesignFrame(
-    header: const FlowHeader(crumb: '달수 / 예약', step: 4, total: 5),
+    header: FlowHeader(
+      crumb: '달수 / 예약',
+      // 홈의 장소 추천 흐름은 3단계 중 2단계, 장비 대여 흐름은 5단계 중 4단계
+      step: trip.spotsFromHome ? 2 : 4,
+      total: trip.spotsFromHome ? 3 : 5,
+    ),
     body: ListView(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
       children: [

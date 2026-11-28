@@ -101,7 +101,10 @@ class _FishingScreenState extends State<FishingScreen> {
 
   (int, int)? progressFor(String route) =>
       route == 'spots'
-      ? (trip.spotsFromHome ? (1, 5) : (trip.cart.isEmpty ? null : (3, 5)))
+      ? (trip.spotsFromHome ? (1, 3) : (trip.cart.isEmpty ? null : (3, 5)))
+      : trip.spotsFromHome &&
+            (route == 'reservation' || route == 'reservation-done')
+      ? (3, 3) // 홈의 장소 추천 흐름은 3단계: 장소 → 예약 확인 → 예약 요청
       : progress[route];
 
   @override
@@ -116,6 +119,11 @@ class _FishingScreenState extends State<FishingScreen> {
     }
     if (route == 'reservation' && !trip.confirmed) {
       approval = Timer(const Duration(seconds: 3), confirm);
+    }
+    if (route == 'map-fullscreen' && trip.lastMapRoute == 'browse') {
+      trip.data.loadAllSpots().then((_) {
+        if (mounted) setState(() {});
+      });
     }
     loadScreenData();
   }
@@ -167,9 +175,17 @@ class _FishingScreenState extends State<FishingScreen> {
     if (mounted) setState(() {});
   }
 
+  /// 둘러보는 지도에서 이름을 펼쳐 둔 가게.
+  String? browseSelected;
+
   /// 지도에서 핀을 눌렀을 때: 대여점 지도에서는 가게를, 장소 추천에서는 낚시터를 고른다.
   void onPinTap(String id) {
     final data = trip.data;
+    if (route == 'map-fullscreen' && trip.lastMapRoute == 'browse') {
+      // 그냥 둘러보는 지도: 눌러도 다른 화면으로 가지 않고 가게 이름만 보여 준다.
+      setState(() => browseSelected = browseSelected == id ? null : id);
+      return;
+    }
     if (route == 'map-fullscreen') {
       // 전체 화면 지도에서 고르면 원래 화면으로 돌아가 그 가게·낚시터가 선택된 채로 보여 준다.
       if (trip.lastMapRoute == 'rental-map') {
@@ -196,7 +212,7 @@ class _FishingScreenState extends State<FishingScreen> {
   void move(String target) {
     final nav = Navigator.of(context);
     // 홈의 "장소 추천"으로 들어오면 단계 표시가 1단계부터 시작한다.
-    if (target == 'spots') trip.spotsFromHome = route == 'home';
+    if (route == 'home') trip.spotsFromHome = target == 'spots';
     switch (target) {
       case 'capture':
         askGuide();
@@ -211,11 +227,19 @@ class _FishingScreenState extends State<FishingScreen> {
       case 'home':
         nav.pushNamedAndRemoveUntil('/', (_) => false);
         return;
+      case 'map-browse':
+        // 홈 아래의 "지도": 예약 단계 없이 바로 전체 화면 지도(가게 위치만)를 보여 준다.
+        trip.lastMapRoute = 'browse';
+        browseSelected = null;
+        nav.pushNamed('/map-fullscreen');
+        return;
       case 'checkout':
         if (trip.cart.isEmpty) trip.add(trip.recommended);
         nav.pushNamed('/spots');
         return;
       case 'spot-next':
+        // 홈의 장소 추천 흐름: 장비를 안 골랐으면 추천 장비로 예약 확인(2/3단계)으로 간다.
+        if (trip.spotsFromHome && trip.cart.isEmpty) trip.add(trip.recommended);
         nav.pushNamed(trip.cart.isEmpty ? '/rental-map' : '/booking');
         return;
       case 'reservation-done':
@@ -454,6 +478,40 @@ class _FishingScreenState extends State<FishingScreen> {
     Offset(200, 146),
   ];
 
+  /// 물고기를 눌렀을 때 보여 줄 글: 이름, 잡은 때, 잡은 곳.
+  String catchInfo(AquariumRecord r) {
+    final where = r.spotName ??
+        (r.lat == null ? '잡은 곳은 저장되지 않았어요' : '등록된 낚시터 밖');
+    return '${r.nameKo.split('(').first}\n${r.when} 잡음\n$where';
+  }
+
+  /// 세로 화면의 어항 전체 화면: 어항 그림 가장자리를 화면 크기에 맞춰 늘리는 중인가.
+  bool tankPortrait = false;
+
+  /// 세로 화면에서 어항 전체를 헤엄치는 물고기 (화면 너비·높이에 맞춰 흩어 놓는다).
+  List<Widget> portraitFish(Size size, double top) {
+    const w = 112.0, h = 64.0;
+    final bottom = size.height * 0.78 - h; // 아래 모래는 피한다
+    const starts = [(0.55, 0.30), (0.10, 0.50), (0.60, 0.62), (0.05, 0.22), (0.45, 0.85)];
+    return [
+      for (var i = 0; i < math.min(starts.length, trip.records.length); i++)
+        if (trip.records[i].cutoutPng != null)
+          Positioned(
+            left: starts[i].$1 * (size.width - w),
+            top: top + starts[i].$2 * (bottom - top),
+            width: w,
+            height: h,
+            child: _SwimmingFish(
+              seed: trip.records[i].id.hashCode,
+              info: catchInfo(trip.records[i]),
+              xRange: (-starts[i].$1 * (size.width - w), (1 - starts[i].$1) * (size.width - w)),
+              yRange: (-starts[i].$2 * (bottom - top), (1 - starts[i].$2) * (bottom - top)),
+              child: Image.memory(trip.records[i].cutoutPng!, fit: BoxFit.contain),
+            ),
+          ),
+    ];
+  }
+
   List<Widget> aquariumFish() => [
     for (var i = 0; i < math.min(fishSlots.length, trip.records.length); i++)
       if (trip.records[i].cutoutPng != null)
@@ -465,6 +523,8 @@ class _FishingScreenState extends State<FishingScreen> {
           child: _SwimmingFish(
             seed: trip.records[i].id.hashCode,
             // 수조 안(낚싯줄 오른쪽, 물 가운데)에서만 돌아다닌다.
+            info: catchInfo(trip.records[i]),
+            infoFontSize: 7, // 수조 그림이 화면에 맞춰 크게 늘어나므로 작게 잡는다
             xRange: (100 - fishSlots[i].dx, 268 - fishSlots[i].dx),
             yRange: (22 - fishSlots[i].dy, 92 - fishSlots[i].dy),
             child: Image.memory(trip.records[i].cutoutPng!, fit: BoxFit.contain),
@@ -658,8 +718,40 @@ class _FishingScreenState extends State<FishingScreen> {
   /// "내 어항" on its own, as large as the landscape screen allows.
   Widget aquarium(DesignLayer home) {
     final tank = findLayer(home, '내 어항 · 수조')!.children.first;
+    final size = MediaQuery.sizeOf(context);
+    tankPortrait = size.aspectRatio < 1;
     return Stack(
         children: [
+          if (tankPortrait) ...[
+            // 세로 화면: 바다 바탕을 화면 전체로 늘리고, 위쪽에 수달·낚싯줄, 나머지는 물고기가 헤엄친다.
+            Positioned.fill(
+              child: Image.asset(
+                'assets/art/19-햇빛과-바닥-모래.png',
+                fit: BoxFit.fill,
+              ),
+            ),
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 0,
+              child: FittedBox(
+                fit: BoxFit.fitWidth,
+                child: SizedBox(
+                  width: tank.box.width,
+                  height: tank.box.height,
+                  // 수조의 둥근 물색 바탕은 빼고 속 그림(하늘·수달·낚싯줄)만 얹어 물이 자연스럽게 이어지게 한다.
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      for (final c in tank.children)
+                        Positioned.fromRect(rect: boxOf(tank, c), child: layer(c)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            ...portraitFish(size, size.width / tank.box.width * 90),
+          ] else
           // 수조가 화면을 꽉 채우도록 크게 맞춘다 (남는 가장자리는 잘라 낸다).
           Positioned.fill(
             child: FittedBox(
@@ -703,7 +795,8 @@ class _FishingScreenState extends State<FishingScreen> {
               ),
             ),
           ),
-          const Positioned(top: 20, left: 20, child: HomeButton(dark: true)),
+          // 세로 화면에서는 왼쪽 위의 수달을 가리지 않게 옆으로 옮긴다.
+          Positioned(top: 20, left: tankPortrait ? 118 : 20, child: const HomeButton(dark: true)),
           if (trip.records.isNotEmpty)
             Positioned(
               top: 24,
@@ -778,14 +871,44 @@ class _FishingScreenState extends State<FishingScreen> {
       );
     }
     if (route == 'map-fullscreen' && section.art != null) {
+      // 지도는 화면 크기 그대로 꽉 채워 그리고(찌그러지지 않게), 제목·닫기 버튼 등은 가장자리에 붙인다.
       return Expanded(
-        child: FittedBox(
-          fit: BoxFit.fill,
-          child: SizedBox(
-            width: section.box.width,
-            height: section.box.height,
-            child: layer(section),
-          ),
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: OsmMap(
+                spec: mapSpec(),
+                interactive: true,
+                onPinTap: onPinTap,
+              ),
+            ),
+            for (final c in section.children)
+              // 둘러보는 지도는 흰 제목 상자 없이 색 안내만 지도 위에 놓는다.
+              if (!(trip.lastMapRoute == 'browse' && c.id == '54:870'))
+              Positioned(
+                // 디자인(390 너비)에서 오른쪽에 있던 것은 오른쪽에, 아래에 있던 것은 아래에 붙인다.
+                left: c.box.center.dx > section.box.width / 2
+                    ? null
+                    : c.box.left,
+                right: c.box.center.dx > section.box.width / 2
+                    ? section.box.width - c.box.right
+                    : null,
+                top: c.box.center.dy > section.box.height / 2
+                    ? null
+                    : c.box.top,
+                bottom: c.box.center.dy > section.box.height / 2
+                    ? section.box.height - c.box.bottom
+                    : null,
+                width: c.box.width,
+                height: c.box.height,
+                child: layer(c),
+              ),
+            if (trip.lastMapRoute == 'browse') ...[
+              const Positioned(left: 20, top: 18, child: _MapLegend()),
+              const Positioned(left: 110, top: 14, child: HomeButton()),
+            ] else
+              const Positioned(left: 122, top: 18, child: HomeButton()),
+          ],
         ),
       );
     }
@@ -931,13 +1054,14 @@ class _FishingScreenState extends State<FishingScreen> {
     final detail = data.detail;
     if (route == 'map-fullscreen' && n.id == '54:871') {
       return switch (trip.lastMapRoute) {
+        'browse' => '', // 둘러보는 지도는 제목 대신 색 안내(범례)를 보여 준다.
         'rental-map' => '대여점 지도',
         'spots' => '낚시터 지도',
         _ => '사진 지도',
       };
     }
     if (route == 'home' && n.id == 'I35:946;17:50') {
-      return data.shops.isEmpty ? null : '근처 가게 ${data.shops.length}곳';
+      return data.shops.isEmpty ? null : '대여 가능 지점 ${data.shops.length}곳';
     }
     switch (route) {
       case 'rental-map':
@@ -1075,6 +1199,32 @@ class _FishingScreenState extends State<FishingScreen> {
           );
         }
       case 'map-fullscreen':
+        if (trip.lastMapRoute == 'browse') {
+          // 가게 위치를 모두 찍는다 (눌러서 이름만 확인).
+          return MapSpec(
+            demo,
+            [
+              // 낚시터는 파란색, 대여점은 주황색
+              for (final s in trip.data.allSpots)
+                if (s.lat != null && s.lng != null)
+                  MapPin(
+                    LatLng(s.lat!, s.lng!),
+                    s.name,
+                    id: s.id,
+                    kind: s.id == browseSelected ? PinKind.selected : PinKind.other,
+                  ),
+              for (final s in trip.data.shops)
+                MapPin(
+                  LatLng(s.lat, s.lng),
+                  s.shortName,
+                  id: s.id,
+                  kind: s.id == browseSelected ? PinKind.selected : PinKind.shop,
+                ),
+              if (trip.data.shops.isEmpty) MapPin(demo, trip.place.shortName),
+            ],
+            zoom: 12,
+          );
+        }
         return trip.lastMap ?? MapSpec(demo, [MapPin(demo, trip.place.shortName)]);
       default:
         spec = MapSpec(demo, [MapPin(demo, trip.place.shortName)]);
@@ -1171,6 +1321,8 @@ class _FishingScreenState extends State<FishingScreen> {
     if (source == 'home' && n.id == 'I17:201;17:178') {
       return const SizedBox.shrink();
     }
+    // 세로 화면 어항: 수조 바탕 그림은 화면 전체에 따로 깔기 때문에 여기서는 그리지 않는다.
+    if (tankPortrait && n.id == '17:77') return const SizedBox.shrink();
     if (n.name == '크게 보기' && route == 'aquarium') {
       return const SizedBox.shrink();
     }
@@ -1291,9 +1443,8 @@ class _FishingScreenState extends State<FishingScreen> {
               rect: boxOf(n, item),
               child: layer(item, star: star, hideDefault: hideDefault),
             ),
-          if (route == 'map-fullscreen' && n.id == '54:869')
-            const Positioned(left: 122, top: 18, child: HomeButton()),
-          if (source == 'home' && n.id == '17:201') ...aquariumFish(),
+          if (source == 'home' && n.id == '17:201' && !tankPortrait)
+            ...aquariumFish(),
           // 지도 전체 화면 버튼 (사진 지도와 같은 모양)
           if ((route == 'rental-map' || route == 'spots') && isMapArt(art))
             Positioned(
@@ -1461,15 +1612,72 @@ class _FishingScreenState extends State<FishingScreen> {
 
 /// 어항 속 물고기 한 마리. 마리마다 속도·방향·움직임 범위가 다르게 (기록 id로 정한 무작위 값)
 /// 수조 안을 이리저리 돌아다니고, 가는 쪽을 바라본다.
+/// 둘러보는 지도의 색 안내: 주황 = 대여점, 파랑 = 낚시터. 흰 상자 없이 지도 위에 바로 세로로 놓는다.
+class _MapLegend extends StatelessWidget {
+  const _MapLegend();
+
+  @override
+  Widget build(BuildContext context) => const Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      _LegendRow(Color(0xffe8833a), '대여점'),
+      SizedBox(height: 8),
+      _LegendRow(Color(0xff1f6fd0), '낚시터'),
+    ],
+  );
+}
+
+class _LegendRow extends StatelessWidget {
+  const _LegendRow(this.color, this.label);
+  final Color color;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Container(
+        width: 14,
+        height: 14,
+        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+      ),
+      const SizedBox(width: 8),
+      Text(
+        label,
+        style: const TextStyle(
+          fontFamily: 'Noto Sans KR',
+          fontSize: 16,
+          fontWeight: FontWeight.w800,
+          color: Color(0xff172a40),
+          decoration: TextDecoration.none,
+          // 지도 위에서도 잘 읽히도록 글자 둘레에 흰 테두리 효과
+          shadows: [
+            Shadow(color: Colors.white, blurRadius: 3),
+            Shadow(color: Colors.white, blurRadius: 3),
+            Shadow(color: Colors.white, blurRadius: 6),
+          ],
+        ),
+      ),
+    ],
+  );
+}
+
 class _SwimmingFish extends StatefulWidget {
   const _SwimmingFish({
     required this.child,
     required this.seed,
     required this.xRange,
     required this.yRange,
+    required this.info,
+    this.infoFontSize = 13,
   });
   final Widget child;
   final int seed;
+
+  /// 물고기를 누르면 약 5초간 물고기 위에 보여 줄 글 (언제·어디서 잡았는지).
+  final String info;
+  final double infoFontSize;
 
   /// 제자리에서 움직일 수 있는 가로·세로 범위 (왼쪽·위가 음수).
   final (double, double) xRange, yRange;
@@ -1495,6 +1703,19 @@ class _SwimmingFishState extends State<_SwimmingFish>
   late final px2 = rng.nextDouble() * 2 * math.pi;
   late final py1 = rng.nextDouble() * 2 * math.pi;
   late final py2 = rng.nextDouble() * 2 * math.pi;
+
+  Timer? infoTimer;
+  bool showInfo = false;
+
+  void toggleInfo() {
+    infoTimer?.cancel();
+    setState(() => showInfo = !showInfo);
+    if (showInfo) {
+      infoTimer = Timer(const Duration(seconds: 5), () {
+        if (mounted) setState(() => showInfo = false);
+      });
+    }
+  }
 
   @override
   void didChangeDependencies() {
@@ -1527,14 +1748,66 @@ class _SwimmingFishState extends State<_SwimmingFish>
           x0 + (x1 - x0) * (u + 1) / 2,
           y0 + (y1 - y0) * (v + 1) / 2,
         ),
-        // 그림은 왼쪽을 보고 있다고 보고, 오른쪽으로 갈 때 뒤집는다.
-        child: Transform.flip(flipX: vx > 0, child: child),
+        // 글은 물고기와 같은 움직임 안에 두어 함께 따라다닌다 (뒤집히지는 않는다).
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned.fill(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: toggleInfo,
+                // 그림은 왼쪽을 보고 있다고 보고, 오른쪽으로 갈 때 뒤집는다.
+                child: Transform.flip(flipX: vx > 0, child: child),
+              ),
+            ),
+            if (showInfo)
+              Positioned(
+                left: -70,
+                right: -70,
+                top: 0,
+                child: IgnorePointer(
+                  child: FractionalTranslation(
+                    translation: const Offset(0, -1.05),
+                    child: Center(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: const Color(0xe6102a43),
+                          borderRadius: BorderRadius.circular(
+                            widget.infoFontSize,
+                          ),
+                        ),
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: widget.infoFontSize * .8,
+                            vertical: widget.infoFontSize * .5,
+                          ),
+                          child: Text(
+                            widget.info,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontFamily: 'Noto Sans KR',
+                              fontSize: widget.infoFontSize,
+                              height: 1.35,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.white,
+                              decoration: TextDecoration.none,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
       );
     },
   );
 
   @override
   void dispose() {
+    infoTimer?.cancel();
     controller.dispose();
     super.dispose();
   }
