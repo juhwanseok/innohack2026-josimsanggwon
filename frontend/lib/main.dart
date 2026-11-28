@@ -4,6 +4,7 @@ import 'booking.dart';
 import 'data_api.dart';
 import 'demo_place.dart';
 import 'design.dart';
+import 'fishing_setup.dart';
 import 'screen.dart';
 import 'setup_guide.dart';
 import 'trip.dart';
@@ -60,8 +61,19 @@ class _FishingAppState extends State<FishingApp> {
       return MaterialPageRoute<void>(
         settings: settings,
         builder: (_) => switch (route) {
-          // Screens built in code; every other route is a Figma JSON screen.
+          // The interactive flows are built in code; remaining routes use Figma JSON.
           'booking' => BookingScreen(trip: trip),
+          'setup' => const SetupWaterScreen(),
+          'setup-freshwater' => const SetupMethodScreen(
+            water: FishingWaterType.freshwater,
+          ),
+          'setup-sea' => const SetupMethodScreen(water: FishingWaterType.sea),
+          'setup-guide-bream' => const SetupMethodGuideScreen(
+            kind: FishingGuideKind.bream,
+          ),
+          'setup-guide-cast' => const SetupMethodGuideScreen(
+            kind: FishingGuideKind.surfcasting,
+          ),
           _ when step != null => SetupStepScreen(index: step, trip: trip),
           _ => FishingScreen(route: route, catalog: catalog, trip: trip),
         },
