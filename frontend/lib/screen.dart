@@ -583,7 +583,7 @@ class _FishingScreenState extends State<FishingScreen> {
     return switch (n.id) {
       '12:165' =>
         fish.identified ? '사진으로 어종을 판별했어요.' : '물고기가 아니거나 사진이 흐려서 판독할 수 없어요.',
-      '12:167' => fish.identified ? fish.title : '판독할 수 없어요',
+      '12:167' => fish.identified ? fish.title.split('(').first : '판독할 수 없어요',
       '12:195' =>
         fish.identified
             ? '${fish.dangerLabel}  ·  $percent'
