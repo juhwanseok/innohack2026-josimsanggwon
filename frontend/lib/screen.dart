@@ -839,12 +839,6 @@ class _FishingScreenState extends State<FishingScreen> {
             ),
           ),
         ),
-        // 세로 화면에서는 왼쪽 위의 수달을 가리지 않게 옆으로 옮긴다.
-        Positioned(
-          top: 20,
-          left: tankPortrait ? 118 : 20,
-          child: const HomeButton(dark: true),
-        ),
         if (trip.records.isNotEmpty)
           Positioned(
             top: 24,
