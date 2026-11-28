@@ -970,7 +970,6 @@ class _FishingScreenState extends State<FishingScreen> {
                   },
                 ),
               ),
-              const Positioned(left: 136, top: 18, child: HomeButton()),
             ],
           ],
         ),

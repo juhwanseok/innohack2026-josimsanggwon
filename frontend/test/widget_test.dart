@@ -110,7 +110,10 @@ void main() {
       expect(
         find.byTooltip('홈으로'),
         // 예약 확정 화면은 큰 '홈으로' 버튼이 홈 버튼 역할을 한다.
-        route == 'home' || route == 'reservation-done'
+        // 지도 전체 화면은 닫기 버튼만 둔다.
+        route == 'home' ||
+                route == 'reservation-done' ||
+                route == 'map-fullscreen'
             ? findsNothing
             : findsOneWidget,
         reason: route,
