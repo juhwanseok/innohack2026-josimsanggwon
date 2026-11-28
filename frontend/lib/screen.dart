@@ -957,7 +957,6 @@ class _FishingScreenState extends State<FishingScreen> {
                 ),
             if (trip.lastMapRoute == 'browse') ...[
               const Positioned(left: 20, top: 18, child: _MapLegend()),
-              const Positioned(left: 136, top: 14, child: HomeButton()),
             ] else ...[
               Positioned(
                 left: 20,

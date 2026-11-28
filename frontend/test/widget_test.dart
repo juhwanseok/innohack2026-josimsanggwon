@@ -106,10 +106,13 @@ void main() {
       await tester.pumpAndSettle();
       // 디자인에 그려진 가짜 상태 표시줄은 보이지 않는다.
       expect(find.text('9:41'), findsNothing, reason: route);
-      // 홈을 뺀 모든 화면에 홈으로 가는 버튼이 하나 있다.
+      // 홈을 뺀 모든 화면에 아래 바 왼쪽 홈 버튼이 하나 있다.
       expect(
         find.byTooltip('홈으로'),
-        route == 'home' ? findsNothing : findsOneWidget,
+        // 예약 확정 화면은 큰 '홈으로' 버튼이 홈 버튼 역할을 한다.
+        route == 'home' || route == 'reservation-done'
+            ? findsNothing
+            : findsOneWidget,
         reason: route,
       );
       expect(tester.takeException(), isNull, reason: route);
