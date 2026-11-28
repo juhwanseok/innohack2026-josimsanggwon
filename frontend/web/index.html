@@ -40,9 +40,10 @@
     <div style="margin-top:22px;width:28px;height:28px;border:3px solid #cfe0f5;border-top-color:#1f6fd0;border-radius:50%;animation:spin 0.9s linear infinite"></div>
   </div>
   <!-- 처음 열 때 한 번 보여 주는 인트로 영상 (탭하거나 건너뛰기를 누르면 닫힘) -->
-  <div id="intro" style="display:none;position:fixed;inset:0;z-index:30;background:#0f2740;align-items:center;justify-content:center">
+  <div id="intro" style="display:none;position:fixed;inset:0;z-index:30;background:#2f6fd6;align-items:center;justify-content:center;overflow:hidden">
     <!-- 영상 원본은 화면 녹화 틀 안에 작게 들어 있어, 그림 부분만 잘라 보여 준다 -->
-    <div style="position:relative;overflow:hidden;aspect-ratio:348/428;width:min(92vw,calc(88vh * 0.813));border-radius:20px;background:#2f6fd6">
+    <!-- 화면 전체를 덮도록 그림 부분을 크게 맞춘다 (비율이 다르면 양옆이 조금 잘림) -->
+    <div style="flex:none;transform:translateX(30px);position:relative;overflow:hidden;aspect-ratio:348/428;width:max(100vw,calc(100vh * 0.813));background:#2f6fd6">
       <video id="introvid" src="video/intro.mp4" muted playsinline preload="auto" style="position:absolute;width:271.8%;left:-84.5%;top:-5.1%"></video>
     </div>
     <button id="introskip" style="position:absolute;right:16px;top:16px;padding:8px 14px;border:0;border-radius:18px;background:rgba(255,255,255,.9);font:700 14px -apple-system,'Apple SD Gothic Neo',sans-serif;color:#172a40">건너뛰기</button>
