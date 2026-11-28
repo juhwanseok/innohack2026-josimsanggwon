@@ -69,6 +69,9 @@ class FishingTrip {
   /// lastMap이 어느 화면의 지도였는지 ('rental-map', 'spots', 'photo-map').
   String? lastMapRoute;
 
+  /// 홈의 "장소 추천"으로 들어왔는지 (그러면 단계 표시가 1단계부터).
+  bool spotsFromHome = false;
+
   /// 지금 판별 결과를 어항에 이미 담았는지 (두 번 담기지 않게).
   bool saved = false;
 
