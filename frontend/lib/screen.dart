@@ -68,6 +68,7 @@ class _FishingScreenState extends State<FishingScreen> {
     'life-jacket': (2, 5),
     'net': (2, 5),
     'spots': (3, 5),
+    'photo-map': null, // 사진 지도(내 기록)에는 단계 표시를 하지 않는다
     'reservation': (5, 5),
     'reservation-done': (5, 5),
   };
@@ -175,12 +176,29 @@ class _FishingScreenState extends State<FishingScreen> {
     if (mounted) setState(() {});
   }
 
+  /// 사진 지도에서 골라 둔 기록 (없으면 가장 최근 기록).
+  String? photoSelectedId;
+
+  AquariumRecord? get shownRecord {
+    final records = trip.records;
+    if (records.isEmpty) return null;
+    return records.firstWhere(
+      (r) => r.id == photoSelectedId,
+      orElse: () => records.first,
+    );
+  }
+
   /// 둘러보는 지도에서 이름을 펼쳐 둔 가게.
   String? browseSelected;
 
   /// 지도에서 핀을 눌렀을 때: 대여점 지도에서는 가게를, 장소 추천에서는 낚시터를 고른다.
   void onPinTap(String id) {
     final data = trip.data;
+    if (route == 'photo-map') {
+      // 지도의 물고기를 누르면 아래 카드에 그 물고기를 잡은 때·곳을 보여 준다.
+      setState(() => photoSelectedId = id);
+      return;
+    }
     if (route == 'map-fullscreen' && trip.lastMapRoute == 'browse') {
       // 그냥 둘러보는 지도: 눌러도 다른 화면으로 가지 않고 가게 이름만 보여 준다.
       setState(() => browseSelected = browseSelected == id ? null : id);
@@ -435,6 +453,7 @@ class _FishingScreenState extends State<FishingScreen> {
       ),
     );
     trip.saved = true;
+    photoSelectedId = null;
     nav.pop();
     if (mounted) move('photo-map');
   }
@@ -444,12 +463,14 @@ class _FishingScreenState extends State<FishingScreen> {
     final records = trip.records;
     if (source == 'home' && n.id == '17:74') return '${records.length}마리';
     if (route != 'photo-map') return null;
-    final latest = records.isEmpty ? null : records.first;
+    final latest = shownRecord;
     return switch (n.id) {
       '12:206' =>
         latest == null
             ? '아직 남긴 기록이 없어요'
-            : '${latest.when}  ·  ${records.length}개 기록',
+            : (records.any((r) => r.lat != null)
+                  ? '${records.length}마리  ·  지도의 물고기를 눌러 보세요'
+                  : '${records.length}마리  ·  내가 담은 기록'),
       '12:217' =>
         latest == null
             ? '첫 기록을 남겨 보세요'
@@ -460,11 +481,7 @@ class _FishingScreenState extends State<FishingScreen> {
             ? '물고기를 찍으면 여기에 쌓여요'
             : latest.nameKo.split('(').first,
       '12:219' =>
-        latest == null
-            ? ''
-            : latest.lat == null
-            ? '${latest.dangerLabel}  ·  위치는 저장하지 못했어요'
-            : '${latest.dangerLabel}  ·  ${latest.lat!.toStringAsFixed(3)}, ${latest.lng!.toStringAsFixed(3)}',
+        latest == null ? '' : '${latest.when}에 잡음  ·  ${latest.dangerLabel}',
       _ => null,
     };
   }
@@ -1134,11 +1151,20 @@ class _FishingScreenState extends State<FishingScreen> {
       case 'photo-map':
         final located = trip.records.where((r) => r.lat != null).toList();
         spec = MapSpec(
-          located.isEmpty ? demo : LatLng(located.first.lat!, located.first.lng!),
+          located.isEmpty
+              ? demo
+              : (shownRecord?.lat != null
+                    ? LatLng(shownRecord!.lat!, shownRecord!.lng!)
+                    : LatLng(located.first.lat!, located.first.lng!)),
           [
             // 오래된 기록부터 그려서 가장 최근 기록의 핀이 맨 위에 보이게 한다.
             for (final r in located.take(8).toList().reversed)
-              MapPin(LatLng(r.lat!, r.lng!), r.nameKo),
+              MapPin(
+                LatLng(r.lat!, r.lng!),
+                '${r.nameKo.split('(').first}  ·  ${r.when.split(' ').last}',
+                id: r.id,
+                kind: r.id == shownRecord?.id ? PinKind.selected : PinKind.other,
+              ),
           ],
         );
       case 'spots':
@@ -1485,14 +1511,20 @@ class _FishingScreenState extends State<FishingScreen> {
           // 사진 지도: 가장 최근에 담은 물고기 사진을 카드 오른쪽에 보여 준다.
           if (route == 'photo-map' &&
               n.id == '12:216' &&
-              trip.records.isNotEmpty &&
-              trip.records.first.cutoutPng != null)
+              shownRecord?.cutoutPng != null)
             Positioned(
               right: 14,
               top: 10,
               width: 108,
               height: 72,
-              child: DecoratedBox(
+              // 누르면 다음 기록으로 넘어간다 (위치가 저장되지 않은 기록도 볼 수 있게).
+              child: GestureDetector(
+                onTap: () => setState(() {
+                  final records = trip.records;
+                  final i = records.indexWhere((r) => r.id == shownRecord?.id);
+                  photoSelectedId = records[(i + 1) % records.length].id;
+                }),
+                child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(14),
@@ -1501,10 +1533,11 @@ class _FishingScreenState extends State<FishingScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(6),
                   child: Image.memory(
-                    trip.records.first.cutoutPng!,
+                    shownRecord!.cutoutPng!,
                     fit: BoxFit.contain,
                   ),
                 ),
+              ),
               ),
             ),
           if (selected && choice != 0 && selectionFrame != null)
