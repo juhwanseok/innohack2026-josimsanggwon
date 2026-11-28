@@ -103,7 +103,7 @@ class _KnotGuideScreenState extends State<KnotGuideScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffeef2f6),
+      backgroundColor: const Color(0xfff5f5f5),
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, viewport) {
