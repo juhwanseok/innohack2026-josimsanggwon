@@ -70,7 +70,8 @@ class SpotInfo {
   String get distanceLabel => distanceKm == null
       ? ''
       : (distanceKm! < 0.05 ? '가게와 같은 곳' : '가게에서 ${distanceKm}km');
-  String get fee => personFee != null ? '1인 ${formatWon(personFee!)}' : '요금은 가게에 문의';
+  String get fee =>
+      personFee != null ? '1인 ${formatWon(personFee!)}' : '요금은 가게에 문의';
 }
 
 /// 가게 상세: 시연 가게는 가격표·대여 품목이 들어 있다.
@@ -93,11 +94,14 @@ class ShopDetail {
   int? priceWon(String item) {
     if (item.contains('낚싯대')) {
       for (final p in _prices) {
-        if ((p['item'] as String).contains('낚싯대')) return (p['price_won'] as num).toInt();
+        if ((p['item'] as String).contains('낚싯대'))
+          return (p['price_won'] as num).toInt();
       }
     }
     if (item.contains('구명조끼') &&
-        _rentalItems.any((x) => (x as String).contains('구명조끼') && x.contains('무료'))) {
+        _rentalItems.any(
+          (x) => (x as String).contains('구명조끼') && x.contains('무료'),
+        )) {
       return 0;
     }
     return null;
@@ -125,9 +129,23 @@ class ShopDetail {
 class Estimate {
   Estimate(Map<String, dynamic> j)
     : total = (j['total_won'] as num).toInt(),
-      partial = j['total_is_partial'] == true;
+      partial = j['total_is_partial'] == true,
+      items = [
+        for (final i in j['items'] ?? const [])
+          if (i['price_won'] != null)
+            (i['item'] as String, (i['price_won'] as num).toInt()),
+      ];
   final int total;
   final bool partial;
+
+  /// 1인 기준 항목과 금액 (낚시터 이용료, 대여료, 미끼 등).
+  final List<(String, int)> items;
+
+  /// 장비 대여료를 뺀 나머지 (낚시터 이용료·미끼 등, 1인 기준, 0원 제외).
+  List<(String, int)> get extras => [
+    for (final i in items)
+      if (i.$2 > 0 && !i.$1.contains('낚싯대') && !i.$1.contains('구명조끼')) i,
+  ];
 }
 
 class CatalogCache {
@@ -147,13 +165,15 @@ class CatalogCache {
   ShopDetail? get detail => details[selectedShopId];
 
   /// 가격을 읽을 곳: 선택한 가게의 상세, 서버에서 가게 목록을 못 받았을 때는 시연 가게 기본값.
-  ShopDetail? get priceSource => detail ?? (shops.isEmpty ? ShopDetail.demoFallback() : null);
+  ShopDetail? get priceSource =>
+      detail ?? (shops.isEmpty ? ShopDetail.demoFallback() : null);
 
   SpotInfo? get selectedSpot {
     final id = selectedSpotId;
     if (id == null) return null;
     return spotDetails[id] ??
-        detail?.spots.where((s) => s.id == id).firstOrNull;
+        detail?.spots.where((s) => s.id == id).firstOrNull ??
+        allSpots.where((s) => s.id == id).firstOrNull;
   }
 
   Estimate? get estimate => estimates['$selectedShopId|$selectedSpotId'];
@@ -177,7 +197,8 @@ class CatalogCache {
       for (final s in j['shops'] as List) Shop(s as Map<String, dynamic>),
     ];
     // 시연 가게(featured)가 기본 선택
-    selectedShopId ??= (shops.where((s) => s.featured).firstOrNull ?? shops.firstOrNull)?.id;
+    selectedShopId ??=
+        (shops.where((s) => s.featured).firstOrNull ?? shops.firstOrNull)?.id;
   }
 
   void selectShop(String id) {
