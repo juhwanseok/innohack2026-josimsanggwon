@@ -900,8 +900,8 @@ class _FishingScreenState extends State<FishingScreen> {
               ),
             ),
             for (final c in section.children)
-              // 둘러보는 지도는 흰 제목 상자 없이 색 안내만 지도 위에 놓는다.
-              if (!(trip.lastMapRoute == 'browse' && c.id == '54:870'))
+              // 흰 제목 상자는 쓰지 않고, 제목·색 안내를 지도 위에 바로 놓는다.
+              if (c.id != '54:870')
               Positioned(
                 // 디자인(390 너비)에서 오른쪽에 있던 것은 오른쪽에, 아래에 있던 것은 아래에 붙인다.
                 left: c.box.center.dx > section.box.width / 2
@@ -923,8 +923,21 @@ class _FishingScreenState extends State<FishingScreen> {
             if (trip.lastMapRoute == 'browse') ...[
               const Positioned(left: 20, top: 18, child: _MapLegend()),
               const Positioned(left: 136, top: 14, child: HomeButton()),
-            ] else
-              const Positioned(left: 122, top: 18, child: HomeButton()),
+            ] else ...[
+              Positioned(
+                left: 20,
+                top: 26,
+                child: _LegendRow(
+                  const Color(0xff1f6fd0),
+                  switch (trip.lastMapRoute) {
+                    'rental-map' => '대여점 지도',
+                    'spots' => '낚시터 지도',
+                    _ => '사진 지도',
+                  },
+                ),
+              ),
+              const Positioned(left: 136, top: 18, child: HomeButton()),
+            ],
           ],
         ),
       );
