@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
-/// 핀 모양: 선택됨(이름 말풍선 + 파란 점), 다른 곳(작은 파란 점), 가게(작은 주황 점).
-enum PinKind { selected, other, shop }
+/// 핀 모양: 선택됨(이름 말풍선 + 파란 점), 다른 곳(작은 파란 점), 가게(작은 주황 점),
+/// 민물 낚시터(작은 초록 점).
+enum PinKind { selected, other, shop, fresh }
 
 /// 지도에 꽂는 핀 하나. [id]가 있으면 눌러서 고를 수 있다.
 class MapPin {
@@ -88,7 +89,7 @@ class OsmMap extends StatelessWidget {
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: pin.id == null ? null : () => onPinTap?.call(pin.id!),
-                    child: Center(child: _Dot(pin.kind == PinKind.shop)),
+                    child: Center(child: _Dot(pin.kind)),
                   ),
                 ),
           ],
@@ -99,15 +100,19 @@ class OsmMap extends StatelessWidget {
 }
 
 class _Dot extends StatelessWidget {
-  const _Dot(this.shop);
-  final bool shop;
+  const _Dot(this.kind);
+  final PinKind kind;
 
   @override
   Widget build(BuildContext context) => Container(
     width: 14,
     height: 14,
     decoration: BoxDecoration(
-      color: shop ? const Color(0xffe8833a) : _blue,
+      color: switch (kind) {
+        PinKind.shop => const Color(0xffe8833a),
+        PinKind.fresh => const Color(0xff2e9e5b),
+        _ => _blue,
+      },
       shape: BoxShape.circle,
       border: Border.all(color: Colors.white, width: 2.5),
       boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 3)],

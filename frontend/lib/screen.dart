@@ -622,7 +622,7 @@ class _FishingScreenState extends State<FishingScreen> {
                         width: 390,
                         height: height,
                         child: ColoredBox(
-                          color: Colors.white,
+                          color: Palette.page,
                           child: Column(
                             children: [
                               for (final section in screen.children)
@@ -905,7 +905,7 @@ class _FishingScreenState extends State<FishingScreen> {
               ),
             if (trip.lastMapRoute == 'browse') ...[
               const Positioned(left: 20, top: 18, child: _MapLegend()),
-              const Positioned(left: 110, top: 14, child: HomeButton()),
+              const Positioned(left: 136, top: 14, child: HomeButton()),
             ] else
               const Positioned(left: 122, top: 18, child: HomeButton()),
           ],
@@ -1204,14 +1204,16 @@ class _FishingScreenState extends State<FishingScreen> {
           return MapSpec(
             demo,
             [
-              // 낚시터는 파란색, 대여점은 주황색
+              // 바다 낚시터는 파란색, 민물 낚시터는 초록색, 대여점은 주황색
               for (final s in trip.data.allSpots)
                 if (s.lat != null && s.lng != null)
                   MapPin(
                     LatLng(s.lat!, s.lng!),
                     s.name,
                     id: s.id,
-                    kind: s.id == browseSelected ? PinKind.selected : PinKind.other,
+                    kind: s.id == browseSelected
+                        ? PinKind.selected
+                        : (s.waterType == 'sea' ? PinKind.other : PinKind.fresh),
                   ),
               for (final s in trip.data.shops)
                 MapPin(
@@ -1516,7 +1518,13 @@ class _FishingScreenState extends State<FishingScreen> {
       if (n.fill != null || n.border != null || n.gradient != null) {
         child = DecoratedBox(
           decoration: BoxDecoration(
-            color: n.fill,
+            // 화면 바탕·머리글·아래 바의 흰색은 앱 배경색(F5F5F5)으로 맞춘다.
+            color: n.fill == Colors.white &&
+                    (n.name.startsWith('챕터 헤더') ||
+                        n.name.startsWith('고정 푸터') ||
+                        (n.box.width >= 380 && n.box.height >= 700))
+                ? Palette.page
+                : n.fill,
             gradient: n.gradient == null
                 ? null
                 : LinearGradient(
@@ -1640,7 +1648,9 @@ class _MapLegend extends StatelessWidget {
     children: [
       _LegendRow(Color(0xffe8833a), '대여점'),
       SizedBox(height: 8),
-      _LegendRow(Color(0xff1f6fd0), '낚시터'),
+      _LegendRow(Color(0xff1f6fd0), '바다 낚시터'),
+      SizedBox(height: 8),
+      _LegendRow(Color(0xff2e9e5b), '민물 낚시터'),
     ],
   );
 }
